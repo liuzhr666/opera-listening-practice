@@ -72,7 +72,7 @@ try {
   .q { font-size:14px; color:var(--mute); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
   .big { font-size:28px; font-weight:600; margin:4px 0 6px; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
   .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:8px 0 4px; }
-  .bar i { display:block; height:100%; width:0; background:var(--acc); transition:width .2s linear; }
+  .bar i { display:block; height:100%; width:0; background:var(--acc); }
 
   textarea { width:100%; min-height:72px; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:9px 11px; resize:vertical; }
   input[type="search"] { width:min(100%, 24em); padding:7px 11px; font:inherit; font-size:14px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:10px; }
@@ -90,6 +90,10 @@ try {
   .filter-summary::-webkit-details-marker { display:none; }
   .filter-summary::before { content:"▸"; display:inline-block; margin-right:6px; color:var(--mute); transition:transform .15s; }
   details[open] > .filter-summary::before { transform:rotate(90deg); }
+
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; }
+  }
   .summary-meta { font-weight:400; font-size:13px; color:var(--mute); margin-left:auto; }
 
   .ans { border-left:3px solid var(--acc); padding:8px 0 8px 14px; margin-top:14px; }
@@ -181,7 +185,7 @@ try {
   /* 磨耳底部吸顶迷你播放条 */
   .mini-player { position:fixed; left:0; right:0; bottom:0; z-index:40; background:var(--card); border-top:1px solid var(--line); box-shadow:0 -4px 18px rgba(0,0,0,.12); padding:8px 12px calc(8px + env(safe-area-inset-bottom)); }
   .mini-prog { position:absolute; left:0; top:0; right:0; height:3px; background:var(--line); }
-  .mini-prog i { display:block; height:100%; width:0; background:var(--acc); transition:width .2s linear; }
+  .mini-prog i { display:block; height:100%; width:0; background:var(--acc); }
   .mini-inner { max-width:860px; margin:0 auto; display:flex; align-items:center; gap:10px; }
   .mini-info { flex:1; min-width:0; text-align:left; border:0; background:none; padding:2px 0; color:var(--ink); cursor:pointer; }
   .mini-title { font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -223,12 +227,12 @@ try {
   </header>
 
   <nav class="tabs" role="tablist" aria-label="复习模式">
-    <button type="button" class="tab active" data-mode="practice">随机盲听</button>
-    <button type="button" class="tab" data-mode="listen">磨耳听曲</button>
-    <button type="button" class="tab" data-mode="study">考点简谱</button>
-    <button type="button" class="tab" data-mode="compare">易混对比</button>
-    <button type="button" class="tab" data-mode="lyrics">歌词默写</button>
-    <button type="button" class="tab" data-mode="exam">模拟考试</button>
+    <button type="button" class="tab active" id="tab-practice" role="tab" aria-selected="true" aria-controls="mode-practice" tabindex="0" data-mode="practice">随机盲听</button>
+    <button type="button" class="tab" id="tab-listen" role="tab" aria-selected="false" aria-controls="mode-listen" tabindex="-1" data-mode="listen">磨耳听曲</button>
+    <button type="button" class="tab" id="tab-study" role="tab" aria-selected="false" aria-controls="mode-study" tabindex="-1" data-mode="study">考点简谱</button>
+    <button type="button" class="tab" id="tab-compare" role="tab" aria-selected="false" aria-controls="mode-compare" tabindex="-1" data-mode="compare">易混对比</button>
+    <button type="button" class="tab" id="tab-lyrics" role="tab" aria-selected="false" aria-controls="mode-lyrics" tabindex="-1" data-mode="lyrics">歌词默写</button>
+    <button type="button" class="tab" id="tab-exam" role="tab" aria-selected="false" aria-controls="mode-exam" tabindex="-1" data-mode="exam">模拟考试</button>
   </nav>
 
   <p class="err hidden" role="alert" id="err"></p>
@@ -275,9 +279,9 @@ try {
   </details>
 
   <!-- 模式一：随机盲听 -->
-  <section class="card" id="mode-practice">
+  <section class="card" id="mode-practice" role="tabpanel" aria-labelledby="tab-practice" aria-hidden="false" tabindex="0">
     <div class="q">
-      <span id="qno">点「开始盲听」抽第一题，听完说出或写下答案。</span>
+      <span id="qno" role="status" aria-live="polite">点「开始盲听」抽第一题，听完说出或写下答案。</span>
       <span id="qBadge"></span>
       <span id="practiceLoad" class="tag warn hidden" role="status">缓冲中…</span>
     </div>
@@ -314,7 +318,7 @@ try {
   </section>
 
   <!-- 模式二：磨耳听曲（手机 / 睡前连播） -->
-  <section class="card hidden" id="mode-listen">
+  <section class="card hidden" id="mode-listen" role="tabpanel" aria-labelledby="tab-listen" aria-hidden="true" tabindex="0">
     <div class="q">
       <h2 style="margin:0">磨耳听曲</h2>
       <label class="pill-toggle"><input type="checkbox" id="listenBlind">盲听猜曲（隐藏歌名）</label>
@@ -373,7 +377,7 @@ try {
   </section>
 
   <!-- 模式三：考点与简谱 -->
-  <section class="card hidden" id="mode-study">
+  <section class="card hidden" id="mode-study" role="tabpanel" aria-labelledby="tab-study" aria-hidden="true" tabindex="0">
     <h2>考点与看谱跟唱</h2>
     <p class="stats" style="margin:0 0 8px">收录全部八份微信作业与《长征》前两次作业；先想答案再点标题核对。展开简谱就能播放纯钢琴，跟着旋律唱。</p>
     <div class="study-search-row">
@@ -387,7 +391,7 @@ try {
   </section>
 
   <!-- 模式四：易混对比 -->
-  <section class="card hidden" id="mode-compare">
+  <section class="card hidden" id="mode-compare" role="tabpanel" aria-labelledby="tab-compare" aria-hidden="true" tabindex="0">
     <h2>双轨对比辨析</h2>
     <p class="stats" style="margin:0 0 10px">选一组易混曲目，轮流听 A、B 各 12 秒（每换一组会随机打乱 A/B），先分辨声部、配器或动机，再展开核对。</p>
     <div class="controls">
@@ -407,7 +411,7 @@ try {
   </section>
 
   <!-- 模式五：歌词默写 -->
-  <section class="card hidden" id="mode-lyrics">
+  <section class="card hidden" id="mode-lyrics" role="tabpanel" aria-labelledby="tab-lyrics" aria-hidden="true" tabindex="0">
     <h2>歌词默写练习</h2>
     <p class="stats" style="margin:0 0 10px">期末要求默写两三句歌词（先保证前两句一字不错）。选一首或随机盲听，写完自动标出错漏字。</p>
     <div class="controls" style="margin-top:6px">
@@ -439,7 +443,7 @@ try {
   </section>
 
   <!-- 模式六：模拟考试 -->
-  <section class="card hidden" id="mode-exam">
+  <section class="card hidden" id="mode-exam" role="tabpanel" aria-labelledby="tab-exam" aria-hidden="true" tabindex="0">
     <div id="exam-setup">
       <h2>模拟考试（24 题）</h2>
       <p class="stats" style="margin:0 0 10px">每卷 24 题，全部听完后统一交卷对答案（听不出来的题允许留空交卷）。上方折叠栏可调整当前题库范围。</p>
@@ -869,24 +873,45 @@ function switchMode(m, studySlug, syncHash = true) {
     stopAudio();
     pauseStudyAudios();
     activeMode = m;
-    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
     $("filterCard").classList.toggle("hidden", m !== "practice" && m !== "exam");
-    MODES.forEach(id => $(`mode-${id}`).classList.toggle("hidden", id !== m));
     refreshPool(false);
     if (m === "exam") updateExamSetupHint();
     if (m === "lyrics") renderLyrStats();
     if (m === "listen") renderListenPlaylist();
     updateMiniPlayerVisibility();
   }
+  document.querySelectorAll(".tab").forEach(b => {
+    const selected = b.dataset.mode === m;
+    b.classList.toggle("active", selected);
+    b.setAttribute("aria-selected", String(selected));
+    b.tabIndex = selected ? 0 : -1;
+  });
+  MODES.forEach(id => {
+    const panel = $(`mode-${id}`), selected = id === m;
+    panel.classList.toggle("hidden", !selected);
+    panel.setAttribute("aria-hidden", String(!selected));
+  });
   if (m === "study" && studySlug) selectStudyBySlug(studySlug);
   if (syncHash) {
     const h = m === "study" && studySlug ? `#study=${studySlug}` : `#${m}`;
     try { history.replaceState(null, "", h); } catch (e) {}
   }
 }
-document.querySelectorAll(".tab").forEach(btn => {
-  btn.onclick = () => switchMode(btn.dataset.mode);
+const modeTabs = [...document.querySelectorAll(".tab")];
+document.querySelector(".tabs").addEventListener("keydown", event => {
+  const current = event.target.closest("[role=tab]");
+  if (!current) return;
+  const index = modeTabs.indexOf(current);
+  const next = event.key === "ArrowRight" ? (index + 1) % modeTabs.length
+    : event.key === "ArrowLeft" ? (index - 1 + modeTabs.length) % modeTabs.length
+    : event.key === "Home" ? 0
+    : event.key === "End" ? modeTabs.length - 1 : -1;
+  if (next < 0) return;
+  event.preventDefault();
+  modeTabs[next].focus();
+  modeTabs[next].click();
 });
+modeTabs.forEach(btn => { btn.onclick = () => switchMode(btn.dataset.mode); });
 
 // ================= 考点与简谱（含全站搜索与图片预览） =================
 let lastStudyTargetId = document.querySelector("#studyNav .chip.active")?.dataset.studyTarget || "study-0";
@@ -942,16 +967,21 @@ function applyStudySearch() {
 $("studySearch").addEventListener("input", applyStudySearch);
 $("studySearchClear").onclick = () => { $("studySearch").value = ""; applyStudySearch(); $("studySearch").focus(); };
 
+let lightboxReturnFocus = null;
 function openLightbox(src, caption) {
+  lightboxReturnFocus = document.activeElement;
   $("lightboxImg").src = src;
   $("lightboxImg").alt = caption || "图片预览";
   $("lightboxCap").textContent = caption || "";
   $("lightboxOrig").href = src;
   $("lightbox").classList.remove("hidden");
+  $("lightboxClose").focus();
 }
 function closeLightbox() {
   $("lightbox").classList.add("hidden");
   $("lightboxImg").removeAttribute("src");
+  if (lightboxReturnFocus?.isConnected) lightboxReturnFocus.focus();
+  lightboxReturnFocus = null;
 }
 $("lightboxClose").onclick = closeLightbox;
 $("lightbox").addEventListener("click", e => { if (e.target === $("lightbox")) closeLightbox(); });
@@ -1216,7 +1246,7 @@ function showPracticeAns() {
   if (!cur || !$("ans").classList.contains("hidden")) return;
   const s = stats[cur.piece];
   const pieceInfo = s && s.n ? `累计 ${(s.pts / s.n).toFixed(1)}/4 分（${s.n} 次）` : "首次练习";
-  $("ans").innerHTML = `<h3>${cur.opera === "泛读" ? "" : "《" + esc(cur.opera) + "》"}${esc(cur.title)}</h3>
+  $("ans").innerHTML = `<h3 id="practiceAnswerTitle" tabindex="-1">${cur.opera === "泛读" ? "" : "《" + esc(cur.opera) + "》"}${esc(cur.title)}</h3>
     ${answerBody(cur)}
     <p><span class="tag">${cur.hw ? "今年作业" : "非作业"}</span><span class="tag">${esc(cur.origin)}</span>${curSeg.start !== null ? `<span class="tag">本段 ${fmt(curSeg.start)}–${fmt(curSeg.end)}</span>` : ""}<span class="tag">${pieceInfo}</span></p>
     <div class="controls"><b>分段重听</b>${Object.entries(cur.audio.cuts).map(([key, t]) =>
@@ -1229,7 +1259,8 @@ function showPracticeAns() {
     $("submitGrade").disabled = false;
     $("allWrong").disabled = false;
   }
-  $("ans").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  $("practiceAnswerTitle").focus({ preventScroll:true });
+  $("ans").scrollIntoView({ block:"nearest" });
 }
 
 function commitPracticeGrade(checks) {
@@ -1278,7 +1309,7 @@ function renderScore() {
 }
 
 $("next").onclick = nextPractice;
-$("nextAfterGrade").onclick = () => { nextPractice(); $("mode-practice").scrollIntoView({ behavior: "smooth", block: "start" }); };
+$("nextAfterGrade").onclick = nextPractice;
 $("replay").onclick = () => playPractice(true);
 $("ans").addEventListener("click", e => {
   const key = e.target.dataset.cut;
@@ -1597,7 +1628,7 @@ function playListenIndex(i, autoRevealReset = true, startAt = 0, withIntro = tru
     const on = idx === listenIdx;
     el.classList.toggle("playing", on);
     el.querySelector(".track-idx").textContent = on ? "▶" : String(idx + 1);
-    if (on && window.innerWidth > 600) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    if (on && window.innerWidth > 600) el.scrollIntoView({ block:"nearest" });
   });
   const playMusic = () => playSegment(
     it.f, 0, true, "listen", null, startAt,
@@ -1760,7 +1791,7 @@ $("miniInfo").onclick = () => {
     renderListenNowCard();
     updateMediaSession(listenEntries[listenIdx]);
   }
-  $("listenStage").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("listenStage").scrollIntoView({ block:"start" });
 };
 if ("IntersectionObserver" in window) {
   new IntersectionObserver(entries => {
@@ -2280,8 +2311,19 @@ document.addEventListener("keydown", e => {
     closeLightbox();
     return;
   }
+  const dialog = $("lightbox");
+  if (!dialog.classList.contains("hidden") && e.key === "Tab") {
+    const items = [...dialog.querySelectorAll("a[href], button:not([disabled])")];
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+      e.preventDefault(); first.focus();
+    }
+    return;
+  }
   const tag = e.target.tagName;
-  if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT" || e.target.closest("button, a, summary, [role=tab], [contenteditable=true]") || e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.code === "Space" || e.key === " ") {
     if (activeMode === "practice" && cur) {
       e.preventDefault();
