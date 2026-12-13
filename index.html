@@ -510,7 +510,6 @@ try {
 
   <p class="stats">钢琴采样取自 Alexander Holm 的 <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano</a>（<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>），经 Tone.js 提供，已变调、调整力度并编排。</p>
   <audio id="au" preload="metadata" playsinline></audio>
-  <audio id="auPreload" preload="auto" muted hidden></audio>
 </main>
 <div class="mini-player hidden" id="miniPlayer" aria-label="迷你播放控制栏">
   <div class="mini-prog"><i id="miniProg"></i></div>
@@ -690,16 +689,59 @@ $("themeBtn").onclick = () => {
 renderThemeBtn();
 
 // ================= 统一音频引擎（兼容 iOS Safari 手势解锁） =================
-const auPreload = $("auPreload");
-let preloadedFile = "";
-let nextTrackPreloadedFor = "";
-function preloadAudio(file) {
-  if (!file || file === preloadedFile || !auPreload) return;
-  preloadedFile = file;
-  try { auPreload.src = file; auPreload.load(); } catch (e) {}
+// 首次播放复用同一个音频元素，后续只为下一首保留一份预取数据。
+const canPrefetch = () => /^https?:$/.test(location.protocol) && !navigator.connection?.saveData;
+let loadedFile = "", blobUrl = "", pending = null, primeTimer;
+const localPreload = location.protocol === "file:" ? new Audio() : null;
+function clearPrefetch() {
+  pending?.controller.abort();
+  pending = null;
+}
+async function preloadAudio(file) {
+  if (!file || file === loadedFile || file === pending?.file) return;
+  if (localPreload) {
+    localPreload.preload = "auto";
+    localPreload.src = file;
+    return;
+  }
+  if (!canPrefetch()) return;
+  clearPrefetch();
+  const job = pending = { file, controller: new AbortController() };
+  try {
+    const res = await fetch(file, { signal: job.controller.signal, priority: "low" });
+    if (res.status === 200 && !res.headers.get("Content-Type")?.includes("text/")) job.blob = await res.blob();
+  } catch (e) {} // 未预取成功时仍走原有流式播放
+}
+function loadSource(file) {
+  if (loadedFile === file && !au.error) return true;
+  const blob = pending?.file === file && pending.blob;
+  if (pending?.file === file) clearPrefetch();
+  if (blobUrl) URL.revokeObjectURL(blobUrl);
+  blobUrl = blob?.size ? URL.createObjectURL(blob) : "";
+  loadedFile = file;
+  au.src = blobUrl || file;
+  return false;
+}
+function primeFirstTrack() {
+  clearTimeout(primeTimer);
+  if (!canPrefetch()) return;
+  primeTimer = setTimeout(() => {
+    if (playCtx || au.onloadedmetadata || !au.paused) return;
+    let file;
+    if (activeMode === "practice") {
+      if (!bag.length) bag = buildWeightedBag(practicePool());
+      file = bag[bag.length - 1]?.f;
+    } else if (activeMode === "listen") {
+      const entry = listenEntries[listenIdx];
+      if (entry) file = listenIntroFile(entry) || entry.clip.f;
+    }
+    if (!file) return;
+    au.preload = "auto";
+    loadSource(file);
+  }, 300);
 }
 function setAudioLoading(on) {
-  const showPractice = on && activeMode === "practice" && (playCtx?.clockId === "clock" || au.networkState === 2);
+  const showPractice = on && activeMode === "practice" && (playCtx?.clockId === "clock" || au.onloadedmetadata !== null);
   const showListen = on && activeMode === "listen" && Boolean(listenPhase);
   $("practiceLoad")?.classList.toggle("hidden", !showPractice);
   $("listenLoad")?.classList.toggle("hidden", !showListen);
@@ -714,6 +756,7 @@ function updateAudioControls(clockId) {
 }
 function stopAudio(keepListenUi = false) {
   playToken++;
+  clearTimeout(primeTimer);
   listenPhase = "";
   clearTimeout(unmuteTimer);
   au.muted = false;
@@ -777,6 +820,7 @@ function playSegment(file, lenSec, forceHead, clockId, progId, fixedStart, onRea
       unmuteTimer = setTimeout(() => { if (token === playToken) au.muted = false; }, 450);
     } else {
       au.muted = false;
+      if (au.currentTime > 0) au.currentTime = 0;
     }
     if (au.paused) startAudio(token);
   };
@@ -784,6 +828,13 @@ function playSegment(file, lenSec, forceHead, clockId, progId, fixedStart, onRea
   au.onloadedmetadata = applyStartAndPlay;
   au.onerror = () => {
     if (token !== playToken) return;
+    if (blobUrl) {
+      URL.revokeObjectURL(blobUrl);
+      blobUrl = "";
+      au.onloadedmetadata = applyStartAndPlay;
+      au.src = file;
+      return;
+    }
     au.muted = false;
     setAudioLoading(false);
     if (onError) { onError(); return; }
@@ -792,7 +843,14 @@ function playSegment(file, lenSec, forceHead, clockId, progId, fixedStart, onRea
   };
   au.muted = needsSeek;
   setAudioLoading(true);
-  au.src = file;
+  if (pending && pending.file !== file) clearPrefetch();
+  const reused = loadSource(file);
+  // 已提前加载元数据时，直接在手势内定位播放，无需再次请求同一文件。
+  if (reused && au.readyState >= 1) {
+    au.onloadedmetadata = null;
+    applyStartAndPlay();
+    return;
+  }
   // 在点击手势内同步触发 play()，兼容 iOS Safari 自动播放策略
   au.play().catch(e => {
     if (token !== playToken || e.name === "AbortError") return;
@@ -847,6 +905,11 @@ au.addEventListener("timeupdate", () => {
     if (playCtx.progId) $(playCtx.progId).style.width = Math.min(100, el / span * 100) + "%";
     if (playCtx.clockId) $(playCtx.clockId).textContent = fmt(el);
   }
+  if (activeMode === "practice" && playCtx.clockId === "clock" && !playCtx.prefetched &&
+      el >= 1 && (au.readyState === 4 || el >= span * 0.7)) {
+    playCtx.prefetched = true;
+    preloadAudio(bag[bag.length - 1]?.f);
+  }
   if (listenPhase === "listen") {
     const dur = playCtx.duration || au.duration || 0;
     if (dur > 0) {
@@ -854,9 +917,9 @@ au.addEventListener("timeupdate", () => {
       updateMediaPositionState(au.currentTime, dur);
       if (ORDER_MODES[listenOrderIdx].id === "seq" && au.currentTime / dur > 0.35 && listenEntries.length > 1) {
         const nextEntry = listenEntries[(listenIdx + 1) % listenEntries.length];
-        if (nextEntry && nextTrackPreloadedFor !== nextEntry.clip.f) {
-          nextTrackPreloadedFor = nextEntry.clip.f;
-          preloadAudio(nextEntry.clip.f);
+        if (nextEntry && !playCtx.prefetched && sleepMode !== "one") {
+          playCtx.prefetched = true;
+          preloadAudio(listenIntroFile(nextEntry) || nextEntry.clip.f);
         }
       }
     }
@@ -876,6 +939,7 @@ function switchMode(m, studySlug, syncHash = true) {
   const changed = m !== activeMode;
   if (changed) {
     stopAudio();
+    clearPrefetch();
     pauseStudyAudios();
     activeMode = m;
     $("filterCard").classList.toggle("hidden", m !== "practice" && m !== "exam");
@@ -1134,6 +1198,7 @@ function refreshPool(resetBag = true) {
     const eligible = new Set(p);
     bag = bag.filter(it => eligible.has(it));
   }
+  if (activeMode === "practice") primeFirstTrack();
   $("next").disabled = !p.length;
   if (!p.length) $("poolInfo").textContent += " · 请放宽筛选范围";
   updateExamSetupHint();
@@ -1623,6 +1688,12 @@ function renderListenPlaylist() {
   }).join("") || `<p class="stats">没有找到匹配的曲目。</p>`;
   renderListenNowCard();
   updateMiniPlayerVisibility();
+  if (activeMode === "listen") primeFirstTrack();
+}
+
+function listenIntroFile(entry) {
+  if (listenFilter === "piano" || !$("listenIntro").checked || $("listenBlind").checked) return "";
+  return "听辨练习音频/曲前导听/" + LISTEN_GUIDES[entry.pieceKey][0] + ".m4a";
 }
 
 function playListenIndex(i, autoRevealReset = true, startAt = 0, withIntro = true) {
@@ -1632,7 +1703,6 @@ function playListenIndex(i, autoRevealReset = true, startAt = 0, withIntro = tru
   const entry = listenEntries[listenIdx];
   const it = entry.clip;
   listenLastClipId = it.id;
-  nextTrackPreloadedFor = "";
   saveListenPrefs();
   $("listenStatus").textContent = "";
   renderListenNowCard();
@@ -1675,11 +1745,11 @@ function playListenIndex(i, autoRevealReset = true, startAt = 0, withIntro = tru
   $("listenSeek").value = 0;
   $("miniProg").style.width = "0%";
   updateMediaSession(entry);
-  if (withIntro && listenFilter !== "piano" && $("listenIntro").checked && !$("listenBlind").checked) {
-    preloadAudio(it.f);
-    const id = LISTEN_GUIDES[entry.pieceKey][0];
-    playSegment("听辨练习音频/曲前导听/" + id + ".m4a", 0, true, "listenIntro", null, 0,
+  const intro = withIntro && listenIntroFile(entry);
+  if (intro) {
+    playSegment(intro, 0, true, "listenIntro", null, 0,
       updateListenPlayBtn, playMusic, () => {}, playMusic);
+    preloadAudio(it.f);
   } else playMusic();
   updateListenPlayBtn();
   updateMiniPlayerVisibility();
