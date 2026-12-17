@@ -1574,34 +1574,35 @@ function refreshPool(resetBag = true) {
 }
 document.querySelectorAll("#filterCard input").forEach(x => x.addEventListener("change", () => {
   savePracticePrefs();
-  refreshPool(x.type === "checkbox" || x.name === "pianoMode");
+  refreshPool((x.type === "checkbox" && x.id !== "fullPiano") || x.name === "pianoMode");
 }));
 $("hardListen").onchange = () => { savePracticePrefs(); refreshPool(true); };
 
 function buildWeightedBag(p) {
   const byPiece = {};
   p.forEach(it => (byPiece[it.piece] = byPiece[it.piece] || []).push(it));
-  const out = p.slice();
+  // 加权只影响出题顺序，每首曲目每轮随机选一个版本。
+  const tickets = [];
   const boostUnseen = $("unseenFirst").checked;
-  Object.entries(byPiece).forEach(([pk, clips]) => {
-    let extra = 0;
+  for (const pk of Object.keys(byPiece)) {
+    let weight = 1;
     if (isWeakPiece(pk)) {
       const s = stats[pk];
-      const avg = s.pts / (s.n * 4);
-      extra = avg < 0.5 ? 3 : 2;
+      weight = s.pts / (s.n * 4) < 0.5 ? 4 : 3;
     } else if (boostUnseen && isUnseenPiece(pk)) {
-      extra = 2;
+      weight = 3;
     }
-    for (let i = 0; i < extra; i++) out.push(clips[Math.floor(Math.random() * clips.length)]);
-  });
-  shuffle(out);
-  for (let i = 1; i < out.length - 1; i++) {
-    if (out[i].piece === out[i - 1].piece) {
-      const k = out.findIndex((x, idx) => idx > i && x.piece !== out[i - 1].piece);
-      if (k > i) [out[i], out[k]] = [out[k], out[i]];
-    }
+    for (let i = 0; i < weight; i++) tickets.push(pk);
   }
-  return out;
+  const order = [...new Set(shuffle(tickets))];
+  if (order.length > 1 && order[0] === cur?.piece) {
+    [order[0], order[1]] = [order[1], order[0]];
+  }
+  // 下一题从数组末尾取出。
+  return order.reverse().map(pk => {
+    const clips = byPiece[pk];
+    return clips[Math.floor(Math.random() * clips.length)];
+  });
 }
 
 // ================= 模式一：随机盲听 =================
@@ -1649,7 +1650,7 @@ function nextPractice() {
   judged = false;
   round.n++;
   if (round.n === 1) $("nextLabel").textContent = "下一题";
-  $("qno").textContent = `第 ${round.n} 题 · 本轮剩 ${bag.length} 段`;
+  $("qno").textContent = `第 ${round.n} 题 · 本轮剩 ${bag.length} 首`;
   renderPracticeBadges();
   $("ans").classList.add("hidden");
   $("rubric").classList.add("hidden");
