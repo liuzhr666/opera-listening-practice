@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238a2b2b'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' fill='%23fff'%3E%E2%99%AB%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>视频默写｜中外歌剧赏析</title>
+<title>期末背诵与视频默写｜中外歌剧赏析</title>
 <script>
 try {
   const t = localStorage.getItem("opera-quiz-theme");
@@ -286,28 +286,104 @@ try {
     .records-scroll table { min-width:540px; }
     .playlist { max-height:none; }
   }
+  .tabs { grid-template-columns:repeat(4,minmax(0,1fr)) repeat(3,auto); gap:6px; }
+  .tabs .tab { font-size:14px; padding:10px 8px; }
+  .tabs .tab:nth-child(n+5):not(.active) { background:none; border-color:transparent; color:var(--mute); }
+  .learn { padding:20px 24px; }
+  .learn-top,.learn-head,.learn-foot,.learn-line,.directory summary,.directory button { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .learn-top label { min-width:0; font-size:13px; color:var(--mute); white-space:nowrap; }
+  #deckWork { min-width:0; font-size:16px; font-weight:600; background:var(--card); }
+  #deckCount,#deckTotal { font-size:13px; color:var(--mute); white-space:nowrap; }
+  .learn .bar { height:4px; margin:12px 0 17px; }
+  .learn-tabs { display:grid; grid-template-columns:repeat(3,1fr); background:var(--soft); padding:4px; border-radius:11px; }
+  .learn-tabs button { padding:7px 1px; font-size:14px; background:none; border-color:transparent; color:var(--mute); border-radius:8px; }
+  .learn-tabs button[aria-pressed=true] { background:var(--card); color:var(--acc); font-weight:700; box-shadow:var(--shadow); }
+  #deckTopics { margin:12px 0 0; }
+  #deckPanel { padding:20px 0 0; }
+  .learn-head { color:var(--acc); font-size:13px; font-weight:600; }
+  .learn-head select { max-width:60%; font-size:13px; background:none; }
+  .learn h2 { margin:10px 0 5px; font-size:24px; line-height:1.4; font-family:"Songti SC","SimSun",serif; }
+  .learn p { margin:4px 0 12px; }
+  .learn-line { width:100%; border:none; border-radius:0; border-top:1px solid var(--line); text-align:left; font-size:15px; padding:13px 2px; }
+  .learn-line>span { color:var(--acc); font-size:13px; white-space:nowrap; }
+  .learn-line b { font-size:14px; display:block; color:var(--acc); margin:0 0 3px; }
+  .learn-line[aria-pressed=true] { background:var(--warn-soft); }
+  .learn-line[aria-pressed=true]>span { color:var(--warn); font-weight:700; }
+  .learn-note { font-size:14px; margin:8px 0 12px; }
+  .learn-note summary { color:var(--mute); cursor:pointer; padding:6px 0; }
+  .learn-note textarea { margin-top:6px; }
+  .learn-foot { flex-wrap:wrap; margin-top:14px; }
+  .learn-foot button { font-size:15px; padding:10px 14px; }
+  .learn-foot .primary { flex:1; }
+  .directory summary { cursor:pointer; font-weight:600; }
+  .directory summary:before { content:"＋"; color:var(--acc); }
+  .directory[open] summary:before { content:"−"; }
+  .directory summary span { margin-left:auto; font-weight:400; }
+  .directory button { width:100%; text-align:left; border:0; border-radius:0; border-bottom:1px solid var(--line); padding:10px 4px; font-size:15px; }
+  .directory button:hover { color:var(--acc); }
+  .directory button span { font-size:13px; color:var(--mute); white-space:nowrap; }
+  .directory h3 { margin:14px 0 3px; color:var(--acc); }
+  #deckWarning { color:var(--bad); }
+  @media(max-width:760px) {
+    .tabs { grid-template-columns:repeat(12,minmax(0,1fr)); gap:3px 5px; }
+    .tabs .tab { grid-column:span 3; padding:9px 0; font-size:14px; }
+    .tabs .tab:nth-child(n+5) { grid-column:span 4; padding:6px 0; font-size:13px; }
+    .learn { padding:14px; }
+    .learn-top label { font-size:0; gap:0; }
+    #deckWork { font-size:15px; max-width:100%; }
+    .learn h2 { font-size:22px; }
+    .learn-foot button { font-size:14px; padding:10px 9px; }
+    .learn-tabs button { font-size:13px; }
+    .learn-line { font-size:15px; }
+    #deckPanel { padding-top:14px; }
+  }
+
 </style>
 </head>
 <body>
 <main>
   <header class="topbar">
     <div>
-      <h1>中外歌剧视频默写</h1>
-      <p class="sub">先用速记卡背全剧资料，再看视频默写每一段，最后做 16 题模考。</p>
+      <h1>中外歌剧 · 期末复习</h1>
+      <p class="sub">按剧背诵 → 视频默写 → 16 题模考</p>
     </div>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="切换夜间模式">夜间</button>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="复习模式">
+    <button type="button" class="tab active" id="tab-recite" role="tab" aria-selected="true" aria-controls="mode-recite" tabindex="0" data-mode="recite">背诵</button>
     <button type="button" class="tab" id="tab-study" role="tab" aria-selected="false" aria-controls="mode-study" tabindex="-1" data-mode="study">速记卡</button>
-    <button type="button" class="tab active" id="tab-practice" role="tab" aria-selected="true" aria-controls="mode-practice" tabindex="0" data-mode="practice">视频默写</button>
+    <button type="button" class="tab" id="tab-practice" role="tab" aria-selected="false" aria-controls="mode-practice" tabindex="-1" data-mode="practice">视频默写</button>
     <button type="button" class="tab" id="tab-exam" role="tab" aria-selected="false" aria-controls="mode-exam" tabindex="-1" data-mode="exam">模拟考试</button>
-    <button type="button" class="tab" id="tab-listen" role="tab" aria-selected="false" aria-controls="mode-listen" tabindex="-1" data-mode="listen">视频连播</button>
+    <button type="button" class="tab" id="tab-listen" role="tab" aria-selected="false" aria-controls="mode-listen" tabindex="-1" data-mode="listen">随身听</button>
     <button type="button" class="tab" id="tab-compare" role="tab" aria-selected="false" aria-controls="mode-compare" tabindex="-1" data-mode="compare">易混对比</button>
     <button type="button" class="tab" id="tab-lyrics" role="tab" aria-selected="false" aria-controls="mode-lyrics" tabindex="-1" data-mode="lyrics">歌词默写</button>
   </nav>
 
   <p class="err hidden" role="alert" id="err"></p>
+
+  <section class="hidden" id="mode-recite" role="tabpanel" aria-labelledby="tab-recite" aria-hidden="true">
+    <div class="card learn">
+      <div class="learn-top">
+        <label>背诵范围 <select id="deckWork" aria-label="背诵范围"></select></label>
+        <span class="stats" id="deckCount"></span>
+      </div>
+      <div class="bar"><i id="deckBar"></i></div>
+      <div class="learn-tabs">
+        <button data-learn="course">按剧背诵</button>
+        <button data-learn="topic">专项抽背</button>
+        <button data-learn="miss" id="deckMiss">只背漏项</button>
+      </div>
+      <div id="deckTopics" class="chips hidden"></div>
+      <div id="deckPanel"></div>
+      <div class="stats" id="deckWarning" role="alert"></div>
+    </div>
+    <details class="card directory" id="deckIndex">
+      <summary>全部作品与进度 <span id="deckTotal"></span></summary>
+      <p class="stats">按剧背诵时，整张卡连续两次独立背全才算「已背熟」。专项抽背只更新对应知识点。视频默写和模考提交自评后，有对应卡片的漏项也会加入补背。</p>
+      <div id="deckList"></div>
+    </details>
+  </section>
 
   <details class="card" id="filterCard">
     <summary class="filter-summary">
@@ -375,7 +451,7 @@ try {
       <button type="button" id="pauseBtn" disabled>暂停 / 继续 <span class="k">Space</span></button>
       <button type="button" id="writeNow" disabled>收起画面，开始默写</button>
     </div>
-    <p class="stats" id="writeHint" style="margin:12px 0 6px">先写国籍、作曲家、生卒年和作品名，再写幕次、曲名、形式、人物与情景。最后补上这版的指挥和演员。</p>
+    <p class="stats" id="writeHint" style="margin:12px 0 6px">先写国籍、作曲家和作品名，中国歌剧加编剧。再写幕次、曲名、形式、人物与情景，按题补充版本、指挥和演员。</p>
     <div id="mineWrap">
       <textarea id="mine" aria-label="我的默写" placeholder="把答案写成一段完整的话…" disabled></textarea>
     </div>
@@ -398,10 +474,14 @@ try {
   <!-- 模式二：视频连播（手机 / 睡前连播） -->
   <section class="card hidden" id="mode-listen" role="tabpanel" aria-labelledby="tab-listen" aria-hidden="true" tabindex="0">
     <div class="q">
-      <h2 style="margin:0">视频连播</h2>
+      <h2 style="margin:0">作业连播</h2>
       <label class="pill-toggle"><input type="checkbox" id="listenBlind">隐藏曲名和提示</label>
     </div>
-    <p class="stats" style="margin:4px 0 10px">按作业顺序播放视频。按作品筛选时，部分曲目也可切换到钢琴或课堂录音。</p>
+    <p class="stats" style="margin:4px 0 10px">切到后台或锁屏前，先切换到纯音频并点播放。后台续播受手机系统和浏览器限制。</p>
+    <div class="controls" style="margin:0 0 10px">
+      <label class="pill-toggle"><input type="checkbox" id="listenAudio"> 纯音频 · 锁屏听</label>
+      <span class="stats" id="listenResume"></span>
+    </div>
     <div class="chips" id="listenFilters"></div>
 
     <div class="player-stage" id="listenStage">
@@ -517,7 +597,7 @@ try {
       </div>
       <div id="factList"></div>
     </section>
-    <section class="study-group hidden" id="study-1" data-study-slug="requirements"><div class="study-group-head"><h3>考核与答题</h3><button type="button" class="sm study-toggle-all">全部展开</button></div><details class="study-question"><summary>随堂听辨占多少？跟两项开卷考试怎样区分？</summary><p>随堂听辨占 40%；期中开卷、期末开卷、日常考核及考勤各占 20%。网站的模拟卷和四点自评用于练习。</p><a href="听辨练习音频/考点图谱/课程_资料图6_学期成绩计算.jpg" target="_blank" rel="noopener"><img loading="lazy" src="听辨练习音频/考点图谱/课程_资料图6_学期成绩计算.jpg" alt="本学期成绩计算（点击查看原图）"></a></details><details class="study-question"><summary>听到一段音乐，答案从哪里写起？</summary><p>先写国别、作曲家、作品，再写是哪一幕、哪位角色、什么声部或演唱形式、哪首曲子。器乐写主题、调式或主奏乐器。问到版本时，再写课堂所用的剧院、指挥或演员。</p></details><details class="study-question"><summary>哪些作业要求背写歌词，哪些要识谱学唱？</summary><p>《长征》的《神圣的自由谁敢来侵犯》《三月桃花心中开》要求背唱，并练写开头两三句。《卡门》的斗牛士主题要求会背、会唱。《茶花女》的爱情主题要唱出八小节音名。《现在你再不要去做情郎》和《欢乐颂》要求识谱学唱。</p></details><details class="study-question"><summary>期末开卷答卷什么时候交？随堂听辨在哪一周？</summary><p>12 月 14 日发开卷试题，12 月 18 日总复习，12 月 25 日课前交开卷答卷。随堂听辨安排在第 15 教学周。</p></details></section><section class="study-group hidden" id="study-2" data-study-slug="scores"><div class="study-group-head"><h3>识谱与背唱</h3><button type="button" class="sm study-toggle-all">全部展开</button></div><p class="stats">《长征》两首要背唱，练写开头两三句。斗牛士主题要会背会唱，另三首看谱练唱。<a href="#lyrics">去默写歌词 ›</a></p>
+    <section class="study-group hidden" id="study-1" data-study-slug="requirements"><div class="study-group-head"><h3>考核与答题</h3><button type="button" class="sm study-toggle-all">全部展开</button></div><details class="study-question"><summary>随堂听辨占多少？跟两项开卷考试怎样区分？</summary><p>随堂听辨占 40%；期中开卷、期末开卷、日常考核及考勤各占 20%。第 14 周总复习明确只考本学期课后作业，包括《弄臣》三段。共 16 题，每题播放不超过 2 分钟，答题 90 秒。六项自查只用于练习。</p><a href="听辨练习音频/考点图谱/课程_资料图6_学期成绩计算.jpg" target="_blank" rel="noopener"><img loading="lazy" src="听辨练习音频/考点图谱/课程_资料图6_学期成绩计算.jpg" alt="本学期成绩计算（点击查看原图）"></a></details><details class="study-question"><summary>听到一段音乐，答案从哪里写起？</summary><p>国籍和作曲家连写，中国歌剧另写编剧。点明作品、幕场、曲名或本次播放的主题。声乐写角色、声部、演唱形式和事情的起因，器乐写描写的场面和音乐特点。按题补上课堂赏析版的剧院、指挥和饰演者。</p></details><details class="study-question"><summary>哪些作业要求背写歌词，哪些要识谱学唱？</summary><p>《长征》的《神圣的自由谁敢来侵犯》《三月桃花心中开》要求背唱，并练写开头两三句。《卡门》的斗牛士主题要求会背、会唱。《茶花女》的爱情主题要唱出八小节音名。《现在你再不要去做情郎》和《欢乐颂》要求识谱学唱。</p></details><details class="study-question"><summary>期末开卷答卷什么时候交？随堂听辨在哪一周？</summary><p>12 月 14 日发开卷试题，12 月 18 日总复习，12 月 25 日课前交开卷答卷。随堂听辨安排在第 15 教学周。</p></details></section><section class="study-group hidden" id="study-2" data-study-slug="scores"><div class="study-group-head"><h3>识谱与背唱</h3><button type="button" class="sm study-toggle-all">全部展开</button></div><p class="stats">《长征》两首要背唱，练写开头两三句。斗牛士主题要会背会唱，另三首看谱练唱。<a href="#lyrics">去默写歌词 ›</a></p>
       <details class="study-question"><summary>《长征》神圣的自由：看谱练唱</summary><p>按原谱背唱，再合上谱默写开头两三句。</p><a href="听辨练习音频/考点图谱/简谱_神圣的自由谁敢来侵犯.jpg" target="_blank" rel="noopener"><img loading="lazy" src="听辨练习音频/考点图谱/简谱_神圣的自由谁敢来侵犯.jpg" alt="《长征》神圣的自由原谱（点击查看原图）"></a><audio controls preload="none" src="听辨练习音频/q98-score.m4a?v=cd183f3c2112" aria-label="《长征》神圣的自由纯钢琴示范"></audio></details>
       <details class="study-question"><summary>《长征》三月桃花：看谱练唱</summary><p>按原谱背唱，注意歌词里的“阳雀”和“做双鞋”。</p><a href="听辨练习音频/考点图谱/简谱_三月桃花心中开.jpg" target="_blank" rel="noopener"><img loading="lazy" src="听辨练习音频/考点图谱/简谱_三月桃花心中开.jpg" alt="《长征》三月桃花原谱（点击查看原图）"></a><audio controls preload="none" src="听辨练习音频/q99-score.m4a?v=916c3dd9b251" aria-label="《长征》三月桃花纯钢琴示范"></audio></details>
       <details class="study-question"><summary>《卡门》斗牛士主题：看谱练唱</summary><p>看谱背唱，注意后半段的变化音和装饰音。</p><a href="听辨练习音频/考点图谱/卡门_资料图5_斗牛士主题学唱.jpg" target="_blank" rel="noopener"><img loading="lazy" src="听辨练习音频/考点图谱/卡门_资料图5_斗牛士主题学唱.jpg" alt="《卡门》斗牛士主题原谱（点击查看原图）"></a><audio controls preload="none" src="听辨练习音频/q103-score.m4a?v=56fb13f09e05" aria-label="《卡门》斗牛士主题纯钢琴示范"></audio></details>
@@ -584,8 +664,8 @@ try {
   <section class="card hidden" id="mode-exam" role="tabpanel" aria-labelledby="tab-exam" aria-hidden="true" tabindex="0">
     <div id="exam-setup">
       <h2>模拟考试（16 题）</h2>
-      <p class="stats" style="margin:0 0 10px"><b>14 道作业视频 ＋ 2 道钢琴</b>，同一曲目只考一次。《长征》《茶花女》《卡门》合计至少 9 道。</p>
-      <p class="stats" style="margin:0 0 10px">按课堂展示的题型拟题。每题写明作曲家和国籍，中国歌剧另写编剧。其余内容按题目要求作答，交卷后对照卷面答案。</p>
+      <p class="stats" style="margin:0 0 10px"><b>每题播放不超过 2 分钟，收起画面后默写 90 秒。</b>时间到会提醒，可继续填写。</p>
+      <p class="stats" style="margin:0 0 10px">练习配题为 14 道作业视频、2 道钢琴，按曲目去重。《长征》《茶花女》《卡门》各至少 3 道。《弄臣》三段先在速记卡练文字题。</p>
       <div class="controls">
         <button type="button" class="primary" id="startExam">开始模拟考试</button>
       </div>
@@ -610,7 +690,8 @@ try {
         <button type="button" class="ok" id="examFinish">交卷对答案</button>
       </div>
       <div class="exam-question" id="examQuestion" aria-live="polite"></div>
-      <p class="stats" style="margin:8px 0 6px">每题写明作曲家和国籍，中国歌剧另写编剧。切题自动暂存。</p>
+      <p class="stats" style="margin:8px 0 6px">国籍和作曲家连写，中国歌剧加编剧。写清情景，节选点明主题，逐项答完小问。</p>
+      <p id="examCountdown" class="stats" style="margin:4px 0;font-weight:700"></p>
       <textarea id="examAns" aria-label="模考作答" aria-describedby="examQuestion" placeholder="答题区 · 按题意写成一段话…"></textarea>
     </div>
 
@@ -678,7 +759,7 @@ try {
   </div>
 </div>
 <script>
-const ITEMS = [{"id": "q01", "f": "听辨练习视频/q01.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "序曲", "ans": "中国作曲家印青的歌剧《长征》序曲，国家大剧院原创，邹静之编剧，2016 年 7 月 1 日首演；国家大剧院版，首演指挥吕嘉", "cue": "号角式开头；第一主题像奔腾的激流，第二主题是进行曲，与《神圣的自由》相联系", "head": false, "piece": "长征::序曲", "src": "作业/第一次/1、《长征》片头“序曲”（7‘04）.mp4", "audio": {"duration": 424.416, "active": [0.0, 423.0], "cuts": {"opening": 0.0, "theme": 101.9, "peak": 289.5}}}, {"id": "q97", "f": "听辨练习音频/q97.m4a?v=6fbaf65cda91", "opera": "长征", "origin": "纯钢琴", "hw": true, "title": "长征序曲主题（纯钢琴）", "ans": "中国作曲家印青的歌剧《长征》序曲主题；国家大剧院版，首演指挥吕嘉", "cue": "C 大调，进行曲般稳健向前", "head": true, "piece": "长征::序曲", "src": "课堂示范转写重奏", "audio": {"duration": 55.403, "active": [0.1, 53.3], "cuts": {"opening": 0.1, "theme": 19.5, "peak": 23.2}}}, {"id": "q72", "f": "听辨练习音频/q72.m4a", "opera": "长征", "origin": "课堂原声", "hw": true, "title": "序曲主题（老师钢琴，9 月 20 日）", "ans": "中国作曲家印青的歌剧《长征》序曲主题；国家大剧院版，首演指挥吕嘉", "cue": "C 大调，进行曲般稳健向前", "head": true, "piece": "长征::序曲", "src": "课程录播/钢琴听辨/05_长征_序曲主题_老师课堂钢琴示范.wav 1:41.0–2:34.5", "audio": {"duration": 53.504, "active": [0.1, 52.8], "cuts": {"opening": 0.1, "theme": 22.3, "peak": 23.8}}, "listenOnly": true}, {"id": "q107", "f": "听辨练习音频/q107.m4a", "opera": "长征", "origin": "课堂实弹", "hw": true, "title": "序曲主题（课堂实弹）", "ans": "中国作曲家印青的歌剧《长征》序曲主题；国家大剧院版，首演指挥吕嘉", "cue": "C 大调，进行曲般稳健向前", "head": true, "piece": "长征::序曲", "src": "课程录播/钢琴听辨/05_长征_序曲主题_老师课堂钢琴示范.wav 1:41.0–2:34.5（从原录音分离琴声）", "audio": {"duration": 53.522, "active": [0.0, 52.8], "cuts": {"opening": 0.0, "theme": 22.3, "peak": 23.8}}, "listenOnly": true}, {"id": "q02", "f": "听辨练习视频/q02.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "一幕男声合唱《神圣的自由谁敢来侵犯》", "ans": "中国作曲家印青的歌剧《长征》第一幕男声合唱《神圣的自由谁敢来侵犯》，红军撤离瑞金前誓死保卫苏维埃；国家大剧院版，首演指挥吕嘉", "cue": "雄壮男声，4/4 进行曲；“神圣的自由谁敢来侵犯”", "head": false, "piece": "长征::神圣的自由", "src": "作业/第一次/2、《长征》一幕男声合唱“神圣的自由谁敢来侵犯”（2‘51）.mp4", "audio": {"duration": 170.656, "active": [0.9, 170.6], "cuts": {"opening": 0.9, "theme": 79.0, "peak": 158.0}}}, {"id": "q98", "f": "听辨练习音频/q98.m4a?v=f08e6af412c5", "opera": "长征", "origin": "纯钢琴", "hw": true, "title": "神圣的自由谁敢来侵犯（纯钢琴）", "ans": "中国作曲家印青的歌剧《长征》第一幕男声合唱《神圣的自由谁敢来侵犯》，红军撤离瑞金前誓死保卫苏维埃；国家大剧院版，首演指挥吕嘉", "cue": "听进行曲节奏和开头的附点。", "head": true, "piece": "长征::神圣的自由", "src": "课堂带唱钢琴转写，C 调，按谱补全主旋律", "audio": {"duration": 34.342, "active": [0.1, 32.6], "cuts": {"opening": 0.1, "theme": 4.4, "peak": 16.1}}}, {"id": "q03", "f": "听辨练习视频/q03.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "一幕男女声二重唱《我不知道该说些什么》", "ans": "中国作曲家印青的歌剧《长征》第一幕男女声二重唱《我不知道该说些什么》，彭政委与洪医生离别，洪医生留下照顾伤员；国家大剧院版，首演指挥吕嘉", "cue": "一男一女，抒情、不舍", "head": false, "piece": "长征::我不知道该说些什么", "src": "作业/第一次/3、《长征》一幕男女声二重唱“我不知道该说些什么”(4'20).mp4", "audio": {"duration": 260.608, "active": [0.6, 260.6], "cuts": {"opening": 0.6, "theme": 90.2, "peak": 247.7}}}, {"id": "q05", "f": "听辨练习视频/q05.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "三幕男声合唱《这里是热闹的集市》", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”男声合唱《这里是热闹的集市》，表现集市公平交易；国家大剧院版，首演指挥吕嘉", "cue": "轻快热闹的男声合唱，叫卖感", "head": false, "piece": "长征::这里是热闹的集市", "src": "作业/第二次/1、三幕男声合唱“这里是热闹的集市”（2‘22）.mp4", "audio": {"duration": 141.973, "active": [0.0, 141.7], "cuts": {"opening": 0.0, "theme": 38.4, "peak": 99.9}}}, {"id": "q06", "f": "听辨练习视频/q06.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "三幕《三月桃花心中开》", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”女声独唱加混声合唱《三月桃花心中开》，拉歌时引出的江西民歌，第六幕以女声合唱再现；国家大剧院版，首演指挥吕嘉", "cue": "竹笛引入，五声民歌味；“正月阳雀飞上崖”", "head": false, "piece": "长征::三月桃花心中开", "src": "作业/第二次/2、三幕“三月桃花心中开”独唱加合唱(4'00).mp4", "audio": {"duration": 240.171, "active": [0.0, 240.1], "cuts": {"opening": 0.0, "theme": 76.6, "peak": 194.8}}}, {"id": "q99", "f": "听辨练习音频/q99.m4a?v=c6d4c4cffbe1", "opera": "长征", "origin": "纯钢琴", "hw": true, "title": "三月桃花心中开（纯钢琴）", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”女声独唱加混声合唱《三月桃花心中开》，拉歌时引出的江西民歌；国家大剧院版，首演指挥吕嘉", "cue": "低音 6 起句，五声民歌旋律。", "head": true, "piece": "长征::三月桃花心中开", "src": "课堂带唱钢琴转写，F 调，按谱补全主旋律", "audio": {"duration": 35.968, "active": [0.1, 34.4], "cuts": {"opening": 0.1, "theme": 11.6, "peak": 12.6}}}, {"id": "q76", "f": "听辨练习音频/q76.m4a", "opera": "长征", "origin": "课堂原声", "hw": true, "title": "三幕《三月桃花心中开》（课堂带唱）", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”女声独唱加混声合唱《三月桃花心中开》，拉歌时引出的江西民歌；国家大剧院版，首演指挥吕嘉", "cue": "1=F，低音 6 6 1 2 2 1 低音 6，五声民歌味", "head": true, "piece": "长征::三月桃花心中开", "src": "课程录播/钢琴听辨/04_长征_三月桃花心中开_课堂讲解与带唱.wav 0:27.0–1:01.0", "audio": {"duration": 34.005, "active": [0.1, 33.9], "cuts": {"opening": 0.1, "theme": 8.1, "peak": 16.4}}, "listenOnly": true}, {"id": "q111", "f": "听辨练习音频/q111.m4a", "opera": "长征", "origin": "课堂实弹", "hw": true, "title": "三幕《三月桃花心中开》（课堂实弹）", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”女声独唱加混声合唱《三月桃花心中开》，拉歌时引出的江西民歌；国家大剧院版，首演指挥吕嘉", "cue": "1=F，低音 6 6 1 2 2 1 低音 6，五声民歌味", "head": true, "piece": "长征::三月桃花心中开", "src": "课程录播/钢琴听辨/04_长征_三月桃花心中开_课堂讲解与带唱.wav 0:27.0–1:01.0（从原录音分离琴声）", "audio": {"duration": 34.017, "active": [0.0, 34.0], "cuts": {"opening": 0.0, "theme": 8.1, "peak": 12.3}}, "listenOnly": true}, {"id": "q07", "f": "听辨练习视频/q07.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "四幕男声合唱《波涛》", "ans": "中国作曲家印青的歌剧《长征》第四幕“泸定桥”男声四部合唱《波涛》，表现泸定桥战斗胜利后的豪迈气概；国家大剧院版，首演指挥吕嘉", "cue": "男声合唱，大小调交替，豪迈；“波涛啊，你在我们的脚下”", "head": false, "piece": "长征::波涛", "src": "作业/第二次/3、四幕男声“波涛合唱”（2‘25）.mp4", "audio": {"duration": 145.334, "active": [0.0, 145.3], "cuts": {"opening": 0.0, "theme": 26.0, "peak": 119.5}}}, {"id": "q106", "f": "听辨练习视频/q106.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "五幕二场《打支山歌过横排》与《我的爱人，你可听见》", "ans": "中国作曲家印青的歌剧《长征》第五幕第二场，先是平伢子与战友的男声三重唱，随后是彭政委的咏叹调《我的爱人，你可听见》。国家大剧院电影版中，彭政委由阎维文饰演。", "cue": "先听三人唱江西山歌，再听彭政委独自呼唤爱人。", "head": true, "piece": "长征::打支山歌过横排与我的爱人", "src": "微信课程资料/f412ad3d2fe16437eff0ced8abb230a1.mp4", "audio": {"duration": 329.096, "active": [0.5, 329.0], "cuts": {"opening": 0.5, "theme": 69.1, "peak": 314.8}}}, {"id": "q09", "f": "听辨练习视频/q09.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "五幕二场平伢子咏叹调《走不动了》", "ans": "中国作曲家印青的歌剧《长征》第五幕二场，平伢子的男声咏叹调《走不动了》，尝野菜中毒陷入沼泽，牺牲前“向新中国致敬”；国家大剧院版，首演指挥吕嘉", "cue": "年轻男声，悲壮；“向新中国致敬”", "head": false, "piece": "长征::走不动了", "src": "微信课程资料/24c22ccf3c6a555bbf6cd02a551371a1.mp4", "audio": {"duration": 467.023, "active": [0.1, 467.0], "cuts": {"opening": 0.1, "theme": 96.9, "peak": 436.6}}}, {"id": "q10", "f": "听辨练习视频/q10.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "六幕洪医生咏叹调《爱人，我最亲爱的人》", "ans": "中国作曲家印青的歌剧《长征》第六幕，洪医生的女声咏叹调《爱人，我最亲爱的人》，临刑前写血书，“还魂”手法再现；国家大剧院版，首演指挥吕嘉", "cue": "女声独唱，狱中血书；“让我的热血像鲜花一样开满春天”", "head": false, "piece": "长征::爱人我最亲爱的人", "src": "微信课程资料/长征_六幕_爱人我最亲爱的人_8分39秒.mp4", "audio": {"duration": 519.013, "active": [0.0, 518.4], "cuts": {"opening": 0.0, "theme": 155.9, "peak": 494.7}}}, {"id": "q18", "f": "听辨练习视频/q18.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "序曲（先悲剧主题，后爱情主题）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲，先是描写薇奥列塔悲惨命运的“悲剧主题”，后是渴望美好爱情的“爱情主题”；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "开头弦乐极弱像喘息＝悲剧主题；抒情长旋律＝爱情主题", "head": false, "piece": "茶花女::序曲", "src": "微信课程资料/茶花女_序曲_3分34秒.mp4", "audio": {"duration": 213.902, "active": [0.0, 213.9], "cuts": {"opening": 0.0, "theme": 84.8, "peak": 125.4}}}, {"id": "q21", "f": "听辨练习视频/q21.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "一幕《饮酒歌》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第一幕男女声二重唱加混声合唱《饮酒歌》，薇奥列塔家宴会，3/8 拍；1994 年英国皇家歌剧院版，指挥索尔蒂，乔治·乌饰薇奥列塔", "cue": "3/8 拍举杯摇摆，男声先唱，合唱应和", "head": false, "piece": "茶花女::饮酒歌", "src": "微信课程资料/茶花女_一幕二重唱_饮酒歌_3分01秒.mp4", "audio": {"duration": 181.046, "active": [0.1, 180.0], "cuts": {"opening": 0.1, "theme": 57.6, "peak": 167.1}}}, {"id": "q22", "f": "听辨练习视频/q22.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "一幕二重唱《有一天，幸福的一天》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第一幕男女声二重唱《有一天，幸福的一天》，阿尔弗莱德向薇奥列塔表白，唱出爱情主题；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "男高音唱出序曲的爱情主题", "head": false, "piece": "茶花女::有一天幸福的一天", "src": "微信课程资料/茶花女_一幕二重唱_有一天幸福的一天_3分20秒.mp4", "audio": {"duration": 200.179, "active": [1.8, 200.0], "cuts": {"opening": 1.8, "theme": 100.8, "peak": 168.3}}}, {"id": "q100", "f": "听辨练习音频/q100.m4a?v=1f5e45dacdf7", "opera": "茶花女", "origin": "纯钢琴", "hw": true, "title": "序曲·悲剧主题（纯钢琴）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“悲剧主题”，描写薇奥列塔的悲剧命运；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "b 小调，高音区一片和声、半音下行，像喘息", "head": true, "piece": "茶花女::序曲·悲剧主题", "src": "课堂示范转写重奏", "audio": {"duration": 29.443, "active": [0.0, 27.5], "cuts": {"opening": 0.0, "theme": 8.6, "peak": 10.9}}}, {"id": "q77", "f": "听辨练习音频/q77.m4a", "opera": "茶花女", "origin": "课堂原声", "hw": true, "title": "序曲·悲剧主题（老师钢琴，10 月 23 日）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“悲剧主题”，描写薇奥列塔的悲剧命运；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "b 小调，高音区一片和声、半音下行，像喘息", "head": true, "piece": "茶花女::序曲·悲剧主题", "src": "课程录播/钢琴听辨/01_茶花女_悲剧主题讲解与钢琴示范.wav 1:02.5–1:28.5", "audio": {"duration": 26.005, "active": [0.0, 25.9], "cuts": {"opening": 0.0, "theme": 4.7, "peak": 10.8}}, "listenOnly": true}, {"id": "q108", "f": "听辨练习音频/q108.m4a", "opera": "茶花女", "origin": "课堂实弹", "hw": true, "title": "序曲·悲剧主题（课堂实弹）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“悲剧主题”，描写薇奥列塔的悲剧命运；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "b 小调，高音区一片和声、半音下行，像喘息", "head": true, "piece": "茶花女::序曲·悲剧主题", "src": "课程录播/钢琴听辨/01_茶花女_悲剧主题讲解与钢琴示范.wav 1:02.5–1:28.5（从原录音分离琴声）", "audio": {"duration": 26.006, "active": [0.0, 26.0], "cuts": {"opening": 0.0, "theme": 4.7, "peak": 10.8}}, "listenOnly": true}, {"id": "q101", "f": "听辨练习音频/q101.m4a?v=48807e89ca55", "opera": "茶花女", "origin": "纯钢琴", "hw": true, "title": "序曲·爱情主题（纯钢琴）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“爱情主题”，表现薇奥列塔对美好爱情的渴望，一幕阿尔弗莱德表白时再现；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "课堂钢琴用 E 大调，听高音延长后的级进下行。", "head": true, "piece": "茶花女::序曲·爱情主题", "src": "课堂示范转写重奏，E 大调", "audio": {"duration": 30.349, "active": [0.0, 28.7], "cuts": {"opening": 0.0, "theme": 7.2, "peak": 10.0}}}, {"id": "q80", "f": "听辨练习音频/q80.m4a", "opera": "茶花女", "origin": "课堂原声", "hw": true, "title": "序曲·爱情主题（老师钢琴，10 月 23 日）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“爱情主题”，表现薇奥列塔对美好爱情的渴望，一幕阿尔弗莱德表白时再现；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "E 大调，抒情的长旋律，高音延长后级进下行", "head": true, "piece": "茶花女::序曲·爱情主题", "src": "课程录播/钢琴听辨/02_茶花女_爱情主题讲解与钢琴示范.wav 0:00.0–0:28.5", "audio": {"duration": 28.501, "active": [0.0, 28.3], "cuts": {"opening": 0.0, "theme": 3.1, "peak": 13.7}}, "listenOnly": true}, {"id": "q109", "f": "听辨练习音频/q109.m4a", "opera": "茶花女", "origin": "课堂实弹", "hw": true, "title": "序曲·爱情主题（课堂实弹）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“爱情主题”，表现薇奥列塔对美好爱情的渴望，一幕阿尔弗莱德表白时再现；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "E 大调，抒情的长旋律，高音延长后级进下行", "head": true, "piece": "茶花女::序曲·爱情主题", "src": "课程录播/钢琴听辨/02_茶花女_爱情主题讲解与钢琴示范.wav 0:00.0–0:28.5（从原录音分离琴声）", "audio": {"duration": 28.514, "active": [0.0, 28.4], "cuts": {"opening": 0.0, "theme": 3.1, "peak": 13.7}}, "listenOnly": true}, {"id": "q23", "f": "听辨练习视频/q23.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "二幕一场《你在普罗文察地方》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第二幕第一场，老阿芒的男中音咏叹调《你在普罗文察地方》，劝儿子回家乡；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "男中音，摇篮曲般伴奏，大小调交替、装饰音多", "head": false, "piece": "茶花女::你在普罗文察地方", "src": "微信课程资料/茶花女_二幕男中音咏叹调_你在普罗文察地方_2分34秒.mp4", "audio": {"duration": 153.856, "active": [0.3, 153.8], "cuts": {"opening": 0.3, "theme": 78.1, "peak": 87.3}}}, {"id": "q24", "f": "听辨练习视频/q24.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "二幕二场《吉普赛女郎之歌》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第二幕第二场女声合唱《吉普赛女郎之歌》，弗洛拉家化装舞会，宾客扮吉普赛女郎占卜，戏中戏；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "女声合唱，载歌载舞", "head": false, "piece": "茶花女::吉普赛女郎之歌", "src": "微信课程资料/茶花女_二幕女声合唱_吉普赛女郎之歌_4分03秒.mp4", "audio": {"duration": 242.765, "active": [0.0, 242.7], "cuts": {"opening": 0.0, "theme": 67.2, "peak": 230.5}}}, {"id": "q25", "f": "听辨练习视频/q25.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "二幕二场《西班牙（马德里）斗牛士之歌》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第二幕第二场男声合唱加混声合唱《西班牙（马德里）斗牛士之歌》，男宾客扮马德里斗牛士，戏中戏；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "男声合唱起，混声推向高潮", "head": false, "piece": "茶花女::西班牙斗牛士之歌", "src": "微信课程资料/茶花女_二幕合唱_斗牛士之歌_2分43秒.mp4", "audio": {"duration": 163.097, "active": [0.0, 163.0], "cuts": {"opening": 0.0, "theme": 80.8, "peak": 150.4}}}, {"id": "q26", "f": "听辨练习视频/q26.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "三幕幕间曲", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕幕间曲，再现悲剧主题，由小调转大调，渐弱结束；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "开头就是悲剧主题，极弱；无人声", "head": false, "piece": "茶花女::三幕幕间曲", "src": "微信课程资料/茶花女_三幕幕间曲_3分40秒.mp4", "audio": {"duration": 220.102, "active": [0.1, 220.1], "cuts": {"opening": 0.1, "theme": 75.3, "peak": 129.1}}}, {"id": "q102", "f": "听辨练习音频/q102.m4a?v=b27be94c608b", "opera": "茶花女", "origin": "纯钢琴", "hw": true, "title": "第三幕幕间曲（纯钢琴）", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕幕间曲，再现悲剧主题，小调转大调，渐弱结束；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "小调、轻弱、悲伤，与序曲悲剧主题相连", "head": true, "piece": "茶花女::三幕幕间曲", "src": "课堂示范转写重奏", "audio": {"duration": 58.561, "active": [0.1, 56.7], "cuts": {"opening": 0.1, "theme": 8.8, "peak": 43.9}}}, {"id": "q84", "f": "听辨练习音频/q84.m4a", "opera": "茶花女", "origin": "课堂原声", "hw": true, "title": "三幕幕间曲（老师钢琴，10 月 30 日）", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕幕间曲，再现悲剧主题，小调转大调，渐弱结束；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "小调、轻弱、悲伤，与序曲悲剧主题相连", "head": true, "piece": "茶花女::三幕幕间曲", "src": "课程录播/钢琴听辨/07_茶花女_第三幕幕间曲_老师课堂钢琴示范.wav 0:46.0–1:42.0", "audio": {"duration": 56.0, "active": [0.1, 55.9], "cuts": {"opening": 0.1, "theme": 16.5, "peak": 43.6}}, "listenOnly": true}, {"id": "q110", "f": "听辨练习音频/q110.m4a", "opera": "茶花女", "origin": "课堂实弹", "hw": true, "title": "三幕幕间曲（课堂实弹）", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕幕间曲，再现悲剧主题，小调转大调，渐弱结束；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "小调、轻弱、悲伤，与序曲悲剧主题相连", "head": true, "piece": "茶花女::三幕幕间曲", "src": "课程录播/钢琴听辨/07_茶花女_第三幕幕间曲_老师课堂钢琴示范.wav 0:46.0–1:42.0（从原录音分离琴声）", "audio": {"duration": 56.007, "active": [0.1, 56.0], "cuts": {"opening": 0.1, "theme": 16.5, "peak": 43.7}}, "listenOnly": true}, {"id": "q27", "f": "听辨练习视频/q27.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "三幕咏叹调《永别了》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕女高音咏叹调《永别了》，病重的薇奥列塔读信后向人生告别；1994 年英国皇家歌剧院版，指挥索尔蒂，乔治·乌饰薇奥列塔", "cue": "女高音独唱，虚弱哀伤", "head": false, "piece": "茶花女::永别了", "src": "微信课程资料/茶花女_三幕咏叹调_永别了_2分35秒.mp4", "audio": {"duration": 154.738, "active": [0.0, 154.7], "cuts": {"opening": 0.0, "theme": 44.2, "peak": 111.7}}}, {"id": "q28", "f": "听辨练习视频/q28.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "三幕二重唱《让我们离开巴黎》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕男女声二重唱《让我们离开巴黎》，薇奥列塔与阿尔弗莱德重逢，憧憬离开喧嚣走向新生活；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "男女轮唱，安静、摇篮曲节奏", "head": false, "piece": "茶花女::让我们离开巴黎", "src": "微信课程资料/茶花女_三幕二重唱_让我们离开巴黎_4分27秒.mp4", "audio": {"duration": 266.89, "active": [0.5, 266.8], "cuts": {"opening": 14.9, "theme": 136.7, "peak": 184.4}}}, {"id": "q36", "f": "听辨练习视频/q36.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "序曲（斗牛场主题→斗牛士主题→悲剧主题）", "ans": "法国作曲家比才的歌剧《卡门》序曲，依次呈现斗牛场外欢腾主题（出现三次，回旋曲式）、斗牛士主题与悲剧主题；1987 年大都会版，指挥詹姆斯·列文", "cue": "开头全乐队强奏、快速、镲声；中段“斗牛勇士快准备”；结尾低沉紧张", "head": false, "piece": "卡门::序曲", "src": "微信课程资料/卡门_序曲_3分40秒.mp4", "audio": {"duration": 220.055, "active": [0.0, 219.8], "cuts": {"opening": 0.0, "theme": 72.3, "peak": 116.7}}}, {"id": "q92", "f": "听辨练习音频/q92.m4a?v=803234400f0b", "opera": "卡门", "origin": "纯钢琴", "hw": true, "title": "序曲·悲剧主题（纯钢琴）", "ans": "法国作曲家比才的歌剧《卡门》序曲中的“悲剧主题”，增二度、下行模进，预示卡门的爱情悲剧；1987 年大都会版，指挥詹姆斯·列文", "cue": "低音区下行：半音—增二度—半音，一组比一组低；低音 D 重击", "head": true, "piece": "卡门::序曲·悲剧主题", "src": "按乐队录音转写大提琴旋律与低音重音", "audio": {"duration": 59.49, "active": [0.5, 57.6], "cuts": {"opening": 0.5, "theme": 13.0, "peak": 29.9}}}, {"id": "q39", "f": "听辨练习视频/q39.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "一幕童声合唱《跟着士兵来换岗》", "ans": "法国作曲家比才的歌剧《卡门》第一幕童声合唱《跟着士兵来换岗》，孩子们假扮士兵走在换岗队伍前，旋律模仿军号；1987 年大都会版，指挥詹姆斯·列文", "cue": "童声！军号音型", "head": false, "piece": "卡门::跟着士兵来换岗", "src": "微信课程资料/卡门_一幕童声合唱_跟着士兵来换岗_1分23秒.mp4", "audio": {"duration": 83.383, "active": [0.0, 83.3], "cuts": {"opening": 0.0, "theme": 28.7, "peak": 71.2}}}, {"id": "q40", "f": "听辨练习视频/q40.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "一幕咏叹调《爱情像一只自由的鸟》（哈巴涅拉）", "ans": "法国作曲家比才的歌剧《卡门》第一幕卡门的女中音咏叹调《爱情像一只自由的鸟》（哈巴涅拉），西班牙舞曲节奏，表达追求自由的爱情观；1987 年大都会版，指挥詹姆斯·列文", "cue": "女中音，慵懒的哈巴涅拉节奏、半音下行", "head": false, "piece": "卡门::哈巴涅拉", "src": "微信课程资料/卡门_一幕咏叹调_爱情像一只自由的鸟_4分30秒.mp4", "audio": {"duration": 269.56, "active": [0.5, 269.5], "cuts": {"opening": 3.2, "theme": 119.4, "peak": 257.0}}}, {"id": "q122", "f": "听辨练习音频/q122.m4a?v=c5bb87c27d75", "opera": "卡门", "origin": "纯钢琴", "hw": true, "title": "哈巴涅拉《爱情像一只自由的鸟》（纯钢琴）", "ans": "法国作曲家比才的歌剧《卡门》第一幕卡门的女中音咏叹调《爱情像一只自由的鸟》（哈巴涅拉），西班牙舞曲节奏，表达追求自由的爱情观；1987 年大都会版，指挥詹姆斯·列文", "cue": "开头同音反复，再半音下行。先听单旋律，第二遍加入低音舞曲节奏。", "head": true, "piece": "卡门::哈巴涅拉", "src": "按本学期《哈巴涅拉》作业视频编配的钢琴练习版", "audio": {"duration": 34.366, "active": [0.0, 32.7], "cuts": {"opening": 0.0, "theme": 11.4, "peak": 19.8}}}, {"id": "q103", "f": "听辨练习音频/q103.m4a?v=3e0f063e8bce", "opera": "卡门", "origin": "纯钢琴", "hw": true, "title": "斗牛士主题（纯钢琴）", "ans": "法国作曲家比才的歌剧《卡门》“斗牛士主题”，在序曲和第二幕《斗牛士之歌》中出现；1987 年大都会版，指挥詹姆斯·列文", "cue": "课堂钢琴用 D 调，听斗牛士副歌主题的附点和休止。", "head": true, "piece": "卡门::序曲·斗牛士主题", "src": "课堂带唱钢琴转写，D 调，按谱补全主旋律", "audio": {"duration": 30.859, "active": [0.1, 29.2], "cuts": {"opening": 0.1, "theme": 5.1, "peak": 11.4}}}, {"id": "q41", "f": "听辨练习视频/q41.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "二幕幕间曲", "ans": "法国作曲家比才的歌剧《卡门》第二幕幕间曲，大管主奏，旋律来自古老民歌，诙谐俏皮；1987 年大都会版，指挥詹姆斯·列文", "cue": "大管开头，俏皮；无人声", "head": false, "piece": "卡门::二幕幕间曲", "src": "微信课程资料/卡门_二幕幕间曲_1分42秒.mp4", "audio": {"duration": 101.541, "active": [0.0, 101.5], "cuts": {"opening": 0.0, "theme": 43.0, "peak": 86.1}}}, {"id": "q42", "f": "听辨练习视频/q42.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "二幕《斗牛士之歌》（斗牛士叙事曲）", "ans": "法国作曲家比才的歌剧《卡门》第二幕男中音咏叹调加混声合唱《斗牛士之歌》（斗牛士叙事曲），艾斯卡密尤在小酒馆讲述斗牛场故事；1987 年大都会版，指挥詹姆斯·列文", "cue": "男中音唱“斗牛勇士快准备”主题", "head": false, "piece": "卡门::斗牛士之歌", "src": "微信课程资料/卡门_二幕男中音咏叹调_斗牛士之歌_5分08秒.mp4", "audio": {"duration": 307.85, "active": [0.0, 307.8], "cuts": {"opening": 0.0, "theme": 105.2, "peak": 290.0}}}, {"id": "q43", "f": "听辨练习视频/q43.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "二幕五重唱《我们要去做一件事情》", "ans": "法国作曲家比才的歌剧《卡门》第二幕五重唱《我们要去做一件事情》，走私犯请卡门等人帮忙走私，“器乐化”的声乐作品；1987 年大都会版，指挥詹姆斯·列文", "cue": "五人极快的密集轮唱", "head": false, "piece": "卡门::五重唱", "src": "微信课程资料/卡门_二幕五重唱_我们要去做一件事情_4分38秒.mp4", "audio": {"duration": 278.245, "active": [0.3, 278.2], "cuts": {"opening": 0.3, "theme": 62.6, "peak": 257.7}}}, {"id": "q44", "f": "听辨练习视频/q44.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "二幕男高音咏叹调《花之歌》", "ans": "法国作曲家比才的歌剧《卡门》第二幕唐·何塞的男高音咏叹调《花之歌》，诉说狱中思念，前奏英国管奏悲剧主题；卡雷拉斯演唱，1987 年大都会版，指挥詹姆斯·列文", "cue": "英国管引子＋男高音抒情，结尾高音弱唱", "head": false, "piece": "卡门::花之歌", "src": "微信课程资料/卡门_二幕男高音咏叹调_花之歌_4分18秒.mp4", "audio": {"duration": 258.252, "active": [0.0, 258.1], "cuts": {"opening": 0.0, "theme": 129.8, "peak": 137.9}}}, {"id": "q45", "f": "听辨练习视频/q45.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "三幕幕间曲", "ans": "法国作曲家比才的歌剧《卡门》第三幕幕间曲，长笛主奏、竖琴分解和弦伴奏，单簧管接奏，小调转大调，叹息般渐弱；1987 年大都会版，指挥詹姆斯·列文", "cue": "长笛＋竖琴，宁静；无人声", "head": false, "piece": "卡门::三幕幕间曲", "src": "微信课程资料/卡门_三幕幕间曲_2分50秒.mp4", "audio": {"duration": 170.643, "active": [1.3, 170.6], "cuts": {"opening": 1.3, "theme": 46.1, "peak": 113.3}}}, {"id": "q46", "f": "听辨练习视频/q46.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "四幕幕间曲", "ans": "法国作曲家比才的歌剧《卡门》第四幕幕间曲，西班牙阿拉贡舞曲节奏，双簧管旋律、弦乐拨奏、铃鼓伴奏；1987 年大都会版，指挥詹姆斯·列文", "cue": "强烈舞蹈节奏＋铃鼓；双簧管", "head": false, "piece": "卡门::四幕幕间曲", "src": "微信课程资料/卡门_四幕幕间曲_2分09秒.mp4", "audio": {"duration": 129.498, "active": [0.0, 129.4], "cuts": {"opening": 0.0, "theme": 38.4, "peak": 76.1}}}, {"id": "q47", "f": "听辨练习视频/q47.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "四幕混声合唱《大进行曲》", "ans": "法国作曲家比才的歌剧《卡门》第四幕混声合唱《大进行曲》，斗牛场外群众迎接斗牛士艾斯卡密尤，包含童声、男声、女声与混声合唱；1987 年大都会版，指挥詹姆斯·列文", "cue": "大合唱＋游行仪式感", "head": false, "piece": "卡门::大进行曲", "src": "微信课程资料/卡门_四幕混声合唱_大进行曲_3分46秒.mp4", "audio": {"duration": 226.139, "active": [0.0, 226.1], "cuts": {"opening": 0.0, "theme": 88.8, "peak": 207.6}}}, {"id": "q93", "f": "听辨练习视频/q93.mp4", "opera": "费加罗的婚礼", "origin": "今年作业", "hw": true, "title": "序曲", "ans": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》序曲，快速轻巧，带出喜剧的气氛；1976 年电影版，伯姆指挥", "cue": "无标题的管弦乐序曲；快速乐句写出坚毅、机敏、乐观、明快的喜剧性格。课堂联系古典奏鸣曲式传统和全剧对贵族社会的嘲讽。注意和第一幕有人声的开场二重唱区分。", "head": false, "piece": "费加罗的婚礼::序曲", "src": "微信课程资料/费加罗的婚礼_序曲_4分33秒.mp4", "audio": {"duration": 273.81, "active": [0.2, 273.6], "cuts": {"opening": 0.2, "theme": 72.2, "peak": 178.8}}}, {"id": "q94", "f": "听辨练习视频/q94.mp4", "opera": "费加罗的婚礼", "origin": "今年作业", "hw": true, "title": "现在你再不要去做情郎", "ans": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》第一幕费加罗的男中音咏叹调《现在你再不要去做情郎》，调侃即将去当兵的凯鲁比诺；1976 年电影版，伯姆指挥", "cue": "男中音独唱，伴奏有军号和行进感", "head": false, "piece": "费加罗的婚礼::现在你再不要去做情郎", "src": "微信课程资料/费加罗的婚礼_一幕男中音咏叹调_现在你再不要去做情郎_3分50秒.mp4", "audio": {"duration": 230.342, "active": [0.1, 229.2], "cuts": {"opening": 0.1, "theme": 83.3, "peak": 198.6}}}, {"id": "q105", "f": "听辨练习音频/q105.m4a?v=c09a7b2a6022", "opera": "费加罗的婚礼", "origin": "纯钢琴", "hw": true, "title": "现在你再不要去做情郎（纯钢琴）", "ans": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》第一幕费加罗的男中音咏叹调《现在你再不要去做情郎》，调侃即将去当兵的凯鲁比诺；1976 年电影版，伯姆指挥", "cue": "第四拍弱起，一长一短的附点节奏。", "head": true, "piece": "费加罗的婚礼::现在你再不要去做情郎", "src": "课堂跟唱旋律，C 调练习版", "audio": {"duration": 29.722, "active": [0.0, 27.9], "cuts": {"opening": 0.0, "theme": 5.0, "peak": 15.3}}}, {"id": "q95", "f": "听辨练习视频/q95.mp4", "opera": "费加罗的婚礼", "origin": "今年作业", "hw": true, "title": "微风轻轻吹起的地方", "ans": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》第三幕写信二重唱《微风轻轻吹起的地方》，伯爵夫人口述，苏珊娜执笔；1976 年电影版，伯姆指挥", "cue": "两位女高音轻柔应答，再合唱同一句", "head": false, "piece": "费加罗的婚礼::微风轻轻吹起的地方", "src": "微信课程资料/费加罗的婚礼_三幕女声二重唱_微风轻轻吹起的地方_3分34秒.mp4", "audio": {"duration": 214.529, "active": [0.7, 213.1], "cuts": {"opening": 0.7, "theme": 106.2, "peak": 127.5}}}, {"opera": "第九交响曲", "piece": "第九交响曲::欢乐颂", "hw": true, "ans": "德国作曲家贝多芬《第九交响曲》第四乐章《欢乐颂》主题，取材于席勒的诗。", "cue": "同音反复起句，旋律级进。", "id": "q104", "title": "欢乐颂（纯钢琴）", "f": "听辨练习音频/q104.m4a?v=83eca7844c31", "head": true, "origin": "纯钢琴", "src": "课堂跟唱旋律，D 调练习版", "audio": {"duration": 43.468, "active": [0.0, 41.7], "cuts": {"opening": 0.0, "theme": 13.9, "peak": 21.5}}}, {"id": "q112", "f": "听辨练习视频/q112.mp4", "opera": "塞维利亚的理发师", "origin": "今年作业", "hw": true, "title": "序曲", "ans": "意大利作曲家罗西尼的歌剧《塞维利亚的理发师》序曲，独立于剧情的奏鸣曲式；第一主题是小调，第二主题是大调；2011 年国家大剧院版，洛林·马泽尔指挥", "cue": "管弦乐句一问一答，诙谐明快", "head": false, "piece": "塞维利亚的理发师::序曲", "src": "微信课程资料/塞维利亚的理发师_序曲_7分09秒.mp4", "audio": {"duration": 429.058, "active": [1.3, 429.0], "cuts": {"opening": 31.0, "theme": 150.2, "peak": 415.4}}}, {"id": "q113", "f": "听辨练习视频/q113.mp4", "opera": "塞维利亚的理发师", "origin": "今年作业", "hw": true, "title": "快给大忙人让路", "ans": "意大利作曲家罗西尼的歌剧《塞维利亚的理发师》第一幕费加罗的男中音花腔咏叹调《快给大忙人让路》，廖昌永饰费加罗；2011 年国家大剧院版，洛林·马泽尔指挥", "cue": "男中音快速唱出“费加罗”，模仿全城的人喊他帮忙", "head": false, "piece": "塞维利亚的理发师::快给大忙人让路", "src": "微信课程资料/塞维利亚的理发师_一幕男中音咏叹调_快给大忙人让路_5分06秒.mp4", "audio": {"duration": 306.295, "active": [0.1, 306.2], "cuts": {"opening": 0.1, "theme": 76.2, "peak": 288.5}}}, {"id": "q114", "f": "听辨练习视频/q114.mp4", "opera": "塞维利亚的理发师", "origin": "今年作业", "hw": true, "title": "造谣诽谤", "ans": "意大利作曲家罗西尼的歌剧《塞维利亚的理发师》第一幕第二场巴西里奥的男低音花腔咏叹调《造谣诽谤》，田浩江饰巴西里奥；2011 年国家大剧院版，洛林·马泽尔指挥", "cue": "像耳语一样开始，渐强渐快，唱谣言传遍全城", "head": false, "piece": "塞维利亚的理发师::造谣诽谤", "src": "微信课程资料/塞维利亚的理发师_一幕二场男低音咏叹调_造谣诽谤_3分44秒.mp4", "audio": {"duration": 224.653, "active": [0.0, 224.6], "cuts": {"opening": 0.0, "theme": 118.6, "peak": 119.2}}}, {"id": "q115", "f": "听辨练习视频/q115.mp4", "opera": "威廉·退尔", "origin": "今年作业", "hw": true, "title": "骑兵进行曲（卡拉扬音乐会版）", "ans": "意大利作曲家罗西尼的歌剧《威廉·退尔》序曲第四部分《骑兵进行曲》，卡拉扬指挥的音乐会版", "cue": "小号引出快板，乐队奏出飞驰的节奏", "head": false, "piece": "威廉·退尔::骑兵进行曲", "src": "微信课程资料/威廉·退尔_序曲终曲_骑兵进行曲_卡拉扬_3分21秒.mp4", "audio": {"duration": 201.805, "active": [0.0, 201.8], "cuts": {"opening": 0.0, "theme": 105.9, "peak": 155.5}}}, {"id": "q116", "f": "听辨练习视频/q116.mp4", "opera": "威廉·退尔", "origin": "今年作业", "hw": true, "title": "骑兵进行曲（电影配乐版）", "ans": "意大利作曲家罗西尼的歌剧《威廉·退尔》序曲第四部分《骑兵进行曲》，电影配乐版", "cue": "同一段小号号角和飞驰的节奏，微信片名写作“轻骑兵进行曲”", "head": false, "piece": "威廉·退尔::骑兵进行曲", "src": "微信课程资料/威廉·退尔_序曲终曲_骑兵进行曲_电影画面_3分30秒.mp4", "audio": {"duration": 210.21, "active": [0.2, 209.3], "cuts": {"opening": 0.2, "theme": 105.9, "peak": 194.2}}}, {"id": "q117", "f": "听辨练习视频/q117.mp4", "opera": "爱之甘醇", "origin": "今年作业", "hw": true, "title": "偷洒一滴泪", "ans": "意大利作曲家多尼采蒂的二幕喜歌剧《爱之甘醇》第二幕，内莫里诺的男高音咏叹调《偷洒一滴泪》，帕瓦罗蒂演唱", "cue": "低沉的木管引出绵长的男高音，内莫里诺从阿迪娜的一滴泪里读懂了她的心意。", "head": false, "piece": "爱之甘醇::偷洒一滴泪", "src": "微信课程资料/爱之甘醇_二幕男高音咏叹调_偷洒一滴泪_帕瓦罗蒂_4分25秒.mp4", "audio": {"duration": 265.66, "active": [0.5, 265.5], "cuts": {"opening": 0.5, "theme": 41, "peak": 231}}}, {"id": "q118", "f": "听辨练习视频/q118.mp4", "opera": "罗恩格林", "origin": "今年作业", "hw": true, "title": "婚礼合唱（婚礼进行曲）", "ans": "德国作曲家瓦格纳的歌剧《罗恩格林》第三幕混声合唱《婚礼合唱》（《婚礼进行曲》），德累斯顿森帕歌剧院版，蒂勒曼指挥", "cue": "男女声合唱，步伐从容整齐，众人簇拥新人步入新房。", "head": false, "piece": "罗恩格林::婚礼合唱", "src": "微信课程资料/罗恩格林_三幕混声合唱_婚礼进行曲_1分39秒.mp4", "audio": {"duration": 99.382, "active": [0, 98.8], "cuts": {"opening": 0, "theme": 26, "peak": 73}}, "lang": "de"}, {"id": "q119", "f": "听辨练习视频/q119.mp4", "opera": "漂泊的荷兰人", "origin": "今年作业", "hw": true, "title": "纺车之歌", "ans": "德国作曲家瓦格纳的歌剧《漂泊的荷兰人》第二幕女声合唱《纺车之歌》，国家大剧院合唱团演唱", "cue": "听伴奏里纺车的嗡嗡声和轻快的女声合唱，姑娘们盼着爱人归航。", "head": false, "piece": "漂泊的荷兰人::纺车之歌", "src": "微信课程资料/漂泊的荷兰人_二幕女声合唱_纺车之歌_3分39秒.mp4", "audio": {"duration": 219.382, "active": [0, 219.2], "cuts": {"opening": 0, "theme": 35, "peak": 137}}, "lang": "de"}, {"id": "q120", "f": "听辨练习视频/q120.mp4", "opera": "蝴蝶夫人", "origin": "今年作业", "hw": true, "title": "当晴朗的一天", "ans": "意大利作曲家普契尼的歌剧《蝴蝶夫人》第二幕，乔乔桑的女高音咏叹调《当晴朗的一天》，弗雷妮演唱，卡拉扬指挥", "cue": "女高音从远处的轻烟唱到近处的呼唤，想象丈夫回到身边。", "head": false, "piece": "蝴蝶夫人::当晴朗的一天", "src": "微信课程资料/蝴蝶夫人_二幕女高音咏叹调_当晴朗的一天_4分33秒.mp4", "audio": {"duration": 273.09, "active": [1.3, 270.9], "cuts": {"opening": 1.3, "theme": 56, "peak": 220}}}, {"id": "q121", "f": "听辨练习视频/q121.mp4", "opera": "图兰朵", "origin": "今年作业", "hw": true, "title": "今夜无人入睡", "ans": "意大利作曲家普契尼的歌剧《图兰朵》第三幕，卡拉夫的男高音咏叹调《今夜无人入睡》，多明哥演唱，列文指挥", "cue": "男高音两次唱出禁睡令，远处传来合唱，结尾接连高唱“我将胜利”。", "head": false, "piece": "图兰朵::今夜无人入睡", "src": "微信课程资料/图兰朵_三幕男高音咏叹调_今夜无人入睡_2分57秒.mp4", "audio": {"duration": 177.656, "active": [0, 177.5], "cuts": {"opening": 0, "theme": 50, "peak": 143}}}];
+const ITEMS = [{"id": "q01", "f": "听辨练习视频/q01.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "序曲", "ans": "中国作曲家印青的歌剧《长征》序曲，国家大剧院原创，邹静之编剧，2016 年 7 月 1 日首演；国家大剧院版，首演指挥吕嘉", "cue": "号角式开头；第一主题像奔腾的激流，第二主题是进行曲，与《神圣的自由》相联系", "head": false, "piece": "长征::序曲", "src": "作业/第一次/1、《长征》片头“序曲”（7‘04）.mp4", "audio": {"duration": 424.416, "active": [0.0, 423.0], "cuts": {"opening": 0.0, "theme": 101.9, "peak": 289.5}}, "audioFile": "听辨练习音频/q01.m4a"}, {"id": "q97", "f": "听辨练习音频/q97.m4a?v=6fbaf65cda91", "opera": "长征", "origin": "纯钢琴", "hw": true, "title": "长征序曲主题（纯钢琴）", "ans": "中国作曲家印青的歌剧《长征》序曲主题；国家大剧院版，首演指挥吕嘉", "cue": "C 大调，进行曲般稳健向前", "head": true, "piece": "长征::序曲", "src": "课堂示范转写重奏", "audio": {"duration": 55.403, "active": [0.1, 53.3], "cuts": {"opening": 0.1, "theme": 19.5, "peak": 23.2}}}, {"id": "q72", "f": "听辨练习音频/q72.m4a", "opera": "长征", "origin": "课堂原声", "hw": true, "title": "序曲主题（老师钢琴，9 月 20 日）", "ans": "中国作曲家印青的歌剧《长征》序曲主题；国家大剧院版，首演指挥吕嘉", "cue": "C 大调，进行曲般稳健向前", "head": true, "piece": "长征::序曲", "src": "课程录播/钢琴听辨/05_长征_序曲主题_老师课堂钢琴示范.wav 1:41.0–2:34.5", "audio": {"duration": 53.504, "active": [0.1, 52.8], "cuts": {"opening": 0.1, "theme": 22.3, "peak": 23.8}}, "listenOnly": true}, {"id": "q107", "f": "听辨练习音频/q107.m4a", "opera": "长征", "origin": "课堂实弹", "hw": true, "title": "序曲主题（课堂实弹）", "ans": "中国作曲家印青的歌剧《长征》序曲主题；国家大剧院版，首演指挥吕嘉", "cue": "C 大调，进行曲般稳健向前", "head": true, "piece": "长征::序曲", "src": "课程录播/钢琴听辨/05_长征_序曲主题_老师课堂钢琴示范.wav 1:41.0–2:34.5（从原录音分离琴声）", "audio": {"duration": 53.522, "active": [0.0, 52.8], "cuts": {"opening": 0.0, "theme": 22.3, "peak": 23.8}}, "listenOnly": true}, {"id": "q02", "f": "听辨练习视频/q02.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "一幕男声合唱《神圣的自由谁敢来侵犯》", "ans": "中国作曲家印青的歌剧《长征》第一幕男声合唱《神圣的自由谁敢来侵犯》，红军撤离瑞金前誓死保卫苏维埃；国家大剧院版，首演指挥吕嘉", "cue": "雄壮男声，4/4 进行曲；“神圣的自由谁敢来侵犯”", "head": false, "piece": "长征::神圣的自由", "src": "作业/第一次/2、《长征》一幕男声合唱“神圣的自由谁敢来侵犯”（2‘51）.mp4", "audio": {"duration": 170.656, "active": [0.9, 170.6], "cuts": {"opening": 0.9, "theme": 79.0, "peak": 158.0}}, "audioFile": "听辨练习音频/q02.m4a"}, {"id": "q98", "f": "听辨练习音频/q98.m4a?v=f08e6af412c5", "opera": "长征", "origin": "纯钢琴", "hw": true, "title": "神圣的自由谁敢来侵犯（纯钢琴）", "ans": "中国作曲家印青的歌剧《长征》第一幕男声合唱《神圣的自由谁敢来侵犯》，红军撤离瑞金前誓死保卫苏维埃；国家大剧院版，首演指挥吕嘉", "cue": "听进行曲节奏和开头的附点。", "head": true, "piece": "长征::神圣的自由", "src": "课堂带唱钢琴转写，C 调，按谱补全主旋律", "audio": {"duration": 34.342, "active": [0.1, 32.6], "cuts": {"opening": 0.1, "theme": 4.4, "peak": 16.1}}}, {"id": "q03", "f": "听辨练习视频/q03.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "一幕男女声二重唱《我不知道该说些什么》", "ans": "中国作曲家印青的歌剧《长征》第一幕男女声二重唱《我不知道该说些什么》，彭政委与洪医生离别，洪医生留下照顾伤员；国家大剧院版，首演指挥吕嘉", "cue": "一男一女，抒情、不舍", "head": false, "piece": "长征::我不知道该说些什么", "src": "作业/第一次/3、《长征》一幕男女声二重唱“我不知道该说些什么”(4'20).mp4", "audio": {"duration": 260.608, "active": [0.6, 260.6], "cuts": {"opening": 0.6, "theme": 90.2, "peak": 247.7}}, "audioFile": "听辨练习音频/q03.m4a"}, {"id": "q05", "f": "听辨练习视频/q05.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "三幕男声合唱《这里是热闹的集市》", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”男声合唱《这里是热闹的集市》，表现集市公平交易；国家大剧院版，首演指挥吕嘉", "cue": "轻快热闹的男声合唱，叫卖感", "head": false, "piece": "长征::这里是热闹的集市", "src": "作业/第二次/1、三幕男声合唱“这里是热闹的集市”（2‘22）.mp4", "audio": {"duration": 141.973, "active": [0.0, 141.7], "cuts": {"opening": 0.0, "theme": 38.4, "peak": 99.9}}, "audioFile": "听辨练习音频/q05.m4a"}, {"id": "q06", "f": "听辨练习视频/q06.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "三幕《三月桃花心中开》", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”女声独唱加混声合唱《三月桃花心中开》，拉歌时引出的江西民歌，第六幕以女声合唱再现；国家大剧院版，首演指挥吕嘉", "cue": "竹笛引入，五声民歌味；“正月阳雀飞上崖”", "head": false, "piece": "长征::三月桃花心中开", "src": "作业/第二次/2、三幕“三月桃花心中开”独唱加合唱(4'00).mp4", "audio": {"duration": 240.171, "active": [0.0, 240.1], "cuts": {"opening": 0.0, "theme": 76.6, "peak": 194.8}}, "audioFile": "听辨练习音频/q06.m4a"}, {"id": "q99", "f": "听辨练习音频/q99.m4a?v=c6d4c4cffbe1", "opera": "长征", "origin": "纯钢琴", "hw": true, "title": "三月桃花心中开（纯钢琴）", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”女声独唱加混声合唱《三月桃花心中开》，拉歌时引出的江西民歌；国家大剧院版，首演指挥吕嘉", "cue": "低音 6 起句，五声民歌旋律。", "head": true, "piece": "长征::三月桃花心中开", "src": "课堂带唱钢琴转写，F 调，按谱补全主旋律", "audio": {"duration": 35.968, "active": [0.1, 34.4], "cuts": {"opening": 0.1, "theme": 11.6, "peak": 12.6}}}, {"id": "q76", "f": "听辨练习音频/q76.m4a", "opera": "长征", "origin": "课堂原声", "hw": true, "title": "三幕《三月桃花心中开》（课堂带唱）", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”女声独唱加混声合唱《三月桃花心中开》，拉歌时引出的江西民歌；国家大剧院版，首演指挥吕嘉", "cue": "1=F，低音 6 6 1 2 2 1 低音 6，五声民歌味", "head": true, "piece": "长征::三月桃花心中开", "src": "课程录播/钢琴听辨/04_长征_三月桃花心中开_课堂讲解与带唱.wav 0:27.0–1:01.0", "audio": {"duration": 34.005, "active": [0.1, 33.9], "cuts": {"opening": 0.1, "theme": 8.1, "peak": 16.4}}, "listenOnly": true}, {"id": "q111", "f": "听辨练习音频/q111.m4a", "opera": "长征", "origin": "课堂实弹", "hw": true, "title": "三幕《三月桃花心中开》（课堂实弹）", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”女声独唱加混声合唱《三月桃花心中开》，拉歌时引出的江西民歌；国家大剧院版，首演指挥吕嘉", "cue": "1=F，低音 6 6 1 2 2 1 低音 6，五声民歌味", "head": true, "piece": "长征::三月桃花心中开", "src": "课程录播/钢琴听辨/04_长征_三月桃花心中开_课堂讲解与带唱.wav 0:27.0–1:01.0（从原录音分离琴声）", "audio": {"duration": 34.017, "active": [0.0, 34.0], "cuts": {"opening": 0.0, "theme": 8.1, "peak": 12.3}}, "listenOnly": true}, {"id": "q07", "f": "听辨练习视频/q07.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "四幕男声合唱《波涛》", "ans": "中国作曲家印青的歌剧《长征》第四幕“泸定桥”男声四部合唱《波涛》，表现泸定桥战斗胜利后的豪迈气概；国家大剧院版，首演指挥吕嘉", "cue": "男声合唱，大小调交替，豪迈；“波涛啊，你在我们的脚下”", "head": false, "piece": "长征::波涛", "src": "作业/第二次/3、四幕男声“波涛合唱”（2‘25）.mp4", "audio": {"duration": 145.334, "active": [0.0, 145.3], "cuts": {"opening": 0.0, "theme": 26.0, "peak": 119.5}}, "audioFile": "听辨练习音频/q07.m4a"}, {"id": "q106", "f": "听辨练习视频/q106.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "五幕二场《打支山歌过横排》与《我的爱人，你可听见》", "ans": "中国作曲家印青的歌剧《长征》第五幕第二场，先是平伢子与战友的男声三重唱，随后是彭政委的咏叹调《我的爱人，你可听见》。国家大剧院电影版中，彭政委由阎维文饰演。", "cue": "先听三人唱江西山歌，再听彭政委独自呼唤爱人。", "head": true, "piece": "长征::打支山歌过横排与我的爱人", "src": "微信课程资料/f412ad3d2fe16437eff0ced8abb230a1.mp4", "audio": {"duration": 329.096, "active": [0.5, 329.0], "cuts": {"opening": 0.5, "theme": 69.1, "peak": 314.8}}, "audioFile": "听辨练习音频/q106.m4a"}, {"id": "q09", "f": "听辨练习视频/q09.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "五幕二场平伢子咏叹调《走不动了》", "ans": "中国作曲家印青的歌剧《长征》第五幕二场，平伢子的男声咏叹调《走不动了》，尝野菜中毒陷入沼泽，牺牲前“向新中国致敬”；国家大剧院版，首演指挥吕嘉", "cue": "年轻男声，悲壮；“向新中国致敬”", "head": false, "piece": "长征::走不动了", "src": "微信课程资料/24c22ccf3c6a555bbf6cd02a551371a1.mp4", "audio": {"duration": 467.023, "active": [0.1, 467.0], "cuts": {"opening": 0.1, "theme": 96.9, "peak": 436.6}}, "audioFile": "听辨练习音频/q09-wechat.m4a"}, {"id": "q10", "f": "听辨练习视频/q10.mp4", "opera": "长征", "origin": "今年作业", "hw": true, "title": "六幕洪医生咏叹调《爱人，我最亲爱的人》", "ans": "中国作曲家印青的歌剧《长征》第六幕，洪医生的女声咏叹调《爱人，我最亲爱的人》，临刑前写血书，“还魂”手法再现；国家大剧院版，首演指挥吕嘉", "cue": "女声独唱，狱中血书；“让我的热血像鲜花一样开满春天”", "head": false, "piece": "长征::爱人我最亲爱的人", "src": "微信课程资料/长征_六幕_爱人我最亲爱的人_8分39秒.mp4", "audio": {"duration": 519.013, "active": [0.0, 518.4], "cuts": {"opening": 0.0, "theme": 155.9, "peak": 494.7}}, "audioFile": "听辨练习音频/q10.m4a"}, {"id": "q18", "f": "听辨练习视频/q18.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "序曲（先悲剧主题，后爱情主题）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲，先是描写薇奥列塔悲惨命运的“悲剧主题”，后是渴望美好爱情的“爱情主题”；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "开头弦乐极弱像喘息＝悲剧主题；抒情长旋律＝爱情主题", "head": false, "piece": "茶花女::序曲", "src": "微信课程资料/茶花女_序曲_3分34秒.mp4", "audio": {"duration": 213.902, "active": [0.0, 213.9], "cuts": {"opening": 0.0, "theme": 84.8, "peak": 125.4}}, "audioFile": "听辨练习音频/q18.m4a"}, {"id": "q21", "f": "听辨练习视频/q21.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "一幕《饮酒歌》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第一幕男女声二重唱加混声合唱《饮酒歌》，薇奥列塔家宴会，3/8 拍；1994 年英国皇家歌剧院版，指挥索尔蒂，乔治·乌饰薇奥列塔", "cue": "3/8 拍举杯摇摆，男声先唱，合唱应和", "head": false, "piece": "茶花女::饮酒歌", "src": "微信课程资料/茶花女_一幕二重唱_饮酒歌_3分01秒.mp4", "audio": {"duration": 181.046, "active": [0.1, 180.0], "cuts": {"opening": 0.1, "theme": 57.6, "peak": 167.1}}, "audioFile": "听辨练习音频/q21.m4a"}, {"id": "q22", "f": "听辨练习视频/q22.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "一幕二重唱《有一天，幸福的一天》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第一幕男女声二重唱《有一天，幸福的一天》，阿尔弗莱德向薇奥列塔表白，唱出爱情主题；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "男高音唱出序曲的爱情主题", "head": false, "piece": "茶花女::有一天幸福的一天", "src": "微信课程资料/茶花女_一幕二重唱_有一天幸福的一天_3分20秒.mp4", "audio": {"duration": 200.179, "active": [1.8, 200.0], "cuts": {"opening": 1.8, "theme": 100.8, "peak": 168.3}}, "audioFile": "听辨练习音频/q22.m4a"}, {"id": "q100", "f": "听辨练习音频/q100.m4a?v=1f5e45dacdf7", "opera": "茶花女", "origin": "纯钢琴", "hw": true, "title": "序曲·悲剧主题（纯钢琴）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“悲剧主题”，描写薇奥列塔的悲剧命运；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "b 小调，高音区一片和声、半音下行，像喘息", "head": true, "piece": "茶花女::序曲·悲剧主题", "src": "课堂示范转写重奏", "audio": {"duration": 29.443, "active": [0.0, 27.5], "cuts": {"opening": 0.0, "theme": 8.6, "peak": 10.9}}}, {"id": "q77", "f": "听辨练习音频/q77.m4a", "opera": "茶花女", "origin": "课堂原声", "hw": true, "title": "序曲·悲剧主题（老师钢琴，10 月 23 日）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“悲剧主题”，描写薇奥列塔的悲剧命运；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "b 小调，高音区一片和声、半音下行，像喘息", "head": true, "piece": "茶花女::序曲·悲剧主题", "src": "课程录播/钢琴听辨/01_茶花女_悲剧主题讲解与钢琴示范.wav 1:02.5–1:28.5", "audio": {"duration": 26.005, "active": [0.0, 25.9], "cuts": {"opening": 0.0, "theme": 4.7, "peak": 10.8}}, "listenOnly": true}, {"id": "q108", "f": "听辨练习音频/q108.m4a", "opera": "茶花女", "origin": "课堂实弹", "hw": true, "title": "序曲·悲剧主题（课堂实弹）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“悲剧主题”，描写薇奥列塔的悲剧命运；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "b 小调，高音区一片和声、半音下行，像喘息", "head": true, "piece": "茶花女::序曲·悲剧主题", "src": "课程录播/钢琴听辨/01_茶花女_悲剧主题讲解与钢琴示范.wav 1:02.5–1:28.5（从原录音分离琴声）", "audio": {"duration": 26.006, "active": [0.0, 26.0], "cuts": {"opening": 0.0, "theme": 4.7, "peak": 10.8}}, "listenOnly": true}, {"id": "q101", "f": "听辨练习音频/q101.m4a?v=48807e89ca55", "opera": "茶花女", "origin": "纯钢琴", "hw": true, "title": "序曲·爱情主题（纯钢琴）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“爱情主题”，表现薇奥列塔对美好爱情的渴望，一幕阿尔弗莱德表白时再现；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "课堂钢琴用 E 大调，听高音延长后的级进下行。", "head": true, "piece": "茶花女::序曲·爱情主题", "src": "课堂示范转写重奏，E 大调", "audio": {"duration": 30.349, "active": [0.0, 28.7], "cuts": {"opening": 0.0, "theme": 7.2, "peak": 10.0}}}, {"id": "q80", "f": "听辨练习音频/q80.m4a", "opera": "茶花女", "origin": "课堂原声", "hw": true, "title": "序曲·爱情主题（老师钢琴，10 月 23 日）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“爱情主题”，表现薇奥列塔对美好爱情的渴望，一幕阿尔弗莱德表白时再现；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "E 大调，抒情的长旋律，高音延长后级进下行", "head": true, "piece": "茶花女::序曲·爱情主题", "src": "课程录播/钢琴听辨/02_茶花女_爱情主题讲解与钢琴示范.wav 0:00.0–0:28.5", "audio": {"duration": 28.501, "active": [0.0, 28.3], "cuts": {"opening": 0.0, "theme": 3.1, "peak": 13.7}}, "listenOnly": true}, {"id": "q109", "f": "听辨练习音频/q109.m4a", "opera": "茶花女", "origin": "课堂实弹", "hw": true, "title": "序曲·爱情主题（课堂实弹）", "ans": "意大利作曲家威尔第的歌剧《茶花女》序曲中的“爱情主题”，表现薇奥列塔对美好爱情的渴望，一幕阿尔弗莱德表白时再现；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "E 大调，抒情的长旋律，高音延长后级进下行", "head": true, "piece": "茶花女::序曲·爱情主题", "src": "课程录播/钢琴听辨/02_茶花女_爱情主题讲解与钢琴示范.wav 0:00.0–0:28.5（从原录音分离琴声）", "audio": {"duration": 28.514, "active": [0.0, 28.4], "cuts": {"opening": 0.0, "theme": 3.1, "peak": 13.7}}, "listenOnly": true}, {"id": "q23", "f": "听辨练习视频/q23.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "二幕一场《你在普罗文察地方》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第二幕第一场，老阿芒的男中音咏叹调《你在普罗文察地方》，劝儿子回家乡；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "男中音，摇篮曲般伴奏，大小调交替、装饰音多", "head": false, "piece": "茶花女::你在普罗文察地方", "src": "微信课程资料/茶花女_二幕男中音咏叹调_你在普罗文察地方_2分34秒.mp4", "audio": {"duration": 153.856, "active": [0.3, 153.8], "cuts": {"opening": 0.3, "theme": 78.1, "peak": 87.3}}, "audioFile": "听辨练习音频/q23.m4a"}, {"id": "q24", "f": "听辨练习视频/q24.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "二幕二场《吉普赛女郎之歌》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第二幕第二场女声合唱《吉普赛女郎之歌》，弗洛拉家化装舞会，宾客扮吉普赛女郎占卜，戏中戏；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "女声合唱，载歌载舞", "head": false, "piece": "茶花女::吉普赛女郎之歌", "src": "微信课程资料/茶花女_二幕女声合唱_吉普赛女郎之歌_4分03秒.mp4", "audio": {"duration": 242.765, "active": [0.0, 242.7], "cuts": {"opening": 0.0, "theme": 67.2, "peak": 230.5}}, "audioFile": "听辨练习音频/q24.m4a"}, {"id": "q25", "f": "听辨练习视频/q25.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "二幕二场《西班牙（马德里）斗牛士之歌》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第二幕第二场男声合唱加混声合唱《西班牙（马德里）斗牛士之歌》，男宾客扮马德里斗牛士，戏中戏；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "男声合唱起，混声推向高潮", "head": false, "piece": "茶花女::西班牙斗牛士之歌", "src": "微信课程资料/茶花女_二幕合唱_斗牛士之歌_2分43秒.mp4", "audio": {"duration": 163.097, "active": [0.0, 163.0], "cuts": {"opening": 0.0, "theme": 80.8, "peak": 150.4}}, "audioFile": "听辨练习音频/q25.m4a"}, {"id": "q26", "f": "听辨练习视频/q26.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "三幕幕间曲", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕幕间曲，再现悲剧主题，由小调转大调，渐弱结束；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "开头就是悲剧主题，极弱；无人声", "head": false, "piece": "茶花女::三幕幕间曲", "src": "微信课程资料/茶花女_三幕幕间曲_3分40秒.mp4", "audio": {"duration": 220.102, "active": [0.1, 220.1], "cuts": {"opening": 0.1, "theme": 75.3, "peak": 129.1}}, "audioFile": "听辨练习音频/q26.m4a"}, {"id": "q102", "f": "听辨练习音频/q102.m4a?v=b27be94c608b", "opera": "茶花女", "origin": "纯钢琴", "hw": true, "title": "第三幕幕间曲（纯钢琴）", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕幕间曲，再现悲剧主题，小调转大调，渐弱结束；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "小调、轻弱、悲伤，与序曲悲剧主题相连", "head": true, "piece": "茶花女::三幕幕间曲", "src": "课堂示范转写重奏", "audio": {"duration": 58.561, "active": [0.1, 56.7], "cuts": {"opening": 0.1, "theme": 8.8, "peak": 43.9}}}, {"id": "q84", "f": "听辨练习音频/q84.m4a", "opera": "茶花女", "origin": "课堂原声", "hw": true, "title": "三幕幕间曲（老师钢琴，10 月 30 日）", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕幕间曲，再现悲剧主题，小调转大调，渐弱结束；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "小调、轻弱、悲伤，与序曲悲剧主题相连", "head": true, "piece": "茶花女::三幕幕间曲", "src": "课程录播/钢琴听辨/07_茶花女_第三幕幕间曲_老师课堂钢琴示范.wav 0:46.0–1:42.0", "audio": {"duration": 56.0, "active": [0.1, 55.9], "cuts": {"opening": 0.1, "theme": 16.5, "peak": 43.6}}, "listenOnly": true}, {"id": "q110", "f": "听辨练习音频/q110.m4a", "opera": "茶花女", "origin": "课堂实弹", "hw": true, "title": "三幕幕间曲（课堂实弹）", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕幕间曲，再现悲剧主题，小调转大调，渐弱结束；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "小调、轻弱、悲伤，与序曲悲剧主题相连", "head": true, "piece": "茶花女::三幕幕间曲", "src": "课程录播/钢琴听辨/07_茶花女_第三幕幕间曲_老师课堂钢琴示范.wav 0:46.0–1:42.0（从原录音分离琴声）", "audio": {"duration": 56.007, "active": [0.1, 56.0], "cuts": {"opening": 0.1, "theme": 16.5, "peak": 43.7}}, "listenOnly": true}, {"id": "q27", "f": "听辨练习视频/q27.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "三幕咏叹调《永别了》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕女高音咏叹调《永别了》，病重的薇奥列塔读信后向人生告别；1994 年英国皇家歌剧院版，指挥索尔蒂，乔治·乌饰薇奥列塔", "cue": "女高音独唱，虚弱哀伤", "head": false, "piece": "茶花女::永别了", "src": "微信课程资料/茶花女_三幕咏叹调_永别了_2分35秒.mp4", "audio": {"duration": 154.738, "active": [0.0, 154.7], "cuts": {"opening": 0.0, "theme": 44.2, "peak": 111.7}}, "audioFile": "听辨练习音频/q27.m4a"}, {"id": "q28", "f": "听辨练习视频/q28.mp4", "opera": "茶花女", "origin": "今年作业", "hw": true, "title": "三幕二重唱《让我们离开巴黎》", "ans": "意大利作曲家威尔第的歌剧《茶花女》第三幕男女声二重唱《让我们离开巴黎》，薇奥列塔与阿尔弗莱德重逢，憧憬离开喧嚣走向新生活；1994 年英国皇家歌剧院版，指挥索尔蒂", "cue": "男女轮唱，安静、摇篮曲节奏", "head": false, "piece": "茶花女::让我们离开巴黎", "src": "微信课程资料/茶花女_三幕二重唱_让我们离开巴黎_4分27秒.mp4", "audio": {"duration": 266.89, "active": [0.5, 266.8], "cuts": {"opening": 14.9, "theme": 136.7, "peak": 184.4}}, "audioFile": "听辨练习音频/q28.m4a"}, {"id": "q36", "f": "听辨练习视频/q36.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "序曲（斗牛场主题→斗牛士主题→悲剧主题）", "ans": "法国作曲家比才的歌剧《卡门》序曲，依次呈现斗牛场外欢腾主题（出现三次，回旋曲式）、斗牛士主题与悲剧主题；1987 年大都会版，指挥詹姆斯·列文", "cue": "开头全乐队强奏、快速、镲声；中段“斗牛勇士快准备”；结尾低沉紧张", "head": false, "piece": "卡门::序曲", "src": "微信课程资料/卡门_序曲_3分40秒.mp4", "audio": {"duration": 220.055, "active": [0.0, 219.8], "cuts": {"opening": 0.0, "theme": 72.3, "peak": 116.7}}, "audioFile": "听辨练习音频/q36.m4a"}, {"id": "q92", "f": "听辨练习音频/q92.m4a?v=803234400f0b", "opera": "卡门", "origin": "纯钢琴", "hw": true, "title": "序曲·悲剧主题（纯钢琴）", "ans": "法国作曲家比才的歌剧《卡门》序曲中的“悲剧主题”，增二度、下行模进，预示卡门的爱情悲剧；1987 年大都会版，指挥詹姆斯·列文", "cue": "低音区下行：半音—增二度—半音，一组比一组低；低音 D 重击", "head": true, "piece": "卡门::序曲·悲剧主题", "src": "按乐队录音转写大提琴旋律与低音重音", "audio": {"duration": 59.49, "active": [0.5, 57.6], "cuts": {"opening": 0.5, "theme": 13.0, "peak": 29.9}}}, {"id": "q39", "f": "听辨练习视频/q39.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "一幕童声合唱《跟着士兵来换岗》", "ans": "法国作曲家比才的歌剧《卡门》第一幕童声合唱《跟着士兵来换岗》，孩子们假扮士兵走在换岗队伍前，旋律模仿军号；1987 年大都会版，指挥詹姆斯·列文", "cue": "童声！军号音型", "head": false, "piece": "卡门::跟着士兵来换岗", "src": "微信课程资料/卡门_一幕童声合唱_跟着士兵来换岗_1分23秒.mp4", "audio": {"duration": 83.383, "active": [0.0, 83.3], "cuts": {"opening": 0.0, "theme": 28.7, "peak": 71.2}}, "audioFile": "听辨练习音频/q39.m4a"}, {"id": "q40", "f": "听辨练习视频/q40.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "一幕咏叹调《爱情像一只自由的鸟》（哈巴涅拉）", "ans": "法国作曲家比才的歌剧《卡门》第一幕卡门的女中音咏叹调《爱情像一只自由的鸟》（哈巴涅拉），西班牙舞曲节奏，表达追求自由的爱情观；1987 年大都会版，指挥詹姆斯·列文", "cue": "女中音，慵懒的哈巴涅拉节奏、半音下行", "head": false, "piece": "卡门::哈巴涅拉", "src": "微信课程资料/卡门_一幕咏叹调_爱情像一只自由的鸟_4分30秒.mp4", "audio": {"duration": 269.56, "active": [0.5, 269.5], "cuts": {"opening": 3.2, "theme": 119.4, "peak": 257.0}}, "audioFile": "听辨练习音频/q40.m4a"}, {"id": "q122", "f": "听辨练习音频/q122.m4a?v=c5bb87c27d75", "opera": "卡门", "origin": "纯钢琴", "hw": true, "title": "哈巴涅拉《爱情像一只自由的鸟》（纯钢琴）", "ans": "法国作曲家比才的歌剧《卡门》第一幕卡门的女中音咏叹调《爱情像一只自由的鸟》（哈巴涅拉），西班牙舞曲节奏，表达追求自由的爱情观；1987 年大都会版，指挥詹姆斯·列文", "cue": "开头同音反复，再半音下行。先听单旋律，第二遍加入低音舞曲节奏。", "head": true, "piece": "卡门::哈巴涅拉", "src": "按本学期《哈巴涅拉》作业视频编配的钢琴练习版", "audio": {"duration": 34.366, "active": [0.0, 32.7], "cuts": {"opening": 0.0, "theme": 11.4, "peak": 19.8}}}, {"id": "q103", "f": "听辨练习音频/q103.m4a?v=3e0f063e8bce", "opera": "卡门", "origin": "纯钢琴", "hw": true, "title": "斗牛士主题（纯钢琴）", "ans": "法国作曲家比才的歌剧《卡门》“斗牛士主题”，在序曲和第二幕《斗牛士之歌》中出现；1987 年大都会版，指挥詹姆斯·列文", "cue": "课堂钢琴用 D 调，听斗牛士副歌主题的附点和休止。", "head": true, "piece": "卡门::序曲·斗牛士主题", "src": "课堂带唱钢琴转写，D 调，按谱补全主旋律", "audio": {"duration": 30.859, "active": [0.1, 29.2], "cuts": {"opening": 0.1, "theme": 5.1, "peak": 11.4}}}, {"id": "q41", "f": "听辨练习视频/q41.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "二幕幕间曲", "ans": "法国作曲家比才的歌剧《卡门》第二幕幕间曲，大管主奏，旋律来自古老民歌，诙谐俏皮；1987 年大都会版，指挥詹姆斯·列文", "cue": "大管开头，俏皮；无人声", "head": false, "piece": "卡门::二幕幕间曲", "src": "微信课程资料/卡门_二幕幕间曲_1分42秒.mp4", "audio": {"duration": 101.541, "active": [0.0, 101.5], "cuts": {"opening": 0.0, "theme": 43.0, "peak": 86.1}}, "audioFile": "听辨练习音频/q41.m4a"}, {"id": "q42", "f": "听辨练习视频/q42.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "二幕《斗牛士之歌》（斗牛士叙事曲）", "ans": "法国作曲家比才的歌剧《卡门》第二幕男中音咏叹调加混声合唱《斗牛士之歌》（斗牛士叙事曲），艾斯卡密尤在小酒馆讲述斗牛场故事；1987 年大都会版，指挥詹姆斯·列文", "cue": "男中音唱“斗牛勇士快准备”主题", "head": false, "piece": "卡门::斗牛士之歌", "src": "微信课程资料/卡门_二幕男中音咏叹调_斗牛士之歌_5分08秒.mp4", "audio": {"duration": 307.85, "active": [0.0, 307.8], "cuts": {"opening": 0.0, "theme": 105.2, "peak": 290.0}}, "audioFile": "听辨练习音频/q42.m4a"}, {"id": "q43", "f": "听辨练习视频/q43.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "二幕五重唱《我们要去做一件事情》", "ans": "法国作曲家比才的歌剧《卡门》第二幕五重唱《我们要去做一件事情》，走私犯请卡门等人帮忙走私，“器乐化”的声乐作品；1987 年大都会版，指挥詹姆斯·列文", "cue": "五人极快的密集轮唱", "head": false, "piece": "卡门::五重唱", "src": "微信课程资料/卡门_二幕五重唱_我们要去做一件事情_4分38秒.mp4", "audio": {"duration": 278.245, "active": [0.3, 278.2], "cuts": {"opening": 0.3, "theme": 62.6, "peak": 257.7}}, "audioFile": "听辨练习音频/q43.m4a"}, {"id": "q44", "f": "听辨练习视频/q44.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "二幕男高音咏叹调《花之歌》", "ans": "法国作曲家比才的歌剧《卡门》第二幕唐·何塞的男高音咏叹调《花之歌》，诉说狱中思念，前奏英国管奏悲剧主题；卡雷拉斯演唱，1987 年大都会版，指挥詹姆斯·列文", "cue": "英国管引子＋男高音抒情，结尾高音弱唱", "head": false, "piece": "卡门::花之歌", "src": "微信课程资料/卡门_二幕男高音咏叹调_花之歌_4分18秒.mp4", "audio": {"duration": 258.252, "active": [0.0, 258.1], "cuts": {"opening": 0.0, "theme": 129.8, "peak": 137.9}}, "audioFile": "听辨练习音频/q44.m4a"}, {"id": "q45", "f": "听辨练习视频/q45.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "三幕幕间曲", "ans": "法国作曲家比才的歌剧《卡门》第三幕幕间曲，长笛主奏、竖琴分解和弦伴奏，单簧管接奏，小调转大调，叹息般渐弱；1987 年大都会版，指挥詹姆斯·列文", "cue": "长笛＋竖琴，宁静；无人声", "head": false, "piece": "卡门::三幕幕间曲", "src": "微信课程资料/卡门_三幕幕间曲_2分50秒.mp4", "audio": {"duration": 170.643, "active": [1.3, 170.6], "cuts": {"opening": 1.3, "theme": 46.1, "peak": 113.3}}, "audioFile": "听辨练习音频/q45.m4a"}, {"id": "q46", "f": "听辨练习视频/q46.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "四幕幕间曲", "ans": "法国作曲家比才的歌剧《卡门》第四幕幕间曲，西班牙阿拉贡舞曲节奏，双簧管旋律、弦乐拨奏、铃鼓伴奏；1987 年大都会版，指挥詹姆斯·列文", "cue": "强烈舞蹈节奏＋铃鼓；双簧管", "head": false, "piece": "卡门::四幕幕间曲", "src": "微信课程资料/卡门_四幕幕间曲_2分09秒.mp4", "audio": {"duration": 129.498, "active": [0.0, 129.4], "cuts": {"opening": 0.0, "theme": 38.4, "peak": 76.1}}, "audioFile": "听辨练习音频/q46.m4a"}, {"id": "q47", "f": "听辨练习视频/q47.mp4", "opera": "卡门", "origin": "今年作业", "hw": true, "title": "四幕混声合唱《大进行曲》", "ans": "法国作曲家比才的歌剧《卡门》第四幕混声合唱《大进行曲》，斗牛场外群众迎接斗牛士艾斯卡密尤，包含童声、男声、女声与混声合唱；1987 年大都会版，指挥詹姆斯·列文", "cue": "大合唱＋游行仪式感", "head": false, "piece": "卡门::大进行曲", "src": "微信课程资料/卡门_四幕混声合唱_大进行曲_3分46秒.mp4", "audio": {"duration": 226.139, "active": [0.0, 226.1], "cuts": {"opening": 0.0, "theme": 88.8, "peak": 207.6}}, "audioFile": "听辨练习音频/q47.m4a"}, {"id": "q93", "f": "听辨练习视频/q93.mp4", "opera": "费加罗的婚礼", "origin": "今年作业", "hw": true, "title": "序曲", "ans": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》序曲，快速轻巧，带出喜剧的气氛；1976 年电影版，伯姆指挥", "cue": "无标题的管弦乐序曲；快速乐句写出坚毅、机敏、乐观、明快的喜剧性格。课堂联系古典奏鸣曲式传统和全剧对贵族社会的嘲讽。注意和第一幕有人声的开场二重唱区分。", "head": false, "piece": "费加罗的婚礼::序曲", "src": "微信课程资料/费加罗的婚礼_序曲_4分33秒.mp4", "audio": {"duration": 273.81, "active": [0.2, 273.6], "cuts": {"opening": 0.2, "theme": 72.2, "peak": 178.8}}, "audioFile": "听辨练习音频/q93.m4a"}, {"id": "q94", "f": "听辨练习视频/q94.mp4", "opera": "费加罗的婚礼", "origin": "今年作业", "hw": true, "title": "现在你再不要去做情郎", "ans": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》第一幕费加罗的男中音咏叹调《现在你再不要去做情郎》，调侃即将去当兵的凯鲁比诺；1976 年电影版，伯姆指挥", "cue": "男中音独唱，伴奏有军号和行进感", "head": false, "piece": "费加罗的婚礼::现在你再不要去做情郎", "src": "微信课程资料/费加罗的婚礼_一幕男中音咏叹调_现在你再不要去做情郎_3分50秒.mp4", "audio": {"duration": 230.342, "active": [0.1, 229.2], "cuts": {"opening": 0.1, "theme": 83.3, "peak": 198.6}}, "audioFile": "听辨练习音频/q94.m4a"}, {"id": "q105", "f": "听辨练习音频/q105.m4a?v=c09a7b2a6022", "opera": "费加罗的婚礼", "origin": "纯钢琴", "hw": true, "title": "现在你再不要去做情郎（纯钢琴）", "ans": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》第一幕费加罗的男中音咏叹调《现在你再不要去做情郎》，调侃即将去当兵的凯鲁比诺；1976 年电影版，伯姆指挥", "cue": "第四拍弱起，一长一短的附点节奏。", "head": true, "piece": "费加罗的婚礼::现在你再不要去做情郎", "src": "课堂跟唱旋律，C 调练习版", "audio": {"duration": 29.722, "active": [0.0, 27.9], "cuts": {"opening": 0.0, "theme": 5.0, "peak": 15.3}}}, {"id": "q95", "f": "听辨练习视频/q95.mp4", "opera": "费加罗的婚礼", "origin": "今年作业", "hw": true, "title": "微风轻轻吹起的地方", "ans": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》第三幕写信二重唱《微风轻轻吹起的地方》，伯爵夫人口述，苏珊娜执笔；1976 年电影版，伯姆指挥", "cue": "两位女高音轻柔应答，再合唱同一句", "head": false, "piece": "费加罗的婚礼::微风轻轻吹起的地方", "src": "微信课程资料/费加罗的婚礼_三幕女声二重唱_微风轻轻吹起的地方_3分34秒.mp4", "audio": {"duration": 214.529, "active": [0.7, 213.1], "cuts": {"opening": 0.7, "theme": 106.2, "peak": 127.5}}, "audioFile": "听辨练习音频/q95.m4a"}, {"opera": "第九交响曲", "piece": "第九交响曲::欢乐颂", "hw": true, "ans": "德国作曲家贝多芬《第九交响曲》第四乐章《欢乐颂》主题，取材于席勒的诗。", "cue": "同音反复起句，旋律级进。", "id": "q104", "title": "欢乐颂（纯钢琴）", "f": "听辨练习音频/q104.m4a?v=83eca7844c31", "head": true, "origin": "纯钢琴", "src": "课堂跟唱旋律，D 调练习版", "audio": {"duration": 43.468, "active": [0.0, 41.7], "cuts": {"opening": 0.0, "theme": 13.9, "peak": 21.5}}}, {"id": "q112", "f": "听辨练习视频/q112.mp4", "opera": "塞维利亚的理发师", "origin": "今年作业", "hw": true, "title": "序曲", "ans": "意大利作曲家罗西尼的歌剧《塞维利亚的理发师》序曲，独立于剧情的奏鸣曲式；第一主题是小调，第二主题是大调；2011 年国家大剧院版，洛林·马泽尔指挥", "cue": "管弦乐句一问一答，诙谐明快", "head": false, "piece": "塞维利亚的理发师::序曲", "src": "微信课程资料/塞维利亚的理发师_序曲_7分09秒.mp4", "audio": {"duration": 429.058, "active": [1.3, 429.0], "cuts": {"opening": 31.0, "theme": 150.2, "peak": 415.4}}, "audioFile": "听辨练习音频/q112.m4a"}, {"id": "q113", "f": "听辨练习视频/q113.mp4", "opera": "塞维利亚的理发师", "origin": "今年作业", "hw": true, "title": "快给大忙人让路", "ans": "意大利作曲家罗西尼的歌剧《塞维利亚的理发师》第一幕费加罗的男中音花腔咏叹调《快给大忙人让路》，廖昌永饰费加罗；2011 年国家大剧院版，洛林·马泽尔指挥", "cue": "男中音快速唱出“费加罗”，模仿全城的人喊他帮忙", "head": false, "piece": "塞维利亚的理发师::快给大忙人让路", "src": "微信课程资料/塞维利亚的理发师_一幕男中音咏叹调_快给大忙人让路_5分06秒.mp4", "audio": {"duration": 306.295, "active": [0.1, 306.2], "cuts": {"opening": 0.1, "theme": 76.2, "peak": 288.5}}, "audioFile": "听辨练习音频/q113.m4a"}, {"id": "q114", "f": "听辨练习视频/q114.mp4", "opera": "塞维利亚的理发师", "origin": "今年作业", "hw": true, "title": "造谣诽谤", "ans": "意大利作曲家罗西尼的歌剧《塞维利亚的理发师》第一幕第二场巴西里奥的男低音花腔咏叹调《造谣诽谤》，田浩江饰巴西里奥；2011 年国家大剧院版，洛林·马泽尔指挥", "cue": "像耳语一样开始，渐强渐快，唱谣言传遍全城", "head": false, "piece": "塞维利亚的理发师::造谣诽谤", "src": "微信课程资料/塞维利亚的理发师_一幕二场男低音咏叹调_造谣诽谤_3分44秒.mp4", "audio": {"duration": 224.653, "active": [0.0, 224.6], "cuts": {"opening": 0.0, "theme": 118.6, "peak": 119.2}}, "audioFile": "听辨练习音频/q114.m4a"}, {"id": "q115", "f": "听辨练习视频/q115.mp4", "opera": "威廉·退尔", "origin": "今年作业", "hw": true, "title": "骑兵进行曲（卡拉扬音乐会版）", "ans": "意大利作曲家罗西尼的歌剧《威廉·退尔》序曲第四部分《骑兵进行曲》，卡拉扬指挥的音乐会版", "cue": "小号引出快板，乐队奏出飞驰的节奏", "head": false, "piece": "威廉·退尔::骑兵进行曲", "src": "微信课程资料/威廉·退尔_序曲终曲_骑兵进行曲_卡拉扬_3分21秒.mp4", "audio": {"duration": 201.805, "active": [0.0, 201.8], "cuts": {"opening": 0.0, "theme": 105.9, "peak": 155.5}}, "audioFile": "听辨练习音频/q115.m4a"}, {"id": "q116", "f": "听辨练习视频/q116.mp4", "opera": "威廉·退尔", "origin": "今年作业", "hw": true, "title": "骑兵进行曲（电影配乐版）", "ans": "意大利作曲家罗西尼的歌剧《威廉·退尔》序曲第四部分《骑兵进行曲》，电影配乐版", "cue": "同一段小号号角和飞驰的节奏，微信片名写作“轻骑兵进行曲”", "head": false, "piece": "威廉·退尔::骑兵进行曲", "src": "微信课程资料/威廉·退尔_序曲终曲_骑兵进行曲_电影画面_3分30秒.mp4", "audio": {"duration": 210.21, "active": [0.2, 209.3], "cuts": {"opening": 0.2, "theme": 105.9, "peak": 194.2}}, "audioFile": "听辨练习音频/q116.m4a"}, {"id": "q117", "f": "听辨练习视频/q117.mp4", "opera": "爱之甘醇", "origin": "今年作业", "hw": true, "title": "偷洒一滴泪", "ans": "意大利作曲家多尼采蒂的二幕喜歌剧《爱之甘醇》第二幕，内莫里诺的男高音咏叹调《偷洒一滴泪》，帕瓦罗蒂演唱", "cue": "低沉的木管引出绵长的男高音，内莫里诺从阿迪娜的一滴泪里读懂了她的心意。", "head": false, "piece": "爱之甘醇::偷洒一滴泪", "src": "微信课程资料/爱之甘醇_二幕男高音咏叹调_偷洒一滴泪_帕瓦罗蒂_4分25秒.mp4", "audio": {"duration": 265.66, "active": [0.5, 265.5], "cuts": {"opening": 0.5, "theme": 41, "peak": 231}}, "audioFile": "听辨练习音频/q117.m4a"}, {"id": "q118", "f": "听辨练习视频/q118.mp4", "opera": "罗恩格林", "origin": "今年作业", "hw": true, "title": "婚礼合唱（婚礼进行曲）", "ans": "德国作曲家瓦格纳的歌剧《罗恩格林》第三幕混声合唱《婚礼合唱》（《婚礼进行曲》），德累斯顿森帕歌剧院版，蒂勒曼指挥", "cue": "男女声合唱，步伐从容整齐，众人簇拥新人步入新房。", "head": false, "piece": "罗恩格林::婚礼合唱", "src": "微信课程资料/罗恩格林_三幕混声合唱_婚礼进行曲_1分39秒.mp4", "audio": {"duration": 99.382, "active": [0, 98.8], "cuts": {"opening": 0, "theme": 26, "peak": 73}}, "lang": "de", "audioFile": "听辨练习音频/q118.m4a"}, {"id": "q119", "f": "听辨练习视频/q119.mp4", "opera": "漂泊的荷兰人", "origin": "今年作业", "hw": true, "title": "纺车之歌", "ans": "德国作曲家瓦格纳的歌剧《漂泊的荷兰人》第二幕女声合唱《纺车之歌》，国家大剧院合唱团演唱", "cue": "听伴奏里纺车的嗡嗡声和轻快的女声合唱，姑娘们盼着爱人归航。", "head": false, "piece": "漂泊的荷兰人::纺车之歌", "src": "微信课程资料/漂泊的荷兰人_二幕女声合唱_纺车之歌_3分39秒.mp4", "audio": {"duration": 219.382, "active": [0, 219.2], "cuts": {"opening": 0, "theme": 35, "peak": 137}}, "lang": "de", "audioFile": "听辨练习音频/q119.m4a"}, {"id": "q120", "f": "听辨练习视频/q120.mp4", "opera": "蝴蝶夫人", "origin": "今年作业", "hw": true, "title": "当晴朗的一天", "ans": "意大利作曲家普契尼的歌剧《蝴蝶夫人》第二幕，乔乔桑的女高音咏叹调《当晴朗的一天》，弗雷妮演唱，卡拉扬指挥", "cue": "女高音从远处的轻烟唱到近处的呼唤，想象丈夫回到身边。", "head": false, "piece": "蝴蝶夫人::当晴朗的一天", "src": "微信课程资料/蝴蝶夫人_二幕女高音咏叹调_当晴朗的一天_4分33秒.mp4", "audio": {"duration": 273.09, "active": [1.3, 270.9], "cuts": {"opening": 1.3, "theme": 56, "peak": 220}}, "audioFile": "听辨练习音频/q120.m4a"}, {"id": "q121", "f": "听辨练习视频/q121.mp4", "opera": "图兰朵", "origin": "今年作业", "hw": true, "title": "今夜无人入睡", "ans": "意大利作曲家普契尼的歌剧《图兰朵》第三幕，卡拉夫的男高音咏叹调《今夜无人入睡》，多明哥演唱，列文指挥", "cue": "男高音两次唱出禁睡令，远处传来合唱，结尾接连高唱“我将胜利”。", "head": false, "piece": "图兰朵::今夜无人入睡", "src": "微信课程资料/图兰朵_三幕男高音咏叹调_今夜无人入睡_2分57秒.mp4", "audio": {"duration": 177.656, "active": [0, 177.5], "cuts": {"opening": 0, "theme": 50, "peak": 143}}, "audioFile": "听辨练习音频/q121.m4a"}];
 const LYRICS = [{"id": "lyr-freedom", "piece": "长征::神圣的自由", "title": "《神圣的自由谁敢来侵犯》", "meta": "《长征》第一幕，男声合唱（1=C）", "clips": [{"label": "作业视频", "id": "q02"}, {"label": "课堂带唱", "id": "q74"}, {"label": "课堂带唱续段", "id": "q75"}], "lines": ["神圣的自由谁敢来侵犯，神圣的土地谁敢来损害。", "红色的政权哪个敢夺去，铁拳等着敌人的刀枪弹。", "我们是红色坚强的战士，杀得那敌人失魂丧胆。", "我们是红色不败的战士，勇敢挥刀拼向前。"], "tricky": ["侵犯", "损害", "政权", "刀枪弹", "失魂丧胆"]}, {"id": "lyr-peach", "piece": "长征::三月桃花心中开", "title": "《三月桃花心中开》", "meta": "《长征》第三幕，女声独唱加混声合唱（1=F）", "clips": [{"label": "作业视频", "id": "q06"}, {"label": "课堂带唱", "id": "q76"}], "lines": ["正月阳雀飞上崖哎，三月桃花心中开。", "哥哥扛枪上战场哎，妹妹在屋里做双鞋。", "一针一线随你行，千辛万苦脚下踩，脚下踩。", "前路再远莫忘记啊，一点初心为谁来。"], "tricky": ["阳雀", "飞上崖", "做双鞋", "脚下踩"]}, {"id": "lyr-toreador", "piece": "卡门::序曲·斗牛士主题", "title": "《卡门》斗牛士主题", "meta": "《卡门》序曲 / 二幕《斗牛士之歌》（1=C）", "clips": [{"label": "课堂带唱（11 月 6 日）", "id": "q87"}, {"label": "课堂带唱（11 月 13 日）", "id": "q86"}, {"label": "序曲（完整管弦乐）", "id": "q36"}, {"label": "二幕《斗牛士之歌》原唱", "id": "q42"}], "lines": ["斗牛勇士快准备，斗牛勇士，斗牛勇士，那激烈战斗在等待着你。", "看那迷人目光，她充满爱情在等着你，爱情在等着你。"], "tricky": ["勇士", "激烈", "等待着你", "迷人目光"]}];
 const PAIRS = [["同名舞台场面｜两首斗牛士之歌", "q42", "q25", "听谁在唱：艾斯卡密尤先以男中音独唱；《茶花女》里是男宾客扮斗牛士，以合唱讲故事。"], ["同剧合唱｜誓师与赶集", "q02", "q05", "同是《长征》男声合唱：誓师的进行曲重拍稳健；集市段落轻快，像交替叫卖。"], ["同剧唱段｜两首唱给爱人的咏叹调", "q106", "q10", "上半段三重唱引出男声独唱：草地上思念妻子的是彭政委，狱中写血书的是女声。"], ["幕间曲｜长笛与双簧管", "q45", "q46", "听旋律下面的声音：长笛下有竖琴分解和弦；双簧管下有弦乐拨奏和铃鼓，舞步感更强。"], ["幕间曲｜大管与弦乐", "q41", "q26", "低音木管奏出诙谐民歌的是《卡门》；弦乐轻弱、悲剧主题再现的是《茶花女》。"], ["咏叹调｜费加罗与巴西利奥", "q113", "q114", "同是罗西尼的花腔：费加罗男中音快速报出自己的名字；巴西里奥男低音从轻声造谣逐渐唱强。"], ["同剧主题｜爱情与悲剧的钢琴示范", "q101", "q100", "爱情主题按课堂钢琴示范用 E 大调，听延长高音后的级进下行；悲剧主题为 b 小调，听高音区和声的半音下行。"], ["男高音｜内莫里诺与卡拉夫", "q117", "q121", "帕瓦罗蒂唱《偷洒一滴泪》，木管引出连贯的长句。多明哥唱《今夜无人入睡》，开头重复禁睡令，结尾高唱“我将胜利”。"], ["瓦格纳合唱｜婚礼与纺车", "q118", "q119", "《罗恩格林》第三幕用混声合唱送新人入新房。《漂泊的荷兰人》第二幕用女声合唱表现姑娘们纺线，伴奏模仿纺车转动。"]];
 const WORK_FACTS = {
@@ -805,14 +886,19 @@ const WORK_PICTURES = {
   "海顿": [["作曲家生平", "听辨练习音频/考点图谱/海顿_资料图1_作曲家生平.jpg"], ["交响乐之父", "听辨练习音频/考点图谱/海顿_资料图2_交响乐之父.jpg"], ["成就与地位", "听辨练习音频/考点图谱/海顿_资料图3_交响曲成就与历史地位.jpg"]],
   "贝利尼": [["生平与代表作", "听辨练习音频/考点图谱/贝利尼_资料图7_生平与代表作.jpg"]]
 };
-const {works: CARD_WORKS, cards: CARDS} = {"works": {"长征": {"intro": "中国作曲家印青的歌剧《长征》", "version": "国家大剧院歌剧电影版，吕嘉指挥。", "facts": "印青作曲，邹静之编剧。歌剧于 2016 年 7 月 1 日在国家大剧院首演。", "castSource": "https://static.chncpa.org/product-1066605.html"}, "茶花女": {"intro": "意大利作曲家威尔第的歌剧《茶花女》", "version": "1994 年英国皇家歌剧院（考文特花园）版，索尔蒂指挥，女高音乔治·乌饰薇奥列塔。", "facts": "威尔第（1813—1901）。1853 年在威尼斯凤凰剧院首演。老阿芒是阿尔弗莱德的父亲。"}, "卡门": {"intro": "法国作曲家比才的歌剧《卡门》", "version": "1987 年美国纽约大都会歌剧院版，詹姆斯·列文指挥。西班牙男高音卡雷拉斯饰唐·何塞，美国歌唱家雷米饰艾斯卡密尤。", "facts": "比才（1838—1875）。取材于梅里美同名小说，1875 年 3 月 3 日在巴黎喜歌剧院首演。"}, "费加罗的婚礼": {"intro": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》", "version": "1976 年歌剧电影，卡尔·伯姆指挥维也纳爱乐乐团。普赖（德国）饰费加罗，特·卡娜娃（新西兰）饰伯爵夫人，弗雷妮（意大利）饰苏珊娜。", "facts": "莫扎特（1756—1791）。四幕喜歌剧，1786 年 5 月 1 日在维也纳首演，莫扎特亲自指挥。"}, "第九交响曲": {"intro": "德国作曲家贝多芬的《第九交响曲》", "version": "", "facts": "贝多芬（1770—1827）。这是交响曲的第四乐章，作答写乐章和主题。"}, "塞维利亚的理发师": {"intro": "意大利作曲家罗西尼的歌剧《塞维利亚的理发师》", "version": "2011 年国家大剧院版，洛林·马泽尔指挥。廖昌永（中国）饰费加罗，田浩江（美籍华裔）饰巴西里奥。", "facts": "罗西尼（1792—1868）。两幕喜歌剧，取材于博马舍同名话剧，1816 年在罗马阿根廷剧院首演。"}, "威廉·退尔": {"intro": "意大利作曲家罗西尼的歌剧《威廉·退尔》", "version": "音乐会版由卡拉扬指挥，另有电影配乐版。", "facts": "罗西尼（1792—1868）。作业片名也写“轻骑兵进行曲”，答题写序曲第四部分《骑兵进行曲》。"}, "爱之甘醇": {"intro": "意大利作曲家多尼采蒂的喜歌剧《爱之甘醇》", "version": "意大利男高音帕瓦罗蒂饰内莫里诺。", "facts": "多尼采蒂（1797—1848），意大利美声歌剧代表作曲家。全剧共两幕，剧名也译《爱的甘醇》《爱情灵药》。"}, "罗恩格林": {"intro": "德国作曲家瓦格纳的歌剧《罗恩格林》", "version": "德国德累斯顿森帕歌剧院版，蒂勒曼指挥，歌剧院合唱团演唱。", "facts": "瓦格纳（1813—1883）。1850 年 8 月 28 日在魏玛首演，李斯特指挥。"}, "漂泊的荷兰人": {"intro": "德国作曲家瓦格纳的歌剧《漂泊的荷兰人》", "version": "中国国家大剧院合唱团演唱。", "facts": "瓦格纳（1813—1883）。1843 年 1 月 2 日在德累斯顿首演。"}, "蝴蝶夫人": {"intro": "意大利作曲家普契尼的歌剧《蝴蝶夫人》", "version": "1974 年歌剧电影，卡拉扬指挥维也纳爱乐乐团。弗雷妮（意大利）饰乔乔桑，多明哥（西班牙）饰平克顿。", "facts": "普契尼（1858—1924）。1904 年 2 月 17 日在米兰斯卡拉歌剧院首演，同年 5 月修改版在布雷西亚上演。"}, "图兰朵": {"intro": "意大利作曲家普契尼的歌剧《图兰朵》", "version": "1987 年美国纽约大都会歌剧院版，詹姆斯·列文指挥。西班牙男高音多明哥饰卡拉夫。", "facts": "普契尼（1858—1924）。1926 年在米兰斯卡拉歌剧院首演，托斯卡尼尼指挥。"}}, "cards": {"长征::序曲": {"source": "长征第一次作业", "answer": "序曲由管弦乐队演奏。号角声引出奔腾如激流的第一主题，短句一问一答，并用倒影发展动机。第二主题转为坚定的进行曲，预先奏出第一幕男声合唱《神圣的自由谁敢来侵犯》的主旋律。", "cue": "先听号角和起伏的短句。听到熟悉的进行曲时，管弦乐是序曲，男声唱出誓言才是第一幕合唱。", "piano": "C 大调。听号角式起句和稳健的进行曲步伐，再对照第一幕男声合唱。", "credits": {"演奏": "国家大剧院管弦乐团演奏。"}}, "长征::神圣的自由": {"source": "长征第一次作业", "answer": "第一幕瑞金，男声合唱《神圣的自由谁敢来侵犯》。小号像集结的号令，红军战士在战略转移前唱出誓死保卫苏维埃的决心。四四拍进行曲坚定有力，主旋律已在序曲第二主题中出现。", "cue": "前两句同头变尾，附点节奏突出。背写从“神圣的自由谁敢来侵犯，神圣的土地谁敢来损害”起。", "piano": "简谱 1=C，起句 1 1·2 3 1，第二句同头变尾。注意第一拍和附点。", "credits": {"合唱": "红军战士，由国家大剧院合唱团男声声部演唱。"}}, "长征::我不知道该说些什么": {"source": "长征第一次作业", "answer": "第一幕瑞金，彭政委与洪医生的男女声二重唱《我不知道该说些什么》。部队接到撤离命令，彭政委要率队转移，妻子洪医生主动留下照顾伤员。夫妻也是战友，临别时千言万语却无从说起。", "cue": "一男一女相对而唱。第五幕草地上彭政委思念妻子、第六幕洪医生写血书时，分别是独唱。", "credits": {"饰演者": "彭政委由阎维文饰演，洪医生（片头作洪大夫）由王喆饰演。"}}, "长征::这里是热闹的集市": {"source": "长征第二次作业", "answer": "第三幕遵义，男声合唱《这里是热闹的集市》。清晨集市开张，商贩招呼客人、报出价钱，红军战士拿光洋购物。百姓称赞红军买卖公平，热闹的市井生活写出了军民关系。", "cue": "先找此起彼伏的叫卖声和报菜价的歌词，区别于第一幕整齐的誓师合唱。", "credits": {"合唱": "集市上的百姓和红军战士，由国家大剧院合唱团男声声部演唱。"}}, "长征::三月桃花心中开": {"source": "长征第二次作业", "answer": "第三幕遵义，女声独唱加混声合唱《三月桃花心中开》。红军男女战士比赛写标语、拉歌，竹笛引出民歌风格的旋律。女红军万霞唱起家乡和亲人，众人随声应和，合唱把情绪推向高潮。第六幕改由女声合唱再现。", "cue": "听竹笛和五声性旋律。第三幕看万霞领唱，第六幕看彭政委得知妻子牺牲后的背影。背写从“正月阳雀飞上崖”起。", "piano": "简谱 1=F，低音 6 6 起，接 1 2 2 1，再落回低音 6。", "credits": {"饰演者": "龚爽饰女红军万霞，先独唱，随后国家大剧院合唱团以混声合唱应和。"}}, "长征::波涛": {"source": "长征第二次作业", "answer": "第四幕泸定桥，男声四部合唱《波涛》。红军夺取泸定桥后，战士们面对脚下奔腾的大渡河放声歌唱。大小调交替，层层推进的男声写出战胜天险的豪迈气概。", "cue": "桥、激流、胜利后的男声合唱。抓住“波涛啊，你在我们的脚下”。", "credits": {"合唱": "红军战士，由国家大剧院合唱团男声声部作四部合唱。"}}, "长征::打支山歌过横排与我的爱人": {"source": "微信作业 01", "answer": "第五幕第二场过草地，平伢子和两位战友先以男声三重唱唱起江西山歌《打支山歌过横排》，引出彭政委的咏叹调《我的爱人，你可听见》。他思念妻子兼战友洪医生，“笑看大地换人间”唱出坚定的革命信念。", "cue": "作业原片前约两分钟是山歌三重唱。约 02:04 彭政委唱出“多么亲切的乡音”，约 02:57 唱到“我的爱人，你可听见”。按截取的部分写角色和演员。", "credits": {"三重唱": "《打支山歌过横排》由平伢子（王宏伟饰）和两位战友演唱。", "咏叹调": "《我的爱人，你可听见》由彭政委（阎维文饰）演唱。"}}, "长征::走不动了": {"source": "微信作业 01", "answer": "第五幕第二场过草地，平伢子的咏叹调《走不动了》。他试尝多种野菜，中毒掉队，陷入沼泽。弥留之际仿佛看见新中国诞生，托战友代自己向新中国致敬，随后牺牲。", "cue": "平伢子会再次唱出山歌旋律。看他是否独自落在沼泽里、向新中国致敬，区别于先前与战友的三重唱。", "credits": {"饰演者": "王宏伟饰平伢子，男高音独唱。"}}, "长征::爱人我最亲爱的人": {"source": "微信作业 01", "answer": "第六幕，洪医生的女声咏叹调《爱人，我最亲爱的人》。她留守瑞金照顾伤员，被捕后饱受折磨，临刑前咬破手指给彭政委写血书。舞台用“还魂”手法再现她对丈夫、女儿的眷恋和对革命理想的坚守。", "cue": "女声唱出血书中的告别，写信人是洪医生。第五幕过草地时男声思念妻子的是彭政委。", "credits": {"饰演者": "王喆饰洪医生（片头作洪大夫），女高音独唱。"}}, "茶花女::序曲": {"source": "微信作业 02", "answer": "管弦乐序曲先呈示悲剧主题，再呈示爱情主题。高音弦乐轻弱、单薄，暗示薇奥列塔的病弱和悲剧命运。随后旋律舒展、热烈，表现她对美好爱情的渴望。", "cue": "听先后次序。若只截一个主题，直接点出主题名和它描写的内容。"}, "茶花女::序曲·悲剧主题": {"source": "微信作业 02、04", "answer": "序曲开头的悲剧主题。高音弦乐以轻弱、纤细的音响描写薇奥列塔的病弱，预示她的悲剧命运。第三幕幕间曲在病房场景之前再现这一主题。", "cue": "钢琴上听轻、慢、断续的乐句。若听到旋律继续展开、小调转大调并渐弱，注意第三幕幕间曲。", "piano": "b 小调。先听稀疏的高音和声，再抓半音下行和短暂的停顿。"}, "茶花女::序曲·爱情主题": {"source": "微信作业 02", "answer": "序曲中继悲剧主题之后出现的爱情主题。舒展、抒情的旋律表现薇奥列塔对爱情的渴望。按课堂讲解，第一幕《有一天，幸福的一天》中阿尔弗莱德表白时也唱出爱情的主题。", "cue": "长音后逐级下行，乐句连贯。作业另要求唱出爱情主题八小节的音名。", "piano": "课堂实弹用 E 大调，跟唱谱 1=A。高音 do 延长，再唱 si、la、sol、fa、re。"}, "茶花女::饮酒歌": {"source": "微信作业 02", "answer": "第一幕《饮酒歌》，男女声二重唱加混声合唱。薇奥列塔大病初愈，在巴黎家中举行盛宴。阿尔弗莱德与薇奥列塔先后举杯领唱，宾客应和。三八拍使音乐轻快、热烈。", "cue": "画面中宾客举杯，听男女领唱后众人齐声加入。只写二重唱会漏掉混声合唱。"}, "茶花女::有一天幸福的一天": {"source": "微信作业 02", "answer": "第一幕男女声二重唱《有一天，幸福的一天》。宾客们去跳舞，大厅里只剩阿尔弗莱德和薇奥列塔。阿尔弗莱德倾诉爱慕，唱出爱情的主题，两人逐渐靠近。", "cue": "同一场宴会，众人举杯是《饮酒歌》，宾客离场后两人独处才是这首二重唱。"}, "茶花女::你在普罗文察地方": {"source": "微信作业 03", "answer": "第二幕第一场，阿尔弗莱德的父亲老阿芒唱男中音咏叹调《你在普罗文察地方》，劝儿子回到故乡。装饰音突出意大利风格，大小调交替表现复杂心情，摇篮曲般的伴奏唤起温暖、安宁的故乡印象。", "cue": "看父亲劝儿子，听温厚男中音和摇曳的伴奏。与第三幕男女二重唱的摇篮曲节奏分开。"}, "茶花女::吉普赛女郎之歌": {"source": "微信作业 03", "answer": "第二幕第二场，弗洛拉家的化装舞会，女声合唱《吉普赛女郎之歌》。女宾客扮作吉普赛女郎，边唱边舞，为来宾占卜，曲调活泼俏皮。这是舞会中的“戏中戏”。", "cue": "巴黎舞会、成群女宾、看手相。与《卡门》中女主角自己的咏叹调区分。"}, "茶花女::西班牙斗牛士之歌": {"source": "微信作业 03", "answer": "第二幕第二场《西班牙斗牛士之歌》，男声合唱加混声合唱。弗洛拉舞会上，男宾客假扮马德里斗牛士，讲述比开罗为赢得姑娘的爱情要在一天内斗倒五头牛的故事。混声合唱把这出“戏中戏”推向高潮。", "cue": "一群男宾讲故事，接混声合唱。《卡门》第二幕则由斗牛士本人以男中音领唱。"}, "茶花女::三幕幕间曲": {"source": "微信作业 04", "answer": "第三幕幕间曲，由管弦乐队再现序曲的悲剧主题，引向薇奥列塔的病房。旋律从小调转向大调，仿佛盼望她的病还能好转，最后在逐步减弱中结束。", "cue": "悲剧主题再现、短暂希望、渐弱收束。与序曲随后转出爱情主题的走向不同。", "piano": "跟序曲开头共享悲剧材料。短片段若只有同一主题，可先答“悲剧主题”并交代两处出处。"}, "茶花女::永别了": {"source": "微信作业 04", "answer": "第三幕，薇奥列塔的女高音咏叹调《永别了》。她已病入膏肓，一再读着早已背熟的老阿芒来信，想从信中找到活下去的希望，最终意识到时日无多，唱出向人生的告别。", "cue": "病房、独自读信、女高音独唱。写信的是老阿芒，读信并唱歌的是薇奥列塔。"}, "茶花女::让我们离开巴黎": {"source": "微信作业 04", "answer": "第三幕核心男女声二重唱《让我们离开巴黎》。病床上的薇奥列塔与久别的阿尔弗莱德重逢，相拥着憧憬离开巴黎后的生活。旋律安静优美，节奏像摇篮曲，薇奥列塔倒在爱人怀中。", "cue": "病房重逢与第一幕宴会后的初次表白，同为二重唱，情景不同。"}, "卡门::序曲": {"source": "微信作业 05", "answer": "管弦乐序曲先写斗牛场外的欢腾景象，再引出斗牛士艾斯卡密尤的英雄主题，末尾转入预示卡门爱情悲剧的悲剧主题。欢腾主题反复出现三次，形成回旋曲式的特点。", "cue": "全乐队快速强奏、镲声是欢腾主题。昂扬的进行曲旋律是斗牛士主题。结尾低沉紧张、下行模进是悲剧主题。"}, "卡门::序曲·悲剧主题": {"source": "微信作业 05、06", "answer": "序曲末尾的悲剧主题，又称命运动机。旋律中突出的增二度与下行模进带来不安，预示卡门与唐·何塞的爱情悲剧。第二幕《花之歌》前奏由英国管再奏这一主题。", "cue": "钢琴低音重击，旋律按“半音、增二度、半音”下行，一组比一组低。与哈巴涅拉连续半音下行的舞步感区别开。", "piano": "低音 D 的重击与上方的下行旋律交替出现。"}, "卡门::跟着士兵来换岗": {"source": "微信作业 05", "answer": "第一幕童声合唱《跟着士兵来换岗》。塞维利亚街头，龙骑兵换岗，孩子们扮成士兵走在队伍前面，旋律模仿军号滴答的声音，表现孩子们的活泼可爱。", "cue": "听清亮的童声、整齐的步伐和模仿军号的短句。第四幕《大进行曲》还会有成年男女声部加入。"}, "卡门::哈巴涅拉": {"source": "微信作业 05", "answer": "第一幕女中音咏叹调《爱情像一只自由的鸟》，又称《哈巴涅拉舞曲》。烟厂门前，卡门以自由的鸟比喻不受束缚的爱情。西班牙风格的舞蹈节奏富有张力，表现她对自由、美好爱情的渴望和追求。", "cue": "开头同音反复，接着连续半音下行。低音按“长、短、均、均”反复，呈现二拍子的舞步感。原片中卡门独唱，众人应和。", "piano": "按作业视频旋律编配。第一遍听右手，第二遍听低音伴奏。只给钢琴时，仍要能答出原曲是卡门的女中音咏叹调。"}, "卡门::序曲·斗牛士主题": {"source": "微信作业 05、06", "answer": "斗牛士艾斯卡密尤的主题在序曲中先现，第二幕男中音咏叹调《斗牛士之歌》的副部又唱出这一旋律。进行曲的步伐和装饰音表现斗牛士的英勇、机敏与必胜信心。", "cue": "钢琴听昂扬的附点、休止和装饰音。只给旋律时写主题与两处出处。有酒馆和男中音时定位第二幕。", "piano": "课堂实弹用 D 调，跟唱谱 1=C。起句 5 6·5 3 0 3，对应“斗牛勇士快准备”。"}, "卡门::二幕幕间曲": {"source": "微信作业 06", "answer": "第二幕幕间曲。大管主奏，旋律来自一首古老民歌，略带诙谐，清晰流畅。弦乐逐渐加入，推动音乐发展，也让观众从第一幕末尾的紧张中缓和下来。", "cue": "先听低声部大管的俏皮旋律。第三幕是长笛配竖琴，第四幕是双簧管配拨弦与铃鼓。"}, "卡门::斗牛士之歌": {"source": "微信作业 06、期末答卷第二题", "answer": "第二幕《斗牛士之歌》，又名《斗牛士叙事曲》，男中音咏叹调加混声合唱。艾斯卡密尤在小酒馆讲述斗牛场上的惊险场面，祝福胜利、呼唤爱情。进行曲速度和西班牙节奏突出英雄气概，装饰音表现机敏果敢。", "cue": "小酒馆、斗牛士本人领唱、众人应和。副部主题已在序曲中出现，老师要求会背会唱。"}, "卡门::五重唱": {"source": "微信作业 06", "answer": "第二幕五重唱《我们要去做一件事情》。小酒馆是走私犯的据点，两名走私犯要做一笔大买卖，请卡门和两位女伴帮忙。五个声部快速交错、衔接紧密，体现声乐写作的“器乐化”。", "cue": "两男三女像接力一样交替唱，节奏密集，声部又会重叠。五名角色各唱自己的声部。"}, "卡门::花之歌": {"source": "微信作业 06", "answer": "第二幕唐·何塞的男高音咏叹调《花之歌》。他向卡门诉说为她入狱、在狱中睹花思人的经历，最后表白爱意。前奏由英国管奏出悲剧主题，旋律逐渐推向高潮，结尾用高声区弱音收束。", "cue": "男高音、手中的花、狱中回忆。结尾音高很高，音量却收弱。赏析版由西班牙男高音卡雷拉斯演唱。"}, "卡门::三幕幕间曲": {"source": "微信作业 07", "answer": "第三幕幕间曲。长笛主奏，竖琴以流动的分解和弦伴奏。单簧管重复旋律，添了忧郁，弦乐加入后从小调走向大调，透出希望。乐曲在叹息般的渐弱中结束。", "cue": "听长笛上方的长线条和下方竖琴的流水声，再抓单簧管接奏。与第四幕铃鼓的鲜明节奏区分。"}, "卡门::四幕幕间曲": {"source": "微信作业 07、期末答卷第一题", "answer": "第四幕幕间曲。音乐采用西班牙阿拉贡舞曲节奏，三八拍，双簧管奏出甜美悠长的旋律，装饰音增添灵动感，弦乐拨奏和铃鼓敲击共同描绘西班牙风情。主题多次返回，采用回旋曲式的写法。", "cue": "双簧管、拨弦、铃鼓三者一起记。舞曲名称写“阿拉贡舞曲”，第一幕卡门独唱才是哈巴涅拉。"}, "卡门::大进行曲": {"source": "微信作业 07、期末答卷第二题", "answer": "第四幕混声合唱《大进行曲》。斗牛场外，群众簇拥着斗牛士艾斯卡密尤入场。童声、男声、女声与混声合唱相继出现，人们呼喊英雄的名字，使这首仪式感强烈的合唱达到高潮。", "cue": "看斗牛场外的入场队伍，听各类人声轮番加入。序曲的欢腾场面只有乐队，第二幕酒馆里有男中音独唱。"}, "费加罗的婚礼::序曲": {"source": "微信作业 08", "answer": "序曲，由管弦乐队演奏。它属于无标题序曲，承袭古典奏鸣曲式传统，快速轻巧的乐句表现坚毅、机敏、乐观、明快的性格，概括全剧喜剧气氛及对贵族社会的嘲讽。", "cue": "弦乐和大管飞快、轻声起步，乐队突然明亮地应答。听见角色唱歌就已经进入正剧。"}, "费加罗的婚礼::现在你再不要去做情郎": {"source": "微信作业 08、期末答卷第二题", "answer": "第一幕，费加罗的男中音咏叹调《现在你再不要去做情郎》。他打趣即将去当兵的小侍从凯鲁比诺，叫他扔掉红绒帽、花围巾，少谈爱情，做个勇敢坚强的男子汉。军号和进行曲节奏烘托军旅气氛。", "cue": "第四拍弱起，一长一短的附点节奏。唱的是费加罗，要去当兵的是凯鲁比诺。与罗西尼笔下自夸忙碌的费加罗区分。", "piano": "C 调练习版。先数三拍，第四拍起唱，注意附点与军号般的回答。"}, "费加罗的婚礼::微风轻轻吹起的地方": {"source": "微信作业 08、期末答卷第二题", "answer": "第三幕女声二重唱《微风轻轻吹起的地方》，又称写信二重唱。伯爵夫人罗西娜口述，苏珊娜执笔，假意约伯爵幽会，准备换装揭穿他。两位女高音一问一答，逐渐交织，旋律单纯、抒情、和谐。", "cue": "桌前写信，两位女声轻柔呼应。记住夫人口述、女仆执笔、收信人是伯爵。"}, "第九交响曲::欢乐颂": {"source": "微信作业 08、课堂跟唱", "answer": "第四乐章《欢乐颂》主题。欢乐主题由乐队奏出并不断发展，随后加入独唱、重唱与混声合唱。歌词取自德国诗人席勒的《欢乐颂》，歌颂欢乐与人类友爱。", "cue": "开头同音反复，接着逐级上行再回落。中文歌词由邓映易译配，作业简谱标 F 调，课堂跟唱和本站钢琴用 D 调。", "piano": "D 调练习版。先找 3 3 4 5，再听 5 4 3 2 的回落。"}, "塞维利亚的理发师::序曲": {"source": "微信作业 09", "answer": "管弦乐序曲是一首独立于剧情的奏鸣曲式作品，主题与正剧音乐没有直接联系。第一主题是小调，第二主题是大调。乐句一问一答，诙谐、欢乐，逻辑清楚。", "cue": "先分辨引子之后的两个主题，记住“小调在前，大调在后”。与《长征》序曲提前呈示正剧唱段的写法区分。"}, "塞维利亚的理发师::快给大忙人让路": {"source": "微信作业 09、期末答卷第二题", "answer": "第一幕，理发师费加罗的男中音花腔咏叹调《快给大忙人让路》。他自夸全城的人都需要他，模仿大家争相呼喊自己名字的声音。快速灵活的花腔表现他的忙碌、热心和乐观。", "cue": "反复听见“费加罗”，由一个人模拟许多人呼喊。这里的费加罗由廖昌永饰演。"}, "塞维利亚的理发师::造谣诽谤": {"source": "微信作业 09、期末答卷第二题", "answer": "第一幕第二场，音乐教师巴西里奥的男低音花腔咏叹调《造谣诽谤》。他向巴尔托洛讲述谣言怎样扩散。力度由弱到强，速度由慢到快，从窃窃私语发展到雷鸣电闪。", "cue": "低沉男声从耳语开始，层层渐强、加速。与费加罗一出场就忙碌自夸的男中音区别开。巴西里奥由田浩江饰演。"}, "威廉·退尔::骑兵进行曲": {"source": "微信作业 09", "answer": "序曲第四部分《骑兵进行曲》，即活泼的快板终曲。这部带标题的管弦乐序曲分四部分。嘹亮的小号引出飞驰的节奏，描绘英勇善战的场面，呼应瑞士英雄反抗哈布斯堡王朝统治的故事。", "cue": "听小号号角与疾驰的马蹄节奏。看见指挥与乐队是卡拉扬音乐会版，配电影情节的是电影配乐版。"}, "爱之甘醇::偷洒一滴泪": {"source": "微信作业 10、期末答卷第二题", "answer": "第二幕，内莫里诺的男高音咏叹调《偷洒一滴泪》。他看见阿迪娜落泪，终于相信她爱自己。全剧以喜歌剧风格为主，这一段却具有正歌剧式的深情和抒情性。", "cue": "大管引出绵长的旋律，随后男高音独唱。落泪的是阿迪娜，发现眼泪并歌唱的是内莫里诺。"}, "罗恩格林::婚礼合唱": {"source": "微信作业 10、期末答卷第二题", "answer": "第三幕《婚礼合唱》，又称《婚礼进行曲》。男女声组成混声合唱，祝福罗恩格林与艾尔莎步入新房，歌颂崇高的爱情。它常在婚礼中演唱或演奏。", "cue": "熟悉的婚礼步伐，庄重、平稳。作业片段有人声，答演唱形式时写混声合唱。"}, "漂泊的荷兰人::纺车之歌": {"source": "微信作业 10、期末答卷第二题", "answer": "第二幕女声合唱《纺车之歌》。姑娘们边纺纱边谈笑，在纺车嗡嗡的声响中等待心上人平安靠岸、回家。轻快的节奏表现富有生活气息的愉快劳动场面。", "cue": "听模仿纺车转动的重复音型和姑娘们的笑声。第三幕挪威水手唱的则是男声合唱。"}, "蝴蝶夫人::当晴朗的一天": {"source": "微信作业 10、期末答卷第二题", "answer": "第二幕，蝴蝶夫人乔乔桑的女高音咏叹调《当晴朗的一天》。婚后离别三年，平克顿杳无音讯。她向铃木描述自己想象中的重逢。她眺望海湾，仿佛看见白色军舰驶入港湾、丈夫归来。朗诵式的旋律写出她对团聚的迫切盼望和对幸福的向往。", "cue": "先像讲故事一样唱，再把想象中的重逢唱到高潮。此时丈夫还没有回来。"}, "图兰朵::今夜无人入睡": {"source": "微信作业 10", "answer": "第三幕，卡拉夫王子的男高音咏叹调《今夜无人入睡》。王子猜中公主的三个谜语，公主却拒婚。王子承诺若天亮前公主猜中他的名字，他就甘愿赴死。公主下令全城彻夜寻找答案，王子确信自己必胜。", "cue": "禁睡令是公主下的，唱歌的是王子。远处传来合唱，结尾男高音反复高唱“胜利”。"}}};
+const {works: CARD_WORKS, cards: CARDS} = {"works": {"长征": {"intro": "中国作曲家印青的歌剧《长征》", "version": "国家大剧院歌剧电影版，吕嘉指挥。", "facts": "印青作曲，邹静之编剧。歌剧于 2016 年 7 月 1 日在国家大剧院首演。", "castSource": "https://static.chncpa.org/product-1066605.html"}, "茶花女": {"intro": "意大利作曲家威尔第的歌剧《茶花女》", "version": "1994 年英国皇家歌剧院（考文特花园）版，索尔蒂指挥，女高音乔治·乌饰薇奥列塔。", "facts": "威尔第（1813—1901）。1853 年在威尼斯凤凰剧院首演。老阿芒是阿尔弗莱德的父亲。"}, "卡门": {"intro": "法国作曲家比才的歌剧《卡门》", "version": "1987 年美国纽约大都会歌剧院版，詹姆斯·列文指挥。西班牙男高音卡雷拉斯饰唐·何塞，美国歌唱家雷米饰艾斯卡密尤。", "facts": "比才（1838—1875）。取材于梅里美同名小说，1875 年 3 月 3 日在巴黎喜歌剧院首演。"}, "费加罗的婚礼": {"intro": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》", "version": "1976 年歌剧电影，卡尔·伯姆指挥维也纳爱乐乐团。普赖（德国）饰费加罗，特·卡娜娃（新西兰）饰伯爵夫人，弗雷妮（意大利）饰苏珊娜。", "facts": "莫扎特（1756—1791）。四幕喜歌剧，1786 年 5 月 1 日在维也纳首演，莫扎特亲自指挥。"}, "第九交响曲": {"intro": "德国作曲家贝多芬的《第九交响曲》", "version": "", "facts": "贝多芬（1770—1827）。这是交响曲的第四乐章，作答写乐章和主题。"}, "塞维利亚的理发师": {"intro": "意大利作曲家罗西尼的歌剧《塞维利亚的理发师》", "version": "2011 年国家大剧院版，洛林·马泽尔指挥。廖昌永（中国）饰费加罗，田浩江（美籍华裔）饰巴西里奥。", "facts": "罗西尼（1792—1868）。两幕喜歌剧，取材于博马舍同名话剧，1816 年在罗马阿根廷剧院首演。"}, "威廉·退尔": {"intro": "意大利作曲家罗西尼的歌剧《威廉·退尔》", "version": "音乐会版由卡拉扬指挥，另有电影配乐版。", "facts": "罗西尼（1792—1868）。作业片名也写“轻骑兵进行曲”，答题写序曲第四部分《骑兵进行曲》。"}, "爱之甘醇": {"intro": "意大利作曲家多尼采蒂的喜歌剧《爱之甘醇》", "version": "意大利男高音帕瓦罗蒂饰内莫里诺。", "facts": "多尼采蒂（1797—1848），意大利美声歌剧代表作曲家。全剧共两幕，剧名也译《爱的甘醇》《爱情灵药》。"}, "罗恩格林": {"intro": "德国作曲家瓦格纳的歌剧《罗恩格林》", "version": "德国德累斯顿森帕歌剧院版，蒂勒曼指挥，歌剧院合唱团演唱。", "facts": "瓦格纳（1813—1883）。1850 年 8 月 28 日在魏玛首演，李斯特指挥。"}, "漂泊的荷兰人": {"intro": "德国作曲家瓦格纳的歌剧《漂泊的荷兰人》", "version": "中国国家大剧院合唱团演唱。", "facts": "瓦格纳（1813—1883）。1843 年 1 月 2 日在德累斯顿首演。"}, "蝴蝶夫人": {"intro": "意大利作曲家普契尼的歌剧《蝴蝶夫人》", "version": "1974 年歌剧电影，卡拉扬指挥维也纳爱乐乐团。弗雷妮（意大利）饰乔乔桑，多明哥（西班牙）饰平克顿。", "facts": "普契尼（1858—1924）。1904 年 2 月 17 日在米兰斯卡拉歌剧院首演，同年 5 月修改版在布雷西亚上演。"}, "图兰朵": {"intro": "意大利作曲家普契尼的歌剧《图兰朵》", "version": "1987 年美国纽约大都会歌剧院版，詹姆斯·列文指挥。西班牙男高音多明哥饰卡拉夫。", "facts": "普契尼（1858—1924）。1926 年在米兰斯卡拉歌剧院首演，托斯卡尼尼指挥。"}}, "cards": {"长征::序曲": {"source": "长征第一次作业", "answer": "序曲由管弦乐队演奏。号角声引出奔腾如激流的第一主题，短句一问一答，并用倒影发展动机。第二主题转为坚定的进行曲，预先奏出第一幕男声合唱《神圣的自由谁敢来侵犯》的主旋律。", "cue": "先听号角和起伏的短句。听到熟悉的进行曲时，管弦乐是序曲，男声唱出誓言才是第一幕合唱。", "piano": "C 大调。听号角式起句和稳健的进行曲步伐，再对照第一幕男声合唱。", "credits": {"演奏": "国家大剧院管弦乐团演奏。"}}, "长征::神圣的自由": {"source": "长征第一次作业", "answer": "第一幕瑞金，男声合唱《神圣的自由谁敢来侵犯》。小号像集结的号令，红军战士在战略转移前唱出誓死保卫苏维埃的决心。四四拍进行曲坚定有力，主旋律已在序曲第二主题中出现。", "cue": "前两句同头变尾，附点节奏突出。背写从“神圣的自由谁敢来侵犯，神圣的土地谁敢来损害”起。", "piano": "简谱 1=C，起句 1 1·2 3 1，第二句同头变尾。注意第一拍和附点。", "credits": {"合唱": "红军战士，由国家大剧院合唱团男声声部演唱。"}}, "长征::我不知道该说些什么": {"source": "长征第一次作业", "answer": "第一幕瑞金，彭政委与洪医生的男女声二重唱《我不知道该说些什么》。部队接到撤离命令，彭政委要率队转移，妻子洪医生主动留下照顾伤员。夫妻也是战友，临别时千言万语却无从说起。", "cue": "一男一女相对而唱。第五幕草地上彭政委思念妻子、第六幕洪医生写血书时，分别是独唱。", "credits": {"饰演者": "彭政委由阎维文饰演，洪医生（片头作洪大夫）由王喆饰演。"}}, "长征::这里是热闹的集市": {"source": "长征第二次作业", "answer": "第三幕遵义，男声合唱《这里是热闹的集市》。清晨集市开张，商贩招呼客人、报出价钱，红军战士拿光洋购物。百姓称赞红军买卖公平，热闹的市井生活写出了军民关系。", "cue": "先找此起彼伏的叫卖声和报菜价的歌词，区别于第一幕整齐的誓师合唱。", "credits": {"合唱": "集市上的百姓和红军战士，由国家大剧院合唱团男声声部演唱。"}}, "长征::三月桃花心中开": {"source": "长征第二次作业", "answer": "第三幕遵义，女声独唱加混声合唱《三月桃花心中开》。红军男女战士比赛写标语、拉歌，竹笛引出民歌风格的旋律。女红军万霞唱起家乡和亲人，众人随声应和，合唱把情绪推向高潮。第六幕改由女声合唱再现。", "cue": "听竹笛和五声性旋律。第三幕看万霞领唱，第六幕看彭政委得知妻子牺牲后的背影。背写从“正月阳雀飞上崖”起。", "piano": "简谱 1=F，低音 6 6 起，接 1 2 2 1，再落回低音 6。", "credits": {"饰演者": "龚爽饰女红军万霞，先独唱，随后国家大剧院合唱团以混声合唱应和。"}}, "长征::波涛": {"source": "长征第二次作业", "answer": "第四幕泸定桥，男声四部合唱《波涛》。红军夺取泸定桥后，战士们面对脚下奔腾的大渡河放声歌唱。大小调交替，层层推进的男声写出战胜天险的豪迈气概。", "cue": "桥、激流、胜利后的男声合唱。抓住“波涛啊，你在我们的脚下”。", "credits": {"合唱": "红军战士，由国家大剧院合唱团男声声部作四部合唱。"}}, "长征::打支山歌过横排与我的爱人": {"source": "微信作业 01、第 14 周课堂 01:32:40", "answer": "第五幕第二场过草地，平伢子和两位战友先以男声三重唱唱起江西山歌《打支山歌过横排》，引出彭政委的咏叹调《我的爱人，你可听见》。他思念妻子兼战友洪医生，“笑看大地换人间”唱出坚定的革命信念。", "cue": "作业原片前约两分钟是山歌三重唱。约 02:04 彭政委唱出“多么亲切的乡音”，约 02:57 唱到“我的爱人，你可听见”。按截取的部分写角色和演员。", "credits": {"三重唱": "《打支山歌过横排》由平伢子（王宏伟饰）和两位战友演唱。", "咏叹调": "《我的爱人，你可听见》由彭政委（阎维文饰）演唱。"}}, "长征::走不动了": {"source": "微信作业 01", "answer": "第五幕第二场过草地，平伢子的咏叹调《走不动了》。他试尝多种野菜，中毒掉队，陷入沼泽。弥留之际仿佛看见新中国诞生，托战友代自己向新中国致敬，随后牺牲。", "cue": "平伢子会再次唱出山歌旋律。看他是否独自落在沼泽里、向新中国致敬，区别于先前与战友的三重唱。", "credits": {"饰演者": "王宏伟饰平伢子，男高音独唱。"}}, "长征::爱人我最亲爱的人": {"source": "微信作业 01", "answer": "第六幕，洪医生的女声咏叹调《爱人，我最亲爱的人》。她留守瑞金照顾伤员，被捕后饱受折磨，临刑前咬破手指给彭政委写血书。舞台用“还魂”手法再现她对丈夫、女儿的眷恋和对革命理想的坚守。", "cue": "女声唱出血书中的告别，写信人是洪医生。第五幕过草地时男声思念妻子的是彭政委。", "credits": {"饰演者": "王喆饰洪医生（片头作洪大夫），女高音独唱。"}}, "茶花女::序曲": {"source": "微信作业 02", "answer": "管弦乐序曲先呈示悲剧主题，再呈示爱情主题。高音弦乐轻弱、单薄，暗示薇奥列塔的病弱和悲剧命运。随后旋律舒展、热烈，表现她对美好爱情的渴望。", "cue": "听先后次序。若只截一个主题，直接点出主题名和它描写的内容。"}, "茶花女::序曲·悲剧主题": {"source": "微信作业 02、04", "answer": "序曲开头的悲剧主题。高音弦乐以轻弱、纤细的音响描写薇奥列塔的病弱，预示她的悲剧命运。第三幕幕间曲在病房场景之前再现这一主题。", "cue": "钢琴上听轻、慢、断续的乐句。若听到旋律继续展开、小调转大调并渐弱，注意第三幕幕间曲。", "piano": "b 小调。先听稀疏的高音和声，再抓半音下行和短暂的停顿。"}, "茶花女::序曲·爱情主题": {"source": "微信作业 02", "answer": "序曲中继悲剧主题之后出现的爱情主题。舒展、抒情的旋律表现薇奥列塔对爱情的渴望。按课堂讲解，第一幕《有一天，幸福的一天》中阿尔弗莱德表白时也唱出爱情的主题。", "cue": "长音后逐级下行，乐句连贯。作业另要求唱出爱情主题八小节的音名。", "piano": "课堂实弹用 E 大调，跟唱谱 1=A。高音 do 延长，再唱 si、la、sol、fa、re。"}, "茶花女::饮酒歌": {"source": "微信作业 02", "answer": "第一幕《饮酒歌》，男女声二重唱加混声合唱。薇奥列塔大病初愈，在巴黎家中举行盛宴。阿尔弗莱德与薇奥列塔先后举杯领唱，宾客应和。三八拍使音乐轻快、热烈。", "cue": "画面中宾客举杯，听男女领唱后众人齐声加入。只写二重唱会漏掉混声合唱。"}, "茶花女::有一天幸福的一天": {"source": "微信作业 02", "answer": "第一幕男女声二重唱《有一天，幸福的一天》。宾客们去跳舞，大厅里只剩阿尔弗莱德和薇奥列塔。阿尔弗莱德倾诉爱慕，唱出爱情的主题，两人逐渐靠近。", "cue": "同一场宴会，众人举杯是《饮酒歌》，宾客离场后两人独处才是这首二重唱。"}, "茶花女::你在普罗文察地方": {"source": "微信作业 03", "answer": "第二幕第一场，阿尔弗莱德的父亲老阿芒唱男中音咏叹调《你在普罗文察地方》，劝儿子回到故乡。装饰音突出意大利风格，大小调交替表现复杂心情，摇篮曲般的伴奏唤起温暖、安宁的故乡印象。", "cue": "看父亲劝儿子，听温厚男中音和摇曳的伴奏。与第三幕男女二重唱的摇篮曲节奏分开。"}, "茶花女::吉普赛女郎之歌": {"source": "微信作业 03", "answer": "第二幕第二场，弗洛拉家的化装舞会，女声合唱《吉普赛女郎之歌》。女宾客扮作吉普赛女郎，边唱边舞，为来宾占卜，曲调活泼俏皮。这是舞会中的“戏中戏”。", "cue": "巴黎舞会、成群女宾、看手相。与《卡门》中女主角自己的咏叹调区分。"}, "茶花女::西班牙斗牛士之歌": {"source": "微信作业 03", "answer": "第二幕第二场《西班牙斗牛士之歌》，男声合唱加混声合唱。弗洛拉舞会上，男宾客假扮马德里斗牛士，讲述比开罗为赢得姑娘的爱情要在一天内斗倒五头牛的故事。混声合唱把这出“戏中戏”推向高潮。", "cue": "一群男宾讲故事，接混声合唱。《卡门》第二幕则由斗牛士本人以男中音领唱。"}, "茶花女::三幕幕间曲": {"source": "微信作业 04", "answer": "第三幕幕间曲，由管弦乐队再现序曲的悲剧主题，引向薇奥列塔的病房。旋律从小调转向大调，仿佛盼望她的病还能好转，最后在逐步减弱中结束。", "cue": "悲剧主题再现、短暂希望、渐弱收束。与序曲随后转出爱情主题的走向不同。", "piano": "跟序曲开头共享悲剧材料。短片段若只有同一主题，可先答“悲剧主题”并交代两处出处。"}, "茶花女::永别了": {"source": "微信作业 04", "answer": "第三幕，薇奥列塔的女高音咏叹调《永别了》。她已病入膏肓，一再读着早已背熟的老阿芒来信，想从信中找到活下去的希望，最终意识到时日无多，唱出向人生的告别。", "cue": "病房、独自读信、女高音独唱。写信的是老阿芒，读信并唱歌的是薇奥列塔。"}, "茶花女::让我们离开巴黎": {"source": "微信作业 04", "answer": "第三幕核心男女声二重唱《让我们离开巴黎》。病床上的薇奥列塔与久别的阿尔弗莱德重逢，相拥着憧憬离开巴黎后的生活。旋律安静优美，节奏像摇篮曲，薇奥列塔倒在爱人怀中。", "cue": "病房重逢与第一幕宴会后的初次表白，同为二重唱，情景不同。"}, "卡门::序曲": {"source": "微信作业 05、第 14 周课堂 01:31:38", "answer": "管弦乐序曲先写斗牛场外的欢腾景象，再引出斗牛士艾斯卡密尤的英雄主题，末尾转入预示卡门爱情悲剧的悲剧主题。欢腾主题反复出现三次，形成回旋曲式的特点。", "cue": "全乐队快速强奏、镲声是欢腾主题。昂扬的进行曲旋律是斗牛士主题。结尾低沉紧张、下行模进是悲剧主题。 只放一段时先点明所听主题。斗牛士主题在全剧多次出现，第二幕《斗牛士之歌》中又由男中音唱出。"}, "卡门::序曲·悲剧主题": {"source": "微信作业 05、06", "answer": "序曲末尾的悲剧主题，又称命运动机。旋律中突出的增二度与下行模进带来不安，预示卡门与唐·何塞的爱情悲剧。第二幕《花之歌》前奏由英国管再奏这一主题。", "cue": "钢琴低音重击，旋律按“半音、增二度、半音”下行，一组比一组低。与哈巴涅拉连续半音下行的舞步感区别开。", "piano": "低音 D 的重击与上方的下行旋律交替出现。"}, "卡门::跟着士兵来换岗": {"source": "微信作业 05", "answer": "第一幕童声合唱《跟着士兵来换岗》。塞维利亚街头，龙骑兵换岗，孩子们扮成士兵走在队伍前面，旋律模仿军号滴答的声音，表现孩子们的活泼可爱。", "cue": "听清亮的童声、整齐的步伐和模仿军号的短句。第四幕《大进行曲》还会有成年男女声部加入。"}, "卡门::哈巴涅拉": {"source": "微信作业 05、第 14 周课堂 01:34:40", "answer": "第一幕女中音咏叹调《爱情像一只自由的鸟》，又称《哈巴涅拉舞曲》。烟厂门前，卡门以自由的鸟比喻不受束缚的爱情。西班牙风格的哈巴涅拉舞曲节奏富有张力，表现她对自由、美好爱情的渴望和追求。", "cue": "开头同音反复，接着连续半音下行。低音按“长、短、均、均”反复，呈现二拍子的舞步感。原片中卡门独唱，众人应和。", "piano": "按作业视频旋律编配。第一遍听右手，第二遍听低音伴奏。只给钢琴时，仍要能答出原曲是卡门的女中音咏叹调。"}, "卡门::序曲·斗牛士主题": {"source": "微信作业 05、06", "answer": "斗牛士艾斯卡密尤的主题在序曲中先现，第二幕男中音咏叹调《斗牛士之歌》的副部又唱出这一旋律。进行曲的步伐和装饰音表现斗牛士的英勇、机敏与必胜信心。", "cue": "钢琴听昂扬的附点、休止和装饰音。只给旋律时写主题与两处出处。有酒馆和男中音时定位第二幕。", "piano": "课堂实弹用 D 调，跟唱谱 1=C。起句 5 6·5 3 0 3，对应“斗牛勇士快准备”。"}, "卡门::二幕幕间曲": {"source": "微信作业 06", "answer": "第二幕幕间曲。大管主奏，旋律来自一首古老民歌，略带诙谐，清晰流畅。弦乐逐渐加入，推动音乐发展，也让观众从第一幕末尾的紧张中缓和下来。", "cue": "先听低声部大管的俏皮旋律。第三幕是长笛配竖琴，第四幕是双簧管配拨弦与铃鼓。"}, "卡门::斗牛士之歌": {"source": "微信作业 06、期末答卷第二题", "answer": "第二幕《斗牛士之歌》，又名《斗牛士叙事曲》，男中音咏叹调加混声合唱。艾斯卡密尤在小酒馆讲述斗牛场上的惊险场面，祝福胜利、呼唤爱情。进行曲速度和西班牙节奏突出英雄气概，装饰音表现机敏果敢。", "cue": "小酒馆、斗牛士本人领唱、众人应和。副部主题已在序曲中出现，老师要求会背会唱。"}, "卡门::五重唱": {"source": "微信作业 06", "answer": "第二幕五重唱《我们要去做一件事情》。小酒馆是走私犯的据点，两名走私犯要做一笔大买卖，请卡门和两位女伴帮忙。五个声部快速交错、衔接紧密，体现声乐写作的“器乐化”。", "cue": "两男三女像接力一样交替唱，节奏密集，声部又会重叠。五名角色各唱自己的声部。"}, "卡门::花之歌": {"source": "微信作业 06", "answer": "第二幕唐·何塞的男高音咏叹调《花之歌》。他向卡门诉说为她入狱、在狱中睹花思人的经历，最后表白爱意。前奏由英国管奏出悲剧主题，旋律逐渐推向高潮，结尾用高声区弱音收束。", "cue": "男高音、手中的花、狱中回忆。结尾音高很高，音量却收弱。赏析版由西班牙男高音卡雷拉斯演唱。"}, "卡门::三幕幕间曲": {"source": "微信作业 07", "answer": "第三幕幕间曲。长笛主奏，竖琴以流动的分解和弦伴奏。单簧管重复旋律，添了忧郁，弦乐加入后从小调走向大调，透出希望。乐曲在叹息般的渐弱中结束。", "cue": "听长笛上方的长线条和下方竖琴的流水声，再抓单簧管接奏。与第四幕铃鼓的鲜明节奏区分。"}, "卡门::四幕幕间曲": {"source": "微信作业 07、期末答卷第一题、第 14 周课堂 01:36:50", "answer": "第四幕幕间曲。音乐采用西班牙阿拉贡舞曲节奏，三八拍，双簧管奏出甜美悠长的旋律，装饰音增添灵动感，弦乐拨奏和铃鼓敲击共同描绘西班牙风情。主题多次返回，采用回旋曲式的写法。", "cue": "双簧管、拨弦、铃鼓三者一起记。舞曲名称写“阿拉贡舞曲”，第一幕卡门独唱才是哈巴涅拉。"}, "卡门::大进行曲": {"source": "微信作业 07、期末答卷第二题", "answer": "第四幕混声合唱《大进行曲》。斗牛场外，群众簇拥着斗牛士艾斯卡密尤入场。童声、男声、女声与混声合唱相继出现，人们呼喊英雄的名字，使这首仪式感强烈的合唱达到高潮。", "cue": "看斗牛场外的入场队伍，听各类人声轮番加入。序曲的欢腾场面只有乐队，第二幕酒馆里有男中音独唱。"}, "费加罗的婚礼::序曲": {"source": "微信作业 08", "answer": "序曲，由管弦乐队演奏。它属于无标题序曲，承袭古典奏鸣曲式传统，快速轻巧的乐句表现坚毅、机敏、乐观、明快的性格，概括全剧喜剧气氛及对贵族社会的嘲讽。", "cue": "弦乐和大管飞快、轻声起步，乐队突然明亮地应答。听见角色唱歌就已经进入正剧。"}, "费加罗的婚礼::现在你再不要去做情郎": {"source": "微信作业 08、期末答卷第二题、第 14 周课堂 01:28:30", "answer": "第一幕，费加罗的男中音咏叹调《现在你再不要去做情郎》。小侍从凯鲁比诺四处拈花惹草，伯爵命他去当兵。费加罗打趣他，叫他扔掉红绒帽、花围巾，少谈爱情，做个勇敢坚强的男子汉。军号和进行曲节奏烘托军旅气氛。", "cue": "第四拍弱起，一长一短的附点节奏。唱的是费加罗，要去当兵的是凯鲁比诺。与罗西尼笔下自夸忙碌的费加罗区分。", "piano": "C 调练习版。先数三拍，第四拍起唱，注意附点与军号般的回答。"}, "费加罗的婚礼::微风轻轻吹起的地方": {"source": "微信作业 08、期末答卷第二题", "answer": "第三幕女声二重唱《微风轻轻吹起的地方》，又称写信二重唱。伯爵夫人罗西娜口述，苏珊娜执笔，假意约伯爵幽会，准备换装揭穿他。两位女高音一问一答，逐渐交织，旋律单纯、抒情、和谐。", "cue": "桌前写信，两位女声轻柔呼应。记住夫人口述、女仆执笔、收信人是伯爵。"}, "第九交响曲::欢乐颂": {"source": "微信作业 08、课堂跟唱", "answer": "第四乐章《欢乐颂》主题。欢乐主题由乐队奏出并不断发展，随后加入独唱、重唱与混声合唱。歌词取自德国诗人席勒的《欢乐颂》，歌颂欢乐与人类友爱。", "cue": "开头同音反复，接着逐级上行再回落。中文歌词由邓映易译配，作业简谱标 F 调，课堂跟唱和本站钢琴用 D 调。", "piano": "D 调练习版。先找 3 3 4 5，再听 5 4 3 2 的回落。"}, "塞维利亚的理发师::序曲": {"source": "微信作业 09", "answer": "管弦乐序曲是一首独立于剧情的奏鸣曲式作品，主题与正剧音乐没有直接联系。第一主题是小调，第二主题是大调。乐句一问一答，诙谐、欢乐，逻辑清楚。", "cue": "先分辨引子之后的两个主题，记住“小调在前，大调在后”。与《长征》序曲提前呈示正剧唱段的写法区分。"}, "塞维利亚的理发师::快给大忙人让路": {"source": "微信作业 09、期末答卷第二题", "answer": "第一幕，理发师费加罗的男中音花腔咏叹调《快给大忙人让路》。他自夸全城的人都需要他，模仿大家争相呼喊自己名字的声音。快速灵活的花腔表现他的忙碌、热心和乐观。", "cue": "反复听见“费加罗”，由一个人模拟许多人呼喊。这里的费加罗由廖昌永饰演。"}, "塞维利亚的理发师::造谣诽谤": {"source": "微信作业 09、期末答卷第二题", "answer": "第一幕第二场，音乐教师巴西里奥的男低音花腔咏叹调《造谣诽谤》。他向巴尔托洛讲述谣言怎样扩散。力度由弱到强，速度由慢到快，从窃窃私语发展到雷鸣电闪。", "cue": "低沉男声从耳语开始，层层渐强、加速。与费加罗一出场就忙碌自夸的男中音区别开。巴西里奥由田浩江饰演。"}, "威廉·退尔::骑兵进行曲": {"source": "微信作业 09", "answer": "序曲第四部分《骑兵进行曲》，即活泼的快板终曲。这部带标题的管弦乐序曲分四部分。嘹亮的小号引出飞驰的节奏，描绘英勇善战的场面，呼应瑞士英雄反抗哈布斯堡王朝统治的故事。", "cue": "听小号号角与疾驰的马蹄节奏。看见指挥与乐队是卡拉扬音乐会版，配电影情节的是电影配乐版。"}, "爱之甘醇::偷洒一滴泪": {"source": "微信作业 10、期末答卷第二题", "answer": "第二幕，内莫里诺的男高音咏叹调《偷洒一滴泪》。他看见阿迪娜落泪，终于相信她爱自己。全剧以喜歌剧风格为主，这一段却具有正歌剧式的深情和抒情性。", "cue": "大管引出绵长的旋律，随后男高音独唱。落泪的是阿迪娜，发现眼泪并歌唱的是内莫里诺。"}, "罗恩格林::婚礼合唱": {"source": "微信作业 10、期末答卷第二题", "answer": "第三幕《婚礼合唱》，又称《婚礼进行曲》。男女声组成混声合唱，祝福罗恩格林与艾尔莎步入新房，歌颂崇高的爱情。它常在婚礼中演唱或演奏。", "cue": "熟悉的婚礼步伐，庄重、平稳。作业片段有人声，答演唱形式时写混声合唱。"}, "漂泊的荷兰人::纺车之歌": {"source": "微信作业 10、期末答卷第二题", "answer": "第二幕女声合唱《纺车之歌》。姑娘们边纺纱边谈笑，在纺车嗡嗡的声响中等待心上人平安靠岸、回家。轻快的节奏表现富有生活气息的愉快劳动场面。", "cue": "听模仿纺车转动的重复音型和姑娘们的笑声。第三幕挪威水手唱的则是男声合唱。"}, "蝴蝶夫人::当晴朗的一天": {"source": "微信作业 10、期末答卷第二题", "answer": "第二幕，蝴蝶夫人乔乔桑的女高音咏叹调《当晴朗的一天》。婚后离别三年，平克顿杳无音讯。她向铃木描述自己想象中的重逢。她眺望海湾，仿佛看见白色军舰驶入港湾、丈夫归来。朗诵式的旋律写出她对团聚的迫切盼望和对幸福的向往。", "cue": "先像讲故事一样唱，再把想象中的重逢唱到高潮。此时丈夫还没有回来。"}, "图兰朵::今夜无人入睡": {"source": "微信作业 10", "answer": "第三幕，卡拉夫王子的男高音咏叹调《今夜无人入睡》。王子猜中公主的三个谜语，公主却拒婚。王子承诺若天亮前公主猜中他的名字，他就甘愿赴死。公主下令全城彻夜寻找答案，王子确信自己必胜。", "cue": "禁睡令是公主下的，唱歌的是王子。远处传来合唱，结尾男高音反复高唱“胜利”。"}}};
+const RIGOLETTO = [
+  ["《安静，安静》", "谁在悄声唱？他们骗谁帮忙，劫走了谁？", "第一幕第二场，男声合唱《安静，安静》（Zitti, zitti）。朝臣误以为吉尔达是弄臣的情人，蒙住弄臣的眼睛，骗他扶梯，悄悄劫走了他的亲生女儿。短促的轻声合唱表现他们行动时的紧张和得意。", "00:36:56"],
+  ["《女人善变》", "谁在哪儿唱？是什么声部和形式？结尾再次听到歌声意味着什么？", "第三幕，曼图亚公爵的男高音咏叹调《女人善变》（La donna è mobile）。在小酒馆里，公爵以轻快的曲调唱女人反复无常，暴露了自己的轻浮。结尾远处再次传来歌声，弄臣才知道公爵没死，袋中竟是自己的女儿。", "00:45:47、00:56:52"],
+  ["《美丽的爱之女》", "写出演唱形式，分清窗内外四人的角色、声部和心情。", "第三幕小酒馆，混声四重唱《美丽的爱之女》（Bella figlia dell’amore）。屋内，公爵（男高音）向玛达莱娜（女中音）调情，她戏谑地回应。窗外，吉尔达（女高音）因受骗而心碎，父亲里戈莱托（男中音）愤怒，决意复仇。四条声部同时写出四种心情。", "00:44:46、00:47:48"]
+];
 const CRITERIA = ["作曲家资料", "作品与曲名", "位置与形式", "情景与情绪", "人物或音乐特点", "版本或原作资料"];
 const POINTS = CRITERIA.length;
 const blankChecks = () => Array(POINTS).fill(false);
 function criteriaFor(it) {
   const piano = it.origin === "纯钢琴";
   const orchestral = /::(序曲|[二三四]幕幕间曲|骑兵进行曲)/.test(it.piece);
-  const author = it.opera === "长征" ? "国籍、作曲家与编剧" : "国籍、作曲家与生卒年";
+  const author = it.opera === "长征" ? "国籍、作曲家与编剧" : "国籍与作曲家";
   const version = it.opera === "第九交响曲" ? "歌词作者与出处"
     : !CARD_WORKS[it.opera].version.includes("指挥") ? "演唱者或团体"
     : it.id === "q116" ? "电影配乐版本" : orchestral ? "赏析版本与指挥" : "版本、指挥与相关演员";
@@ -865,7 +951,7 @@ const KEY_AUTONEXT = "opera-quiz-autonext";
 const KEY_PREFS = "opera-quiz-prefs-v1";
 const KEY_LISTEN = "opera-quiz-listen-v1";
 const KEY_EXAM_DRAFT = "opera-quiz-exam-draft-16-v1";
-let stats = {}, listeningStats = {};
+let stats = {}, listeningStats = {}, deckRecords = {};
 let lyrStats = {};
 
 function ensureStat(target, pk, size = POINTS) {
@@ -894,6 +980,7 @@ function loadStats() {
     const raw = localStorage.getItem(KEY_V2);
     if (current) {
       stats = mergeStatObj(current.pieces, POINTS);
+      if (validDeckRecords(current.recite)) deckRecords = current.recite;
       listeningStats = mergeStatObj(current.listening, 4);
     } else if (raw) {
       listeningStats = mergeStatObj(JSON.parse(raw), 4);
@@ -910,9 +997,11 @@ function loadStats() {
   } catch (e) { stats = {}; }
   try { lyrStats = JSON.parse(localStorage.getItem(KEY_LYR) || "{}"); } catch (e) { lyrStats = {}; }
 }
-function saveStats() { try { localStorage.setItem(KEY_RECALL, JSON.stringify({pieces:stats, listening:listeningStats})); } catch (e) {} }
+function saveStats() {
+  try { localStorage.setItem(KEY_RECALL, JSON.stringify({pieces:stats, listening:listeningStats, recite:deckRecords})); }
+  catch { $("deckWarning").textContent = "没有保存到本机，请先导出练习记录。"; }
+}
 function saveLyrStats() { try { localStorage.setItem(KEY_LYR, JSON.stringify(lyrStats)); } catch (e) {} }
-loadStats();
 
 function isUnseenPiece(pk) {
   const s = stats[pk];
@@ -934,7 +1023,23 @@ function recordPieceGrade(pk, checks) {
 }
 
 const $ = id => document.getElementById(id);
-const au = $("au");
+const videoPlayer = $("au"), musicPlayer = new Audio();
+musicPlayer.preload = "metadata";
+let au = videoPlayer;
+function selectPlayer(file) {
+  const player = activeMode === "listen" && $("listenAudio").checked && !isVideo(file) ? musicPlayer : videoPlayer;
+  if (player === au) return;
+  au.pause();
+  au.removeAttribute("src");
+  au.load();
+  loadedFile = "";
+  au = player;
+}
+function onPlayer(event, handler) {
+  for (const player of [videoPlayer, musicPlayer]) {
+    player.addEventListener(event, e => { if (player === au) handler(e); });
+  }
+}
 const isVideo = file => /\.mp4(?:[?#]|$)/i.test(file);
 function showVideo(anchor) {
   const screen = $("screen");
@@ -990,7 +1095,7 @@ $("themeBtn").onclick = () => {
 renderThemeBtn();
 
 // ================= 统一播放引擎（兼容 iOS Safari 手势解锁） =================
-// 首次播放复用同一个视频元素，后续只为下一首保留一份预取数据。
+// 连播复用当前音频或视频元素，后续只为下一首保留一份预取数据。
 const canPrefetch = () => /^https?:$/.test(location.protocol) && !navigator.connection?.saveData;
 let loadedFile = "", blobUrl = "", pending = null, primeTimer;
 const localPreload = location.protocol === "file:" ? new Audio() : null;
@@ -1034,9 +1139,10 @@ function primeFirstTrack() {
       file = bag[bag.length - 1]?.f;
     } else if (activeMode === "listen") {
       const entry = listenEntries[listenIdx];
-      if (entry) file = listenIntroFile(entry) || entry.clip.f;
+      if (entry) file = listenIntroFile(entry) || listenFile(entry.clip);
     }
     if (!file) return;
+    selectPlayer(file);
     au.preload = isVideo(file) ? "metadata" : "auto";
     loadSource(file);
   }, 300);
@@ -1056,6 +1162,7 @@ function updateAudioControls(clockId) {
   }
 }
 function stopAudio(keepListenUi = false) {
+  bookmarkListen();
   playToken++;
   clearTimeout(primeTimer);
   listenPhase = "";
@@ -1098,6 +1205,7 @@ function playSegment(file, lenSec, forceHead, clockId, progId, fixedStart, onRea
   pauseStudyAudios();
   const listening = clockId === "listen" || clockId === "listenIntro";
   stopAudio(listening);
+  selectPlayer(file);
   if (isVideo(file)) showVideo(anchor || (clockId === "listen" ? $("listenCaptions") : $(clockId)));
   listenPhase = listening ? clockId : "";
   au.defaultPlaybackRate = au.playbackRate = listening ? +$("listenRate").value : 1;
@@ -1195,15 +1303,15 @@ function finishPlayback() {
   if (playCtx.onEnd) playCtx.onEnd();
   else au.pause();
 }
-au.addEventListener("waiting", () => { if (playCtx) setAudioLoading(true); });
-au.addEventListener("stalled", () => { if (playCtx && !au.paused) setAudioLoading(true); });
-au.addEventListener("canplay", () => setAudioLoading(false));
-au.addEventListener("playing", () => {
+onPlayer("waiting", () => { if (playCtx) setAudioLoading(true); });
+onPlayer("stalled", () => { if (playCtx && !au.paused) setAudioLoading(true); });
+onPlayer("canplay", () => setAudioLoading(false));
+onPlayer("playing", () => {
   if (!au.seeking && playCtx) au.style.visibility = "";
   setAudioLoading(false);
 });
-au.addEventListener("pause", () => setAudioLoading(false));
-au.addEventListener("timeupdate", () => {
+onPlayer("pause", () => setAudioLoading(false));
+onPlayer("timeupdate", () => {
   if (sleepMode !== "0" && sleepMode !== "one" && sleepEndAt) {
     if (Date.now() >= sleepEndAt) {
       clearSleepTimer("定时已到，已自动停止");
@@ -1234,7 +1342,7 @@ au.addEventListener("timeupdate", () => {
         const nextEntry = listenEntries[(listenIdx + 1) % listenEntries.length];
         if (nextEntry && !playCtx.prefetched && sleepMode !== "one") {
           playCtx.prefetched = true;
-          preloadAudio(listenIntroFile(nextEntry) || nextEntry.clip.f);
+          preloadAudio(listenIntroFile(nextEntry) || listenFile(nextEntry.clip));
         }
       }
     }
@@ -1243,18 +1351,18 @@ au.addEventListener("timeupdate", () => {
     finishPlayback();
   }
 });
-au.addEventListener("ended", finishPlayback);
-au.addEventListener("play", () => {
+onPlayer("ended", finishPlayback);
+onPlayer("play", () => {
   if (playCtx?.ended) {
     au.currentTime = playCtx.start;
     playCtx.ended = false;
   }
   updateListenPlayBtn();
 });
-au.addEventListener("pause", updateListenPlayBtn);
+onPlayer("pause", updateListenPlayBtn);
 
 // ================= 模式切换与 Hash 路由 =================
-const MODES = ["practice", "listen", "study", "compare", "lyrics", "exam"];
+const MODES = ["recite", "practice", "listen", "study", "compare", "lyrics", "exam"];
 function switchMode(m, studySlug, syncHash = true) {
   if (!MODES.includes(m)) m = "practice";
   const changed = m !== activeMode;
@@ -1265,6 +1373,8 @@ function switchMode(m, studySlug, syncHash = true) {
     activeMode = m;
     $("filterCard").classList.toggle("hidden", m !== "practice" && m !== "exam");
     refreshPool(false);
+    if (m === "recite" && deckMode==="miss") setDeck(deckCursor);
+    else if (m === "recite") deckProgress();
     if (m === "lyrics") renderLyrStats();
     if (m === "listen") renderListenPlaylist();
     updateMiniPlayerVisibility();
@@ -1652,6 +1762,7 @@ function refreshPool(resetBag = true) {
   document.querySelector('input[name=len]').closest(".row").classList.toggle("hidden", pianoOnly && fullPiano);
   document.querySelector('input[name=start]').closest(".row").classList.toggle("hidden", pianoOnly);
   let lenTxt = segLen() ? `${segLen()} 秒${pianoOnly || startMode() === "head" ? "从头" : "随机"}` : "整段";
+  if (activeMode === "exam" && !segLen()) lenTxt = "最长 2 分钟";
   if (hard) lenTxt = "中段 12 秒";
   else if (fullPiano && segLen()) lenTxt = pianoOnly ? "纯钢琴整段" : `纯钢琴整段，其他 ${lenTxt}`;
   $("filterSummary").textContent = `${scopeTxt} · ${pieces.size} 首（${p.length} 段）· ${lenTxt}`;
@@ -1725,6 +1836,14 @@ function startWriting(clockId, focus = false) {
     $("screen").classList.add("hidden");
     $(practice ? "writeNow" : "examWrite").disabled = true;
   } else stopAudio();
+  if (!practice && exam) {
+    const q = exam.qs[exam.idx];
+    if (!q.deadline) {
+      q.deadline = Date.now() + 90000;
+      saveExamDraft();
+    }
+    updateExamTitleBar();
+  }
   const field = $(practice ? "mine" : "examAns");
   if (focus && !(practice && $("oralMode").checked)) field.focus();
 }
@@ -1778,8 +1897,8 @@ function openPractice(item, fromCard = false) {
   $("mine").readOnly = false;
   setWriteButton($("writeNow"), cur);
   $("writeHint").innerHTML = cur.origin === "纯钢琴"
-    ? "写出国籍、作曲家与生卒年、原作、主题和出处。再写原曲形式、情景、旋律特点和原作资料。"
-    : "<b>全剧</b>　国籍、作曲家与生卒年、剧名、赏析版本和指挥。<br><b>本段</b>　幕次、曲名、形式、角色、声部、演员和情景。器乐写主题、配器和情绪。";
+    ? "写出国籍、作曲家、原作、主题和出处。中国歌剧加编剧。再写原曲形式、情景、旋律特点和原作资料。"
+    : "<b>全剧</b>　国籍、作曲家、剧名、赏析版本和指挥。中国歌剧加编剧。<br><b>本段</b>　幕次、曲名、形式、角色、声部、演员和情景。器乐写主题、配器和情绪。";
   ["replay", "more", "pauseBtn", "show"].forEach(b => $(b).disabled = false);
   curSeg = { start: null, end: null };
   if (fromCard) {
@@ -1846,10 +1965,10 @@ function initRecall() {
     nav.insertAdjacentHTML("beforeend", '<div class="hidden" data-category-panel="cards">' + chip + '</div>');
   } else nav.insertAdjacentHTML("afterbegin", chip);
   nav.insertAdjacentHTML("afterend", `<section class="study-group" id="study-cards" data-study-slug="cards">
-    <div class="study-group-head"><h3>逐曲速记 · ${PIECE_ORDER.length} 首</h3><button type="button" class="sm study-toggle-all">全部展开</button></div>
+    <div class="study-group-head"><h3>逐曲速记 · ${PIECE_ORDER.length} 首音视频＋3 张文字卡</h3><button type="button" class="sm study-toggle-all">全部展开</button></div>
     <p class="stats">每部剧先背一遍作曲家、首演和赏析版本。换唱段时，重点记住第几幕、谁唱、谁演、为什么唱，以及音乐怎样表现这一幕。</p>
     <div class="chips" id="recallFilters"></div><div id="recallCards"></div></section>`);
-  const scopes = ["全部", "钢琴", ...new Set(PIECE_ORDER.map(k => PIECE_MAP[k].opera))];
+  const scopes = ["全部", "钢琴", "弄臣", ...new Set(PIECE_ORDER.map(k => PIECE_MAP[k].opera))];
   $("recallFilters").innerHTML = scopes.map((label, i) =>
     `<button type="button" class="chip${i ? "" : " active"}" data-scope="${esc(label)}">${esc(label)}</button>`).join("");
   $("recallCards").innerHTML = PIECE_ORDER.map(pk => {
@@ -1865,6 +1984,14 @@ function initRecall() {
       ${answerBody(it)}<div class="controls"><button type="button" class="sm primary" data-write-card="${it.id}">合上卡片默写</button>${actions}<button type="button" class="sm" data-card-stop>停止</button></div>
     </details>`;
   }).join("");
+  $("recallCards").insertAdjacentHTML("afterbegin", RIGOLETTO.map(([title, prompt, answer, time]) => `
+    <details class="study-question" data-work="弄臣">
+      <summary>《弄臣》${esc(title)} <span class="tag">文字题</span><br>${esc(prompt)}</summary>
+      <article class="recall"><p class="recall-answer"><b>意大利作曲家威尔第的歌剧《弄臣》</b>${esc(answer)}</p>
+        <dl><dt>赏析版</dt><dd>歌剧电影版，维也纳爱乐乐团演奏。</dd><dt>首演</dt><dd>1851 年 3 月 11 日，威尼斯凤凰剧院。威尔第（1813—1901）。</dd></dl>
+        <div class="stats">依据 · 第 14 周课堂 ${time}，作业范围见 01:26:29。题干为练习拟题。</div>
+      </article>
+    </details>`).join(""));
   $("recallFilters").onclick = e => {
     const scope = e.target.dataset.scope;
     if (!scope) return;
@@ -1932,6 +2059,7 @@ function commitPracticeGrade(checks) {
   judged = true;
   const pts = checks.filter(Boolean).length;
   round.pts += pts; round.max += POINTS;
+  collectMisses(cur,curSeg.start,criteriaFor(cur),checks);
   recordPieceGrade(cur.piece, checks);
   $("submitGrade").disabled = true;
   $("allWrong").disabled = true;
@@ -2036,10 +2164,30 @@ let sleepMode = "0";
 let sleepEndAt = 0;
 let sleepTickId = null;
 
+function listenFile(clip) {
+  return $("listenAudio").checked && clip.audioFile ? clip.audioFile : clip.f;
+}
+let listenBookmark = null;
+function bookmarkListen() {
+  if (listenPhase !== "listen" || !playCtx || playCtx.ended || au.seeking || au.ended) return;
+  const clip = listenEntries[listenIdx]?.clip;
+  if (!clip || playCtx.file !== listenFile(clip)) return;
+  const at = Math.floor(au.currentTime);
+  listenBookmark = at > 0 && at < playCtx.duration - 1 ? {id:clip.id, at} : null;
+  saveListenPrefs();
+}
+function resumeTime() {
+  return listenBookmark?.id && listenBookmark.id === listenEntries[listenIdx]?.clip.id ? listenBookmark.at : 0;
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) bookmarkListen(); });
+window.addEventListener("pagehide", bookmarkListen);
+onPlayer("pause", bookmarkListen);
 function saveListenPrefs() {
   try {
     localStorage.setItem(KEY_LISTEN, JSON.stringify({
       videoFilter: listenFilter,
+      audioOnly: $("listenAudio").checked,
+      bookmark: listenBookmark,
       orderIdx: listenOrderIdx,
       rate: $("listenRate").value,
       intro: $("listenIntro").checked,
@@ -2060,6 +2208,8 @@ function loadListenPrefs() {
     if (typeof p.captions === "boolean") $("captionToggle").checked = p.captions;
     if (p.videoFilter && typeof p.blind === "boolean") $("listenBlind").checked = p.blind;
     if (typeof p.clipId === "string") listenLastClipId = p.clipId;
+    $("listenAudio").checked = p.audioOnly === true;
+    if (p.bookmark && Number.isFinite(p.bookmark.at) && p.bookmark.at > 0) listenBookmark = p.bookmark;
   } catch (e) {}
 }
 
@@ -2143,6 +2293,7 @@ function updateListenPlayBtn() {
   $("listenForward").textContent = listenPhase === "listenIntro" ? "跳过导听" : "快进 15 秒";
   $("listenForward").disabled = !listenPhase || (!playCtx && listenPhase !== "listenIntro");
   $("listenSeek").disabled = listenPhase !== "listen" || !playCtx;
+  $("listenResume").textContent = !listenPhase && resumeTime() ? "从 " + fmt(resumeTime()) + " 继续" : "";
   $("listenPhase").textContent = listenPhase === "listenIntro" ? "曲前导听" : "";
   updateMiniPlayer();
 }
@@ -2166,10 +2317,10 @@ function updateMediaSession(entry) {
       artist: hidden ? "中外歌剧赏析" : (`《${entry.opera}》· ${sourceLabel(entry.clip.origin)}`),
       album: "中外歌剧视频默写",
     });
-    navigator.mediaSession.setActionHandler("play", () => { if (listenIdx >= 0) toggleListenPlay(); });
+    navigator.mediaSession.setActionHandler("play", () => { if (activeMode === "listen" && listenIdx >= 0 && au.paused) toggleListenPlay(); });
     navigator.mediaSession.setActionHandler("pause", () => { if (!au.paused) au.pause(); });
-    navigator.mediaSession.setActionHandler("previoustrack", () => stepListen(-1));
-    navigator.mediaSession.setActionHandler("nexttrack", () => stepListen(1));
+    navigator.mediaSession.setActionHandler("previoustrack", () => { if (activeMode==="listen") stepListen(-1); });
+    navigator.mediaSession.setActionHandler("nexttrack", () => { if (activeMode==="listen") stepListen(1); });
     navigator.mediaSession.setActionHandler("seekbackward", d => {
       if (listenPhase === "listen" && playCtx) au.currentTime = Math.max(0, au.currentTime - (d?.seekOffset || 15));
     });
@@ -2187,7 +2338,7 @@ function updateListenCaptions(time = au.currentTime) {
   const hidden = $("listenBlind").checked && !listenRevealed;
   const lines = !hidden && clip && LISTEN_CAPTIONS[clip.id];
   $("captionOption").classList.toggle("hidden", !lines);
-  const enabled = lines && $("captionToggle").checked && listenPhase === "listen" && playCtx?.file === clip.f;
+  const enabled = lines && $("captionToggle").checked && listenPhase === "listen" && playCtx?.file === listenFile(clip);
   const line = enabled && lines.find(([start, end]) => time >= start && time < end);
   $("listenCaptions").classList.toggle("hidden", !enabled);
   const original = line ? line[2] : "";
@@ -2199,7 +2350,7 @@ function updateListenCaptions(time = au.currentTime) {
   if ($("captionChinese").textContent !== translation) $("captionChinese").textContent = translation;
 }
 $("captionToggle").onchange = () => { saveListenPrefs(); updateListenCaptions(); };
-au.addEventListener("seeked", () => {
+onPlayer("seeked", () => {
   if (listenPhase === "listen") updateListenCaptions();
 });
 
@@ -2273,7 +2424,7 @@ $("listenMeta").addEventListener("click", e => {
   const cut = e.target.dataset.lcut;
   if (cut !== undefined && listenEntries[listenIdx]) {
     const t = +cut;
-    if (playCtx && playCtx.clockId === "listen" && playCtx.file === listenEntries[listenIdx].clip.f) {
+    if (playCtx && playCtx.clockId === "listen" && playCtx.file === listenFile(listenEntries[listenIdx].clip)) {
       au.currentTime = t;
       if (au.paused) startAudio();
     } else {
@@ -2322,6 +2473,7 @@ function playListenIndex(i, autoRevealReset = true, startAt = 0, withIntro = tru
   const entry = listenEntries[listenIdx];
   const it = entry.clip;
   listenLastClipId = it.id;
+  listenBookmark = startAt > 0 ? {id:it.id, at:startAt} : null;
   saveListenPrefs();
   $("listenStatus").textContent = "";
   renderListenNowCard();
@@ -2332,7 +2484,7 @@ function playListenIndex(i, autoRevealReset = true, startAt = 0, withIntro = tru
     if (on) $("listenList").scrollTop += el.getBoundingClientRect().top - $("listenList").getBoundingClientRect().top;
   });
   const playMusic = () => playSegment(
-    it.f, 0, true, "listen", null, startAt,
+    listenFile(it), 0, true, "listen", null, startAt,
     (st, ed, dur) => {
       updateListenCaptions(st);
       $("listenCur").textContent = fmt(st);
@@ -2354,6 +2506,7 @@ function playListenIndex(i, autoRevealReset = true, startAt = 0, withIntro = tru
       else stepListen(1);
     },
     (curT, dur) => {
+      if (Math.abs(curT - (resumeTime() || 0)) >= 5) bookmarkListen();
       if (!listenSeeking) updateListenCaptions(curT);
       $("listenCur").textContent = fmt(curT);
       $("listenDur").textContent = fmt(dur);
@@ -2370,7 +2523,7 @@ function playListenIndex(i, autoRevealReset = true, startAt = 0, withIntro = tru
   if (intro) {
     playSegment(intro, 0, true, "listenIntro", null, 0,
       updateListenPlayBtn, playMusic, () => {}, playMusic);
-    preloadAudio(it.f);
+    preloadAudio(listenFile(it));
   } else playMusic();
   updateListenPlayBtn();
   updateMiniPlayerVisibility();
@@ -2394,7 +2547,8 @@ function toggleListenPlay() {
     togglePause();
     updateListenPlayBtn();
   } else {
-    playListenIndex(targetIdx, true, 0);
+    const start = resumeTime();
+    playListenIndex(targetIdx, true, start, !start);
   }
 }
 
@@ -2446,6 +2600,18 @@ $("listenForward").onclick = () => {
 $("listenRate").onchange = () => {
   saveListenPrefs();
   if (listenPhase) au.defaultPlaybackRate = au.playbackRate = +$("listenRate").value;
+};
+$("listenAudio").onchange = () => {
+  const entry = listenEntries[listenIdx];
+  const playing = listenPhase && !au.paused;
+  const at = listenPhase === "listen" && playCtx ? (au.seeking ? playCtx.start : au.currentTime) : resumeTime();
+  const intro = listenPhase === "listenIntro";
+  if (listenPhase) stopAudio();
+  if (entry) listenBookmark = at > 0 ? {id:entry.clip.id, at} : null;
+  clearPrefetch();
+  saveListenPrefs();
+  if (playing) playListenIndex(listenIdx, false, at, intro);
+  else { updateListenPlayBtn(); primeFirstTrack(); }
 };
 $("listenIntro").onchange = () => {
   saveListenPrefs();
@@ -2531,7 +2697,7 @@ const EXAM_TASKS = {
   q28: ["请写出剧名、幕次、曲名和演唱形式。谁与谁重逢？两人在憧憬什么？赏析的是由谁指挥的演出版本？", "第三幕男女声二重唱《让我们离开巴黎》。病床上的薇奥列塔与阿尔弗莱德重逢，两人憧憬离开巴黎后的幸福生活。1994 年英国皇家歌剧院版，索尔蒂指挥。", ["幕次与形式", "重逢与愿望", "两位角色", "版本与指挥"]],
   q36: ["这是哪部歌剧的什么音乐段落？请按首次出现的顺序写出三个主题，指出哪一个出现了三次。写出作曲家的生卒年。赏析的是由谁指挥的演出版本？", "管弦乐序曲。依次为斗牛场外的欢腾主题、斗牛士艾斯卡密尤的主题和预示爱情悲剧的悲剧主题。欢腾主题出现三次。1987 年纽约大都会歌剧院版，詹姆斯·列文指挥。", ["段落与形式", "欢腾场景", "三主题顺序及反复", "版本与指挥"]],
   q39: ["请辨认剧名、幕次、曲名和演唱形式。画面中的人物在模仿谁？旋律模仿了什么声音？课堂赏析版由谁指挥？", "第一幕童声合唱《跟着士兵来换岗》。街头龙骑兵换岗，孩子们扮作士兵走在队伍前面，旋律模仿军号声。1987 年纽约大都会歌剧院版由詹姆斯·列文指挥。", ["幕次与形式", "换岗情景", "模仿的声音", "指挥"]],
-  q40: ["这是哪部歌剧第几幕的什么唱段？写出另一曲名、演唱角色、声部和演唱形式。她借什么形象表达怎样的爱情观？赏析版由谁指挥？", "第一幕，卡门的女中音咏叹调《爱情像一只自由的鸟》，又名《哈巴涅拉舞曲》。她以自由的鸟比喻不受束缚的爱情。1987 年纽约大都会歌剧院版由詹姆斯·列文指挥。", ["幕次与形式", "爱情观", "角色与声部", "指挥"]],
+  q40: ["这是哪部歌剧第几幕的什么唱段？写出舞曲别名、地点、演唱角色、声部和演唱形式。她借什么形象表达怎样的爱情观？赏析版由谁指挥？", "第一幕烟厂门前，卡门唱起女中音咏叹调《爱情像一只自由的鸟》，又名《哈巴涅拉舞曲》。她以西班牙风格的哈巴涅拉舞曲节奏，把不受束缚的爱情比作自由的鸟。1987 年纽约大都会歌剧院版由詹姆斯·列文指挥。", ["幕次与形式", "地点与爱情观", "角色与声部", "舞曲别名与指挥"]],
   q41: ["这是哪部歌剧哪一幕的什么音乐段落？开头由什么乐器主奏，旋律取自什么素材？这段音乐在剧情发展中起什么作用？", "第二幕幕间曲由大管主奏，旋律来自一首古老的民歌，略带诙谐，缓和了第一幕结束时的紧张情绪。", ["幕次与段落", "情绪作用", "主奏乐器", "旋律来源"]],
   q42: ["请辨认剧名、幕次、唱段名和演唱形式。谁在什么地方讲述了怎样的场面？写出他的声部和该版本的饰演者。", "第二幕《斗牛士之歌》，又称《斗牛士叙事曲》，男中音咏叹调加混声合唱。艾斯卡密尤在小酒馆讲述斗牛场上的惊险场面。1987 年纽约大都会歌剧院版中，雷米饰艾斯卡密尤。", ["幕次与形式", "酒馆情景", "角色与声部", "版本与饰演者"]],
   q43: ["这是哪部歌剧哪一幕的什么唱段？写出演唱形式、参与人物及他们商量的事情。为什么说这段声乐写作具有“器乐化”的特点？", "第二幕五重唱《我们要去做一件事情》。两名走私犯请卡门及两位女伴帮忙做一笔走私买卖。五个声部快速交错、衔接紧密，要求像乐器合奏一样精确配合。", ["幕次与形式", "商议内容", "五位人物", "器乐化特点"]],
@@ -2540,7 +2706,7 @@ const EXAM_TASKS = {
   q46: ["这是哪部歌剧哪一幕的什么音乐段落？采用哪个国家的哪种舞曲节奏，表现什么风情？写出旋律的主奏乐器和赏析版指挥。", "第四幕幕间曲，采用西班牙阿拉贡舞曲节奏。双簧管主奏，弦乐拨奏和铃鼓突出西班牙风情。1987 年纽约大都会歌剧院版由詹姆斯·列文指挥。", ["幕次与段落", "舞曲与风情", "主奏乐器", "指挥"]],
   q47: ["这是哪部歌剧第几幕的什么唱段？写出演唱形式。人群在哪里迎接谁？这位被欢呼的人物在赏析版中由谁饰演？", "第四幕混声合唱《大进行曲》。斗牛场外，群众欢呼着迎接斗牛士艾斯卡密尤入场。1987 年纽约大都会歌剧院版中，雷米饰艾斯卡密尤。", ["幕次与形式", "入场情景", "被欢呼的角色", "版本与饰演者"]],
   q93: ["这是哪部歌剧的什么音乐段落？采用怎样的曲式传统？乐句有何特点，表现了怎样的戏剧气氛？赏析版由谁指挥？", "管弦乐序曲，承袭古典奏鸣曲式传统。快速、轻巧而紧密相接的乐句表现机敏、明快的喜剧气氛。1976 年歌剧电影由卡尔·伯姆指挥。", ["段落与曲式", "戏剧气氛", "乐句特点", "指挥"]],
-  q94: ["请写出剧名、幕次、曲名和演唱形式。谁在打趣谁，为什么？写出独唱者的声部和赏析版中的饰演者。", "第一幕男中音咏叹调《现在你再不要去做情郎》。费加罗打趣即将去当兵的小侍从凯鲁比诺，叫他收起装束，少谈爱情。1976 年电影版中，普赖饰费加罗。", ["幕次与形式", "打趣的原因", "人物与声部", "版本与饰演者"]],
+  q94: ["请写出剧名、幕次、曲名和演唱形式。谁在打趣谁，为什么？写出独唱者的声部和赏析版中的饰演者。", "第一幕男中音咏叹调《现在你再不要去做情郎》。小侍从凯鲁比诺四处拈花惹草，伯爵命他去当兵。费加罗打趣他，叫他收起装束，少谈爱情。1976 年电影版中，普赖饰费加罗。", ["幕次与形式", "打趣的原因", "人物与声部", "版本与饰演者"]],
   q95: ["这是哪部歌剧第几幕的什么唱段？写出演唱形式。两人正在做什么，各自怎样分工？该版本中分别由谁饰演？", "第三幕女声二重唱《微风轻轻吹起的地方》。伯爵夫人罗西娜口述，苏珊娜执笔，假意约伯爵幽会。1976 年电影版中，特·卡娜娃饰伯爵夫人，弗雷妮饰苏珊娜。", ["幕次与形式", "写信目的", "人物分工", "两位饰演者"]],
   q112: ["这是哪部歌剧的什么音乐段落？它与正剧的主题有何关系？前两个主题的调式有何不同？音乐呈现怎样的情绪？赏析版由谁指挥？", "管弦乐序曲，独立于剧情，不引用剧中唱段主题。第一主题为小调，第二主题为大调，音乐诙谐、欢乐。2011 年国家大剧院版由洛林·马泽尔指挥。", ["与正剧的关系", "音乐情绪", "两个主题的调式", "指挥"]],
   q113: ["请写出剧名、幕次、曲名和演唱形式。演唱者是谁，属于什么声部？他怎样表现自己有多忙？该版本由谁饰演？", "第一幕，理发师费加罗的男中音花腔咏叹调《快给大忙人让路》。他用快速灵活的花腔模仿四面八方喊他名字的声音，自夸人人都找他帮忙。2011 年国家大剧院版中，廖昌永饰费加罗。", ["幕次与形式", "忙碌情景", "人物与声部", "版本与饰演者"]],
@@ -2559,27 +2725,55 @@ const EXAM_TASKS = {
   q101: ["请听钢琴，写出剧名、主题名和作曲家的生卒年。这个主题在序曲中排在什么主题之后，表现什么？第一幕中谁在哪首二重唱里唱出它？", "爱情主题在序曲的悲剧主题之后出现，表现薇奥列塔对爱情的渴望。第一幕二重唱《有一天，幸福的一天》中，阿尔弗莱德表白时唱出这一主题。", ["出现顺序", "主题含义", "演唱人物", "对应二重唱"]],
   q102: ["弹的是哪部歌剧的什么主题？写出序曲和幕间曲中的两处出处。幕间曲引向怎样的场景？调式和力度如何变化？", "悲剧主题见于序曲开头和第三幕幕间曲。后者引向薇奥列塔的病房，从小调转向大调，仿佛带来一丝希望，最后逐渐减弱。", ["第一处出处", "病房情景", "调式与力度", "第二处出处"]],
   q92: ["这是什么主题？出自哪部歌剧序曲的什么位置，预示什么？第二幕哪首咏叹调的前奏又由什么乐器奏出它？", "序曲末尾的悲剧主题，又称命运动机，预示卡门与唐·何塞的爱情悲剧。第二幕《花之歌》前奏由英国管再次奏出。", ["序曲中的位置", "预示的命运", "再现乐器", "对应咏叹调"]],
-  q122: ["弹的是哪部歌剧第几幕的什么唱段？这段咏叹调又以哪种舞曲命名？原唱角色、声部和演唱形式是什么？这段音乐表现了她怎样的爱情观？", "第一幕卡门的女中音咏叹调《爱情像一只自由的鸟》，又称《哈巴涅拉舞曲》。她把爱情比作自由的鸟，追求自由、不受束缚的爱情。", ["幕次与原唱形式", "爱情观", "角色与声部", "舞曲别名"]],
+  q122: ["弹的是哪部歌剧第几幕的什么唱段？原唱角色、声部和演唱形式是什么？发生在哪里？写出舞曲别名、节奏风格和所表现的爱情观。", "第一幕烟厂门前，卡门唱起女中音咏叹调《爱情像一只自由的鸟》，又称《哈巴涅拉舞曲》。旋律连续半音下行，采用西班牙风格的哈巴涅拉舞曲节奏。她把爱情比作自由的鸟，追求不受束缚的爱情。", ["幕次与原唱形式", "地点与爱情观", "角色与声部", "舞曲别名与节奏"]],
   q103: ["这段旋律是哪部歌剧中哪位人物的主题？写出它在全剧中的两处出处。人物的声部是什么？音乐表现了什么性格？", "斗牛士主题，代表艾斯卡密尤。先作为序曲的第二个主题出现，第二幕男中音咏叹调《斗牛士之歌》的副部再现。音乐表现他的英勇、机敏和必胜的信心。", ["序曲中的位置", "人物性格", "角色与声部", "对应唱段与幕次"]],
-  q105: ["弹奏的是哪部歌剧第几幕的什么唱段？原唱者的角色、声部和演唱形式是什么？他在打趣谁？哪两种音乐线索让人联想到军旅生活？", "第一幕，费加罗的男中音咏叹调《现在你再不要去做情郎》。他打趣即将当兵的凯鲁比诺。原曲中的军号声和进行曲节奏烘托军旅气氛。", ["幕次与形式", "打趣情景", "角色与声部", "军旅音乐线索"]],
+  q105: ["弹奏的是哪部歌剧第几幕的什么唱段？原唱者的角色、声部和演唱形式是什么？他在打趣谁？哪两种音乐线索让人联想到军旅生活？", "第一幕，费加罗的男中音咏叹调《现在你再不要去做情郎》。伯爵命令小侍从凯鲁比诺去当兵，费加罗便打趣他该收心了。原曲中的军号声和进行曲节奏烘托军旅气氛。", ["幕次与形式", "打趣情景", "角色与声部", "军旅音乐线索"]],
   q104: ["请听钢琴，写出作曲家的生卒年、作品名、乐章和主题名。原作中主题从器乐发展到哪些人声形式？歌词取自谁的哪首诗，表达什么理想？", "第四乐章《欢乐颂》主题。乐队奏出主题后，加入独唱、重唱和混声合唱。歌词取自德国诗人席勒的《欢乐颂》，歌颂欢乐和人类友爱。", ["乐章", "主题思想", "人声形式", "诗人与诗名"]],
 };
 // 第五幕第二场的作业原片先是三重唱，176.75 秒进入咏叹调的第一句。
 function examStart(it) {
+  if (it.id === "q36") return startMode() === "head" ? 0 : [0, 70, 151][Math.floor(Math.random() * 3)];
   if (it.id !== "q106") return null;
   if (startMode() === "head" || !segLen()) return 0;
   return Math.random() < 0.5 ? 18.5 : 176.75;
 }
+// 今年的作业视频中，三个节选分别从欢腾、斗牛士、悲剧主题开始。
+const CARMEN_THEMES = {
+  0: "斗牛场外的欢腾主题。全乐队快速强奏，描写斗牛场外热烈的节日气氛，这一主题在序曲中出现三次。",
+  70: "斗牛士主题，表现艾斯卡密尤的英勇和自信，在全剧中多次出现，第二幕《斗牛士之歌》又唱出它。",
+  151: "悲剧主题，又称命运动机。下行模进和增二度预示卡门与唐·何塞的爱情悲剧。"
+};
+function examLimit(q) {
+  if (q.it.id === "q36" && CARMEN_THEMES[q.start]) return ({0: 30, 70: 40, 151: 55})[q.start];
+  if (q.it.id === "q106" && q.start < 124) return Math.min(120, 124 - q.start);
+  return 120;
+}
+function examLength(q) {
+  return Math.min(examLimit(q), q.end != null ? q.end - q.start : segLen() || 120);
+}
+function playExamClip(q) {
+  playSegment(q.it.f, examLength(q), q.it.head, "examClock", "examProg", q.start, (st, ed, d) => {
+    q.start = st;
+    q.end = ed;
+    $("examMore").disabled = ed >= d || ed - st >= examLimit(q);
+    saveExamDraft();
+  });
+}
 function examTask(q) {
   const it = q.it;
   const key = it.id === "q106" && (q.start ?? 0) < 124 ? "q106a" : it.id;
-  const [prompt, text, checks] = EXAM_TASKS[key];
+  const theme = it.id === "q36" && CARMEN_THEMES[q.start];
+  const [prompt, text, checks] = theme ? [
+    "这段音乐出自哪部歌剧的哪个段落？节选开头是什么主题，描写了什么？赏析的是由谁指挥的演出版本？",
+    "序曲中的" + theme + "赏析的是詹姆斯·列文指挥的 1987 年美国纽约大都会歌剧院版。",
+    ["序曲中的主题", "描写内容", "演出版本", "指挥"]
+  ] : EXAM_TASKS[key];
   const work = CARD_WORKS[it.opera];
   const lyrics = ["q02", "q06", "q98"].includes(key)
     ? LYRICS.find(song => song.piece === it.piece).lines.slice(0, 2).join("") : "";
   const dates = prompt.includes("生卒年");
   const intro = dates ? work.intro.replace(/作曲家[^的]+/, name => name + work.facts.match(/（[0-9]{4}—[0-9]{4}）/)[0]) : work.intro;
-  const byline = it.opera === "长征" ? "中国歌剧《长征》，印青作曲，邹静之编剧。" : intro + "，";
+  const byline = it.opera === "长征" ? "中国作曲家印青、编剧邹静之的歌剧《长征》。" : intro + "，";
   return {
     prompt: (it.origin === "纯钢琴" ? "请听钢琴，" : "请看大屏幕，") + prompt.replace(/^请听钢琴，|^请/, ""),
     answer: byline + text + lyrics,
@@ -2599,7 +2793,7 @@ function saveExamDraft() {
       idx: exam.idx,
       startedAt: exam.startedAt,
       savedStats: exam.savedStats,
-      qs: exam.qs.map(q => ({ id: q.it.id, ans: q.ans, start: q.start, end: q.end, checks: q.checks, reviewed: q.reviewed })),
+      qs: exam.qs.map(q => ({ id: q.it.id, ans: q.ans, start: q.start, end: q.end, deadline: q.deadline, checks: q.checks, reviewed: q.reviewed })),
     }));
   } catch (e) {}
 }
@@ -2616,6 +2810,10 @@ function clearExamReplayUi() {
 }
 function updateExamTitleBar() {
   if (!exam) return;
+  const deadline = exam.qs[exam.idx].deadline;
+  const left = Math.ceil((deadline - Date.now()) / 1000);
+  $("examCountdown").textContent = !deadline ? "播放结束或开始作答后计时 90 秒"
+    : left > 0 ? "默写剩余 " + fmt(left) : "90 秒已到，可继续填写或切到下一题";
   const doneN = exam.qs.filter(q => q.ans.trim()).length;
   const elapsed = exam.startedAt ? ` · 已用 ${fmt((Date.now() - exam.startedAt) / 1000)}` : "";
   $("examTitle").textContent = `${exam.qs[exam.idx].it.origin === "纯钢琴" ? "钢琴" : "视频"} · 第 ${exam.idx + 1} / ${exam.qs.length} 题 · 已填 ${doneN} / ${exam.qs.length}${elapsed}`;
@@ -2632,11 +2830,11 @@ function restoreExamDraft() {
     const raw = JSON.parse(sessionStorage.getItem(KEY_EXAM_DRAFT) || "null");
     if (!raw || !Array.isArray(raw.qs) || raw.qs.length !== EXAM_SIZE) return;
     const qs = raw.qs.map(q => ({
-      it: ITEM_BY_ID[q.id], ans: String(q.ans || ""), start: q.start ?? null, end: q.end ?? null,
+      it: ITEM_BY_ID[q.id], ans: String(q.ans || ""), deadline: q.deadline, start: q.start ?? null, end: q.end ?? null,
       checks: Array.isArray(q.checks) && q.checks.length === POINTS ? q.checks.map(Boolean) : blankChecks(),
       reviewed: Boolean(q.reviewed && q.checks?.length === POINTS),
     }));
-    if (!validExam(qs.map(q => q.it))) { clearExamDraft(); return; }
+    if (!validExam(qs.map(q => q.it), true)) { clearExamDraft(); return; }
     exam = { qs, idx: Math.min(EXAM_SIZE - 1, Math.max(0, raw.idx || 0)), startedAt: raw.startedAt || Date.now(), savedStats: Boolean(raw.savedStats) };
     $("exam-setup").classList.add("hidden");
     if (raw.stage === "review") {
@@ -2658,8 +2856,8 @@ window.addEventListener("beforeunload", e => {
   }
 });
 
-const EXAM_SIZE = 16, MIN_CORE = 9;
-const isCore = it => ["长征", "茶花女", "卡门"].includes(it.opera);
+const EXAM_SIZE = 16, CORE_WORKS = ["长征", "茶花女", "卡门"];
+const isCore = it => CORE_WORKS.includes(it.opera);
 function examOptions(p) {
   // 先枚举能配满 14 首视频的两首钢琴，防止筛选后随机选到无解的组合。
   const piano = p.filter(it => it.origin === "纯钢琴");
@@ -2674,8 +2872,9 @@ function examOptions(p) {
       const keys = [piano[i], second];
       if (keys[0].piece === second.piece) continue;
       const available = groups.filter(([clip]) => !keys.some(k => k.piece === clip.piece));
-      const need = MIN_CORE - keys.filter(isCore).length;
-      if (available.length >= EXAM_SIZE - keys.length && available.filter(([it]) => isCore(it)).length >= need) {
+      const need = CORE_WORKS.map(op => 3 - keys.filter(it => it.opera === op).length);
+      if (available.length >= EXAM_SIZE - keys.length &&
+          CORE_WORKS.every((op, n) => available.filter(([it]) => it.opera === op).length >= need[n])) {
         options.push({keys, available, need});
       }
     }
@@ -2688,29 +2887,24 @@ function updateExamSetupHint() {
   $("startExam").disabled = !ok;
   $("examSetupHint").textContent = ok
     ? "切题自动暂存。交卷后按每题六个要点自查，漏项计入复习记录。"
-    : "当前范围无法组卷。请放宽作品或弱项筛选，需包含 14 首视频、2 首钢琴，三部重点歌剧合计至少 9 首。";
+    : "当前范围无法组卷。请放宽作品或弱项筛选，需包含 14 首视频、2 首钢琴，《长征》《茶花女》《卡门》各至少 3 首。";
 }
 function pickExamItems(p) {
   const options = examOptions(p);
   if (!options.length) return [];
   const {keys, available, need} = options[Math.floor(Math.random() * options.length)];
-  // 先随机取视频，再用剩余重点曲目补足下限，给其他作品保留抽到的机会。
   const groups = shuffle(available);
-  const selected = groups.splice(0, EXAM_SIZE - keys.length);
-  let missing = need - selected.filter(([it]) => isCore(it)).length;
-  for (const group of groups) {
-    if (missing <= 0) break;
-    if (!isCore(group[0])) continue;
-    selected[selected.findIndex(([it]) => !isCore(it))] = group;
-    missing--;
-  }
+  const selected = CORE_WORKS.flatMap((op, n) =>
+    groups.filter(([it]) => it.opera === op).slice(0, need[n]));
+  selected.push(...groups.filter(group => !selected.includes(group)).slice(0, EXAM_SIZE - keys.length - selected.length));
   const clips = selected.map(group => group[Math.floor(Math.random() * group.length)]);
   return shuffle([...keys, ...clips]);
 }
-function validExam(items) {
+function validExam(items, restoring = false) {
   return items.length === EXAM_SIZE && items.every(it => it && !it.listenOnly)
     && new Set(items.map(it => it.piece)).size === EXAM_SIZE
-    && items.filter(isCore).length >= MIN_CORE
+    && (restoring ? items.filter(isCore).length >= 9
+      : CORE_WORKS.every(op => items.filter(it => it.opera === op).length >= 3))
     && items.filter(it => it.origin === "纯钢琴").length === 2
     && items.filter(it => it.origin === "今年作业").length === EXAM_SIZE - 2;
 }
@@ -2751,25 +2945,30 @@ function loadExamQuestion(i, autoPlay) {
   $("examProg").style.width = "0%";
   renderExamGrid();
   saveExamDraft();
-  if (autoPlay) {
-    playSegment(q.it.f, q.end != null ? q.end - q.start : segLen(), q.it.head, "examClock", "examProg", q.start, (st, ed) => { q.start = st; q.end = ed; saveExamDraft(); });
-  }
+  if (autoPlay) playExamClip(q);
 }
 $("examGrid").addEventListener("click", e => {
   const ei = e.target.dataset && e.target.dataset.ei;
   if (ei !== undefined) loadExamQuestion(+ei, true);
 });
-$("examAns").addEventListener("input", () => { saveCurrentExamInput(); renderExamGrid(); });
+$("examAns").addEventListener("input", () => {
+  if (exam && !exam.qs[exam.idx].deadline) startWriting("examClock");
+  saveCurrentExamInput();
+  renderExamGrid();
+});
 $("startExam").onclick = () => beginExam(pickExamItems(pool("include")));
 $("examReplay").onclick = () => {
   const q = exam.qs[exam.idx];
   if (playCtx?.clockId === "examClock" && playCtx.file === q.it.f) replayCurrent();
-  else playSegment(q.it.f, q.end != null ? q.end - q.start : segLen(), q.it.head, "examClock", "examProg", q.start, (st, ed) => { q.start = st; q.end = ed; saveExamDraft(); });
+  else playExamClip(q);
 };
 $("examMore").onclick = () => {
   if (playCtx?.clockId !== "examClock") return;
-  extendCurrent(15);
-  exam.qs[exam.idx].end = playCtx.end;
+  const q = exam.qs[exam.idx];
+  const limit = Math.min(playCtx.duration, q.start + examLimit(q));
+  if (playCtx.end < limit) extendCurrent(Math.min(15, limit - playCtx.end));
+  $("examMore").disabled = playCtx.end >= limit;
+  q.end = playCtx.end;
   saveExamDraft();
 };
 $("examPause").onclick = togglePause;
@@ -2838,7 +3037,10 @@ function renderExamSummary() {
   $("examCommitStats").onclick = () => {
     if (exam.savedStats || reviewed !== EXAM_SIZE) return;
     exam.savedStats = true;
-    exam.qs.forEach(q => recordPieceGrade(q.it.piece, q.checks));
+    exam.qs.forEach(q => {
+      collectMisses(q.it,q.start,examTask(q).checks,q.checks);
+      recordPieceGrade(q.it.piece,q.checks);
+    });
     clearExamDraft();
     renderExamReview(); renderScore(); renderList(); refreshPool(false);
   };
@@ -2900,7 +3102,7 @@ $("examList").addEventListener("click", e => {
     const idx = +ds.ereplay;
     if (examReplayIdx === idx) { stopAudio(); return; }
     const q = exam.qs[idx];
-    playSegment(q.it.f, q.end != null ? q.end - q.start : segLen(), q.it.head, null, null, q.start, null, () => stopAudio(), null, null, $("eitem-" + idx).querySelector(".mine-box"));
+    playSegment(q.it.f, examLength(q), q.it.head, null, null, q.start, null, () => stopAudio(), null, null, $("eitem-" + idx).querySelector(".mine-box"));
     examReplayIdx = idx;
     e.target.textContent = "停止";
     e.target.classList.add("playing-track");
@@ -3083,8 +3285,9 @@ $("stopPreview").onclick = () => stopAudio();
 function validateAndNormalizeBackup(data) {
   const object = v => v !== null && typeof v === "object" && !Array.isArray(v);
   const count = n => Number.isSafeInteger(n) && n >= 0 && n <= 1e9;
-  if (!object(data) || data.format !== "opera-quiz" || ![1, 2].includes(data.version) ||
+  if (!object(data) || data.format !== "opera-quiz" || ![1, 2, 3].includes(data.version) ||
       !object(data.pieces) || !object(data.lyrics)) throw Error("不是受支持的歌剧自测备份。");
+  if (data.version === 3 && !validDeckRecords(data.recite)) throw Error("背诵记录有误。");
   const pieces = data.version === 1 ? {} : data.pieces;
   const listening = data.version === 1 ? data.pieces : data.listening;
   if (!object(listening)) throw Error("旧听辨记录无效。");
@@ -3109,7 +3312,7 @@ function validateAndNormalizeBackup(data) {
   return { pieces: mergeStatObj(pieces, POINTS), listening: mergeStatObj(listening, 4), lyrics: data.lyrics };
 }
 $("exportRecords").onclick = () => {
-  const data = { format: "opera-quiz", version: 2, pieces: stats, listening: listeningStats, lyrics: lyrStats };
+  const data = { format: "opera-quiz", version: 3, recite: deckRecords, pieces: stats, listening: listeningStats, lyrics: lyrStats };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url; link.download = "歌剧听辨练习记录.json"; link.click();
@@ -3123,15 +3326,17 @@ $("backupFile").onchange = async e => {
     const data = JSON.parse(await file.text());
     const normalized = validateAndNormalizeBackup(data);
     const oldFormat = data.version === 1;
-    if (!confirm(oldFormat ? "只替换旧听辨和歌词记录，保留现在的默写记录？" : "用备份替换当前默写、旧听辨和歌词记录？")) return;
+    if (!confirm(oldFormat ? "只替换旧听辨和歌词记录，保留现在的默写记录？" : data.version===3 ? "用备份替换背诵、默写、旧听辨和歌词记录？" : "替换默写、旧听辨和歌词记录，保留背诵进度？")) return;
     if (oldFormat) normalized.pieces = stats;
+    const recite = data.version === 3 ? data.recite : deckRecords;
     const old = localStorage.getItem(KEY_RECALL);
-    localStorage.setItem(KEY_RECALL, JSON.stringify({pieces:normalized.pieces, listening:normalized.listening}));
+    localStorage.setItem(KEY_RECALL, JSON.stringify({pieces:normalized.pieces, listening:normalized.listening, recite}));
     try { localStorage.setItem(KEY_LYR, JSON.stringify(normalized.lyrics)); }
     catch (error) {
       if (old === null) localStorage.removeItem(KEY_RECALL); else localStorage.setItem(KEY_RECALL, old);
       throw error;
     }
+    deckRecords = recite; setDeck(deckCursor);
     stats = normalized.pieces; listeningStats = normalized.listening; lyrStats = normalized.lyrics;
     renderList(); renderScore(); refreshPool(); renderLyrStats(); renderLyrMastery();
     $("backupStatus").textContent = "已导入练习记录。";
@@ -3140,8 +3345,8 @@ $("backupFile").onchange = async e => {
   } finally { e.target.value = ""; }
 };
 $("reset").onclick = () => {
-  if (!confirm("清空默写、旧听辨和歌词练习记录？")) return;
-  stats = {}; listeningStats = {}; lyrStats = {};
+  if (!confirm("清空背诵、默写、旧听辨和歌词练习记录？")) return;
+  stats = {}; listeningStats = {}; lyrStats = {}; deckRecords = {}; setDeck();
   saveStats(); saveLyrStats();
   renderList(); renderScore(); refreshPool(); renderLyrStats(); renderLyrMastery();
 };
@@ -3199,15 +3404,303 @@ document.addEventListener("keydown", e => {
   }
 });
 
+// 背诵卡按作品共用资料，分段使用稳定的作业编号。第五幕连段分两张。
+const passageRows = [
+  ["q01", "序曲", "开幕前", "管弦乐", "国家大剧院管弦乐团", "号角引出第一主题，短句一问一答。第二主题为进行曲，预示第一幕誓师合唱。"],
+  ["q02", "神圣的自由谁敢来侵犯", "第一幕 · 瑞金", "男声合唱", "红军战士，国家大剧院合唱团男声声部", "战略转移前誓师，决心保卫苏维埃。小号吹响，四四拍进行曲呼应序曲第二主题。"],
+  ["q03", "我不知道该说些什么", "第一幕 · 瑞金", "男女声二重唱", "彭政委（阎维文）、洪医生（王喆）", "彭政委率部转移，妻子洪医生主动留下照顾伤员。夫妻也是战友，临别有千言万语却无从说起。"],
+  ["q05", "这里是热闹的集市", "第三幕 · 遵义", "男声合唱", "商贩、百姓和红军战士，国家大剧院合唱团男声声部", "商贩吆喝，战士用光洋购物，百姓称赞红军买卖公平，表现军民关系。"],
+  ["q06", "三月桃花心中开", "第三幕 · 遵义，第六幕再现", "女声独唱加混声合唱，再现时为女声合唱", "万霞（龚爽）领唱，战友应和", "红军比赛写标语、拉歌。竹笛引出民歌风格的旋律，万霞唱起家乡与亲人。"],
+  ["q07", "波涛", "第四幕 · 泸定桥", "男声四部合唱", "红军战士，国家大剧院合唱团男声声部", "夺取泸定桥后面对大渡河放声歌唱。大小调交替，表现战胜天险的豪迈。"],
+  ["q106a", "打支山歌过横排", "第五幕第二场 · 过草地", "男声三重唱", "平伢子（王宏伟）与两位战友", "战士唱起江西山歌，熟悉的乡音引出彭政委的思乡之情。"],
+  ["q106", "我的爱人，你可听见", "第五幕第二场 · 过草地", "男声独唱，咏叹调", "彭政委（阎维文），思念妻子洪医生（王喆）", "听到家乡的山歌，彭政委想起留在瑞金的妻子兼战友，表达思念与革命信念。"],
+  ["q09", "走不动了", "第五幕第二场 · 过草地", "男高音咏叹调", "平伢子（王宏伟）", "试尝野菜中毒，掉队陷入沼泽。临终前托战友代自己向新中国致敬。"],
+  ["q10", "爱人，我最亲爱的人", "第六幕 · 瑞金", "女声独唱，咏叹调", "洪医生（王喆），写给彭政委（阎维文）", "洪医生被捕受刑，临刑前给丈夫写血书。舞台以“还魂”表现她对家人的眷恋和对理想的坚守。"],
+  ["q18", "序曲", "开幕前", "管弦乐", "", "悲剧主题在先，高音弦乐轻弱，暗示薇奥列塔病弱。爱情主题随后展开，表现她对爱情的渴望。"],
+  ["q100", "悲剧主题", "序曲开头，第三幕幕间曲再现", "高音弦乐", "", "轻弱、纤细的音响预示薇奥列塔的悲剧命运。再现时引向病房。"],
+  ["q101", "爱情主题", "序曲第二主题，第一幕二重唱中再现", "管弦乐，后由人声唱出", "阿尔弗莱德在《有一天，幸福的一天》中向薇奥列塔表白", "舒展抒情的旋律表现对爱情的渴望，长音后逐级下行。"],
+  ["q21", "饮酒歌", "第一幕 · 巴黎宴会", "男女声二重唱加混声合唱", "阿尔弗莱德、薇奥列塔（乔治·乌）先后领唱，宾客应和", "薇奥列塔大病初愈，在家设宴。两人举杯对唱，众人加入。三八拍轻快热烈。"],
+  ["q22", "有一天，幸福的一天", "第一幕 · 宴会大厅", "男女声二重唱", "阿尔弗莱德与薇奥列塔（乔治·乌）", "宾客去跳舞，阿尔弗莱德趁独处表白，薇奥列塔劝他忘掉自己。"],
+  ["q23", "你在普罗文察地方", "第二幕第一场", "男中音咏叹调", "老阿芒，阿尔弗莱德的父亲", "父亲唤起儿子对故乡的回忆，劝他回家。旋律带有意大利风格的装饰音，摇篮曲般的伴奏唤起故乡的温暖。"],
+  ["q24", "吉普赛女郎之歌", "第二幕第二场 · 弗洛拉家", "女声合唱", "扮成吉普赛女郎的女宾客", "化装舞会上，女宾客边唱边舞，为来宾看手相、占卜。"],
+  ["q25", "西班牙斗牛士之歌", "第二幕第二场 · 弗洛拉家", "男声合唱加混声合唱", "扮演马德里斗牛士的男宾客", "化装舞会的戏中戏，讲述比开罗为赢得爱情，要在一天内斗倒五头牛。"],
+  ["q26", "病房前的幕间曲", "第三幕前", "管弦乐", "", "悲剧主题再现，引向薇奥列塔的病房。小调转大调，短暂的希望随音乐渐弱。"],
+  ["q27", "永别了", "第三幕 · 病房", "女高音咏叹调", "薇奥列塔（乔治·乌）", "反复读老阿芒的来信，意识到时日无多，向人生告别。"],
+  ["q28", "让我们离开巴黎", "第三幕 · 病房", "男女声二重唱", "薇奥列塔（乔治·乌）、阿尔弗莱德", "久别重逢，两人相拥，憧憬离开巴黎后的生活。旋律如摇篮曲。"],
+  ["q36", "序曲", "开幕前", "管弦乐", "", "斗牛场外欢腾主题出现三次，斗牛士主题表现艾斯卡密尤的英勇，末尾悲剧主题预示爱情悲剧。"],
+  ["q92", "悲剧主题", "序曲结尾，第二幕《花之歌》前奏再现", "管弦乐，再现时英国管主奏", "", "又称命运动机。增二度和下行模进预示卡门与唐·何塞的爱情悲剧。"],
+  ["q103", "斗牛士主题", "序曲第二主题，第二幕《斗牛士之歌》副部再现", "管弦乐，后由男中音唱出", "艾斯卡密尤（雷米）", "进行曲步伐和装饰音表现斗牛士的英勇、机敏和必胜信心。"],
+  ["q39", "跟着士兵来换岗", "第一幕 · 塞维利亚街头", "童声合唱", "模仿龙骑兵的孩子们", "士兵换岗，孩子们走在队伍前，模仿军号声。"],
+  ["q40", "爱情像一只自由的鸟", "第一幕 · 烟厂门前", "女中音咏叹调", "卡门，众人应和", "又名《哈巴涅拉舞曲》。连续半音下行，采用西班牙风格的哈巴涅拉节奏，以自由的鸟比喻不受束缚的爱情。"],
+  ["q41", "大管主奏的幕间曲", "第二幕前", "管弦乐，大管主奏", "", "古老民歌旋律诙谐俏皮，弦乐加入，衔接前后剧情。"],
+  ["q42", "斗牛士之歌", "第二幕 · 小酒馆", "男中音咏叹调加混声合唱", "艾斯卡密尤（雷米），众人应和", "又名《斗牛士叙事曲》。应邀讲述斗牛场的惊险，祝福胜利，呼唤爱情。"],
+  ["q43", "我们要去做一件事情", "第二幕 · 小酒馆", "五重唱，两男三女", "两名走私犯、卡门和两位女伴", "两人请三位女性帮助走私。五个声部快速交错，体现声乐写作的器乐化。"],
+  ["q44", "花之歌", "第二幕 · 小酒馆", "男高音咏叹调", "唐·何塞（卡雷拉斯）对卡门演唱", "英国管奏出悲剧主题。何塞诉说狱中睹花思人，向卡门表白。"],
+  ["q45", "长笛与竖琴的幕间曲", "第三幕前", "管弦乐，长笛主奏、竖琴伴奏", "", "单簧管接奏，旋律由小调转向大调，宁静中带忧郁，渐弱收束。"],
+  ["q46", "阿拉贡舞曲", "第四幕前的幕间曲", "管弦乐，双簧管主奏", "", "西班牙阿拉贡舞曲，三八拍，装饰音、弦乐拨奏与铃鼓表现西班牙风情。"],
+  ["q47", "大进行曲", "第四幕 · 斗牛场外", "混声合唱，童声、男声、女声轮番加入", "群众迎接艾斯卡密尤（雷米）", "斗牛士入场，人群簇拥欢呼，场面热烈。"],
+  ["q93", "序曲", "开幕前", "无标题管弦乐序曲", "", "承袭古典奏鸣曲式传统，快速轻巧，表现机敏和喜剧气氛。"],
+  ["q94", "现在你再不要去做情郎", "第一幕", "男中音咏叹调", "费加罗（普赖）打趣凯鲁比诺", "伯爵命令拈花惹草的小侍从去当兵，费加罗劝他收心。军号和进行曲节奏烘托军旅生活。"],
+  ["q95", "微风轻轻吹起的地方", "第三幕", "女声二重唱", "伯爵夫人（特·卡娜娃）口述，苏珊娜（弗雷妮）执笔", "二人写信假约伯爵幽会，以揭穿他的企图。又称写信二重唱。"],
+  ["q104", "欢乐颂", "第四乐章", "乐队引出，独唱、重唱和混声合唱加入", "歌词取自德国诗人席勒的《欢乐颂》", "欢乐主题不断发展，歌颂欢乐、团结与人类友爱。"],
+  ["q112", "序曲", "开幕前", "管弦乐，奏鸣曲式", "", "独立于剧情，不引用正剧主题。第一主题小调，第二主题大调，诙谐欢乐。"],
+  ["q113", "快给大忙人让路", "第一幕", "男中音花腔咏叹调", "理发师费加罗（廖昌永）", "费加罗自夸全城的人都需要他，模仿大家争相呼唤他的名字。"],
+  ["q114", "造谣诽谤", "第一幕第二场", "男低音花腔咏叹调", "音乐教师巴西里奥（田浩江）", "向巴尔托洛讲述谣言如何扩散。由弱到强、由慢到快，描绘谣言越传越广。"],
+  ["q115", "骑兵进行曲", "序曲第四部分，快板终曲", "管弦乐，小号引出", "", "飞驰的节奏表现英勇善战。作业有卡拉扬音乐会版和电影配乐版。"],
+  ["q117", "偷洒一滴泪", "第二幕", "男高音咏叹调", "内莫里诺（帕瓦罗蒂）", "大管引出旋律。内莫里诺看到阿迪娜落泪，确信她爱自己。"],
+  ["q118", "婚礼合唱", "第三幕", "混声合唱", "众人祝福罗恩格林和艾尔莎", "又名《婚礼进行曲》。祝福新人步入新房，歌颂崇高的爱情。"],
+  ["q119", "纺车之歌", "第二幕", "女声合唱", "纺纱的姑娘们，国家大剧院合唱团演唱", "姑娘们边纺纱边盼爱人平安归来，伴奏模仿纺车的嗡嗡声。"],
+  ["q120", "当晴朗的一天", "第二幕", "女高音咏叹调", "乔乔桑（弗雷妮）向铃木演唱", "婚后离别三年，乔乔桑想象白色军舰进港、平克顿归来。重逢尚未发生。"],
+  ["q121", "今夜无人入睡", "第三幕", "男高音咏叹调", "卡拉夫（多明哥）", "若公主在天亮前猜出王子的名字，他就甘愿赴死。结尾坚信自己必胜。"],
+  ["r1", "安静，安静", "第一幕第二场", "男声合唱", "宫廷朝臣、里戈莱托、吉尔达", "朝臣以为吉尔达是弄臣的情人，蒙住他的眼睛骗他扶梯，悄悄劫走他的女儿。"],
+  ["r2", "女人善变", "第三幕 · 小酒馆", "男高音咏叹调", "曼图亚公爵", "公爵轻快地唱女人反复无常，暴露自己的轻浮。结尾歌声再现，弄臣知道公爵没死。"],
+  ["r3", "美丽的爱之女", "第三幕 · 小酒馆", "混声四重唱", "屋内公爵（男高音）、玛达莱娜（女中音），窗外吉尔达（女高音）、里戈莱托（男中音）", "公爵调情，玛达莱娜戏谑应答。吉尔达心碎，父亲愤怒，决意复仇。"]
+];
+const deckLabels = {
+  author:"国籍与作曲家", facts:"作品资料与首演", version:"版本与指挥", cast:"主要演员",
+  place:"幕次与位置", form:"形式与声部", role:"人物与饰演者", scene:"规定情景与音乐"
+};
+const deckWorks = [...Object.keys(CARD_WORKS), "弄臣"];
+const deckCards = [];
+for (const op of deckWorks) {
+  const work = CARD_WORKS[op] || {
+    intro:"意大利作曲家威尔第的歌剧《弄臣》", facts:"威尔第（1813—1901）。1851 年 3 月 11 日在威尼斯凤凰剧院首演。", version:"歌剧电影版，维也纳爱乐乐团演奏。"
+  };
+  const [version, ...cast] = work.version.replace("索尔蒂指挥，女高音","索尔蒂指挥。女高音").split("。").filter(Boolean);
+  const fields = {author:work.intro.split("的")[0], facts:work.facts};
+  if (op === "长征") {
+    fields.author += "，编剧邹静之";
+    fields.facts = work.facts.split("。")[1] + "。";
+    cast.push("阎维文饰彭政委，王喆饰洪医生，王宏伟饰平伢子，龚爽饰万霞");
+  }
+  if (version) fields[op === "爱之甘醇" ? "cast" : "version"] = version + "。";
+  if (cast.length) fields.cast = cast.join("。") + "。";
+  if (op === "第九交响曲") fields.facts += "歌词选自德国诗人席勒的《欢乐颂》。";
+  deckCards.push({id:"work-"+op, op, name:"作品总览", fields});
+  for (const [id,name,place,form,role,scene] of passageRows) {
+    const clip = ITEM_BY_ID[id === "q106a" ? "q106" : id];
+    if ((clip?.opera || "弄臣") !== op) continue;
+    deckCards.push({id,op,name,clip,fields:{place,form,...(role ? {role} : {}),scene}});
+  }
+}
+const byDeckId = new Map(deckCards.map(card => [card.id,card]));
+const deckModes = {course:"按剧背诵", topic:"专项抽背", miss:"只背漏项"};
+const deckField = (card,field) => {
+  if (field === "author" && card.op === "长征") return "国籍、作曲家与编剧";
+  if (field === "facts" && !card.fields.facts.includes("首演")) return "作品与作曲家资料";
+  if (field === "version" && !card.fields.version.includes("指挥")) return "赏析版本或演出团体";
+  if (field === "role" && card.id === "q104") return "歌词来源";
+  return deckLabels[field];
+};
+function validDeckRecords(records) {
+  if (!records || typeof records !== "object" || Array.isArray(records)) return false;
+  return Object.entries(records).every(([id,r]) => {
+    const card = byDeckId.get(id);
+    return card && r && typeof r.seen === "boolean" && [0,1,2].includes(r.streak)
+      && Array.isArray(r.miss) && new Set(r.miss).size === r.miss.length
+      && r.miss.every(k => typeof k === "string" && Object.hasOwn(card.fields,k))
+      && !(r.streak && r.miss.length);
+  });
+}
+const deckUiKey = "opera-recite-cursor-v1";
+let deckMode = "course", deckTopic = "role", deckScope = "长征", deckCursor = "";
+let deckQueue = [], deckIndex = 0, deckShown = false;
+const deckState = c => deckRecords[c.id] || {seen:false, streak:0, miss:[]};
+const deckStatus = c => {
+  const r = deckState(c);
+  return r.miss.length ? "待补 " + r.miss.length + " 项" : r.streak === 2 ? "已背熟" : r.streak ? "背全 1 次" : r.seen ? "看过" : "未背";
+};
+const inScope = c => deckScope === "全部作品" || deckScope === c.op || (deckScope === "三部精读" && CORE_WORKS.includes(c.op));
+function rememberDeck() {
+  try {
+    localStorage.setItem(deckUiKey,JSON.stringify({mode:deckMode,topic:deckTopic,scope:deckScope,id:deckCursor}));
+  } catch { $("deckWarning").textContent = "本浏览器无法保存进度，请在离开前导出记录。"; }
+}
+function deckProgress() {
+  const scope = deckCards.filter(inScope);
+  const done = scope.filter(c=>deckState(c).streak===2).length;
+  const count = deckCards.reduce((n,c)=>n+deckState(c).miss.length,0);
+  $("deckCount").textContent = `已背熟 ${done} / ${scope.length} 张`;
+  $("deckBar").style.width = 100*done/scope.length+"%";
+  $("deckTotal").textContent = `全部 ${deckCards.filter(c=>deckState(c).streak===2).length} / ${deckCards.length} 张`;
+  $("deckMiss").textContent = "只背漏项" + (count ? " · "+count : "");
+  $("deckList").innerHTML = deckWorks.map(op=>`<h3>《${esc(op)}》</h3>`+
+    deckCards.filter(c=>c.op===op).map(c=>`<button data-goto="${esc(c.id)}">${esc(c.name)}<span>${deckStatus(c)} ›</span></button>`).join("")).join("");
+}
+function setDeck(keep = "") {
+  const scope = deckCards.filter(inScope);
+  $("deckWork").value = deckScope;
+  document.querySelectorAll("[data-learn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.learn===deckMode)));
+  const topics = Object.keys(deckLabels).filter(k=>scope.some(c=>c.fields[k]));
+  if (!topics.includes(deckTopic)) deckTopic = topics[0];
+  $("deckTopics").classList.toggle("hidden",deckMode !== "topic");
+  $("deckTopics").innerHTML = topics.map(k=>`<button class="chip${deckTopic===k?" active":""}" data-drill="${k}" aria-pressed="${deckTopic===k}">${deckLabels[k]}</button>`).join("");
+  deckQueue = deckMode === "topic" ? shuffle(scope.filter(c=>c.fields[deckTopic]))
+    : deckMode === "miss" ? scope.filter(c=>deckState(c).miss.length) : scope;
+  const resume = deckQueue.findIndex(c=>c.id===keep);
+  if (deckMode==="topic" && resume>0) deckQueue.unshift(...deckQueue.splice(resume,1));
+  const start = deckQueue.findIndex(c=>c.id===keep);
+  deckIndex = start >= 0 ? start : 0;
+  displayDeck();
+}
+function deckKeys(card) {
+  return deckMode==="topic" ? [deckTopic] : deckMode==="miss" ? deckState(card).miss : Object.keys(card.fields);
+}
+function displayDeck() {
+  const c = deckQueue[deckIndex];
+  deckShown = false;
+  deckCursor = c?.id || "";
+  rememberDeck();
+  deckProgress();
+  const panel = $("deckPanel");
+  if (!c) {
+    const remaining = deckCards.filter(inScope).filter(c=>deckState(c).miss.length).length;
+    const next = deckScope==="三部精读" ? "费加罗的婚礼" : deckScope==="全部作品" ? null : deckWorks[deckWorks.indexOf(deckScope)+1];
+    const msg = !deckQueue.length ? "当前范围没有漏项" : "本轮已结束";
+    panel.innerHTML = `<h2>${msg}</h2><p class="stats">${remaining ? "还有 "+remaining+" 张卡需要补背。" : "可以再背一轮，或到视频默写检验整段作答。"}</p>
+      <div class="controls">${remaining?'<button class="primary" data-learn="miss">再背漏项</button>':""}
+      ${deckMode==="course" && next?`<button class="primary" data-nextwork="${esc(next)}">接着背《${esc(next)}》</button>`:""}
+      <button data-learn="${deckMode==="miss"?"course":deckMode}">${deckMode==="miss"?"回到按剧背诵":"再来一轮"}</button>
+      <button data-route="practice">视频默写</button><button data-route="exam">16 题模考</button></div>`;
+    return;
+  }
+  const overview = c.id.startsWith("work-");
+  const subtitle = deckMode==="topic" ? "只回忆「"+deckLabels[deckTopic]+"」。" : deckMode==="miss" ? "只核对上次漏掉的内容。" :
+    overview ? "先背全剧共用的资料。后面每段只练它自己的考点。" : "先口述或在纸上默写，再逐项核对。";
+  panel.innerHTML = `<div class="learn-head"><span>${overview?"作品总览":"分段背诵"} · ${deckStatus(c)}</span>
+    <select id="deckJump" aria-label="跳到本轮其他卡片">${deckQueue.map((q,i)=>`<option value="${i}" ${i===deckIndex?"selected":""}>${i+1} / ${deckQueue.length}　${esc(q.op)} · ${esc(q.name)}</option>`).join("")}</select></div>
+    <h2>《${esc(c.op)}》${overview?"":esc(c.name)}</h2>
+    <p class="stats">${subtitle}</p>
+    <details class="learn-note"><summary>在这里默写</summary><textarea aria-label="本卡默写" placeholder="也可以直接口述。换卡时清空草稿。"></textarea></details>
+    <div id="deckFields"></div><div id="deckExtra"></div><div id="deckActions" class="learn-foot"></div>`;
+  renderDeckAnswer();
+}
+function renderDeckAnswer() {
+  const c = deckQueue[deckIndex];
+  if (!c) return;
+  $("deckFields").innerHTML = deckKeys(c).map(k=>deckShown
+    ? `<button class="learn-line" data-missed="${k}" aria-pressed="false"><div><b>${deckField(c,k)}</b>${esc(c.fields[k])}</div><span>标为漏项</span></button>`
+    : `<div class="learn-line">${deckField(c,k)}<span>待回忆</span></div>`).join("");
+  const focus = !deckShown ? "" : c.clip ? answerBody(c.clip) : /^r[123]$/.test(c.id)
+    ? esc(RIGOLETTO[Number(c.id[1])-1][2]) : "";
+  $("deckExtra").innerHTML = deckShown ? `<p class="stats">点选没想起的条目。只看资料可选「仅看过」。</p>
+    ${focus?`<details class="learn-note"><summary>展开完整答案与出处</summary>${focus}${c.clip?"":"<p>第 14 周课堂《弄臣》选段</p>"}</details>`:""}` : "";
+  $("deckActions").innerHTML = deckShown ?
+    `<button data-step="1">仅看过</button><button id="deckAllMiss">全漏</button><button class="primary" id="deckGrade">独立背全 · 下一张</button>` :
+    `<button data-step="-1" ${deckIndex?"":"disabled"}>上一张</button><button class="primary" id="deckReveal">核对答案</button><button data-step="1">跳过</button>`;
+}
+function moveDeck(step) {
+  deckIndex += step;
+  displayDeck();
+  if ($("mode-recite").getBoundingClientRect().top < 0) $("mode-recite").scrollIntoView({block:"start"});
+}
+// 按当题显示的考点归类，旧记录只保留历史统计，不反推具体漏项。
+function collectMisses(it, start, labels, checks) {
+  const work = byDeckId.get("work-"+it.opera);
+  const c = it.id==="q106" && (start??0)<124 ? byDeckId.get("q106a")
+    : deckCards.find(c=>c.clip?.piece===it.piece && c.id!=="q106a");
+  if (!c || !work) return;
+  function mark(card, key) {
+    if (!card.fields[key]) return;
+    const r = deckState(card);
+    if (!r.miss.includes(key)) r.miss.push(key);
+    r.streak=0;
+    deckRecords[card.id]=r;
+  }
+  labels.forEach((label,i)=>{
+    if (checks[i]) return;
+    if (/国籍|作曲家/.test(label)) mark(work,"author");
+    if (/生卒年/.test(label)) mark(work,"facts");
+    if (/指挥|版本|剧院/.test(label)) mark(work,"version");
+    if (/演员|饰演|人物|角色|演唱者|演唱群体|演唱团体|演唱人|两位新人|诗人|歌词作者|扮演身份|表演者身份/.test(label)) {
+      mark(c,"role");
+      if (/演员|饰演|演唱者/.test(label) && !c.fields.role) mark(work,"cast");
+    }
+    if (/幕|乐章|位置|段落与形式/.test(label)) mark(c,"place");
+    if (/形式|曲式|声部|主奏|乐器|配器/.test(label)) mark(c,"form");
+    if (/情景|情绪|主题发展|描写|风情|爱情观|原因|缘起|内容|节奏|思念|经历|表现|场合|场面|军民|戏剧气氛|爱情条件|来信|愿望|含义|祝福|信念|商议|器乐化|写信|手法|旋律来源|地点|盼望|作用|音乐特点|主题思想|乐句特点|调式|调性|器乐段落/.test(label)) mark(c,"scene");
+  });
+}
+
+function gradeDeck(missed) {
+  const card = deckQueue[deckIndex], r = deckState(card);
+  const keys = deckKeys(card);
+  r.miss = [...r.miss.filter(k=>!keys.includes(k)), ...missed];
+  if (missed.length) r.streak = 0;
+  else if (deckMode==="course") r.streak = Math.min(2,r.streak+1);
+  deckRecords[card.id] = r;
+  saveStats();
+  if (deckMode === "miss" && !r.miss.length) {
+    deckQueue.splice(deckIndex,1);
+    displayDeck();
+    if ($("mode-recite").getBoundingClientRect().top<0) $("mode-recite").scrollIntoView({block:"start"});
+  } else moveDeck(1);
+}
+$("mode-recite").addEventListener("click",e=>{
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset, c = deckQueue[deckIndex];
+  if (d.route) return switchMode(d.route);
+  if (d.learn) {
+    if (d.learn === "miss" || (d.learn==="topic" && deckMode !== "topic")) deckScope = "全部作品";
+    if (d.learn==="course" && deckMode!=="course") deckScope = c?.op || "长征";
+    deckMode = d.learn;
+    return setDeck();
+  }
+  if (d.goto || d.nextwork) {
+    deckMode = "course";
+    deckScope = d.nextwork || byDeckId.get(d.goto).op;
+    $("deckIndex").open = false;
+    setDeck(d.goto);
+    return $("mode-recite").scrollIntoView({block:"start"});
+  }
+  if (d.drill) { deckTopic = d.drill; return setDeck(); }
+  if (!c) return;
+  if (d.step) return moveDeck(Number(d.step));
+  if (b.id==="deckReveal") {
+    deckRecords[c.id] = {...deckState(c),seen:true};
+    saveStats();
+    deckShown = true;
+    deckProgress();
+    return renderDeckAnswer();
+  }
+  if (d.missed) {
+    const on = b.getAttribute("aria-pressed")!=="true";
+    b.setAttribute("aria-pressed",String(on));
+    b.querySelector("span").textContent = on?"已标漏项":"标为漏项";
+    $("deckGrade").textContent = $("deckFields").querySelector('[aria-pressed=true]') ? "保存漏项 · 下一张" : "独立背全 · 下一张";
+  }
+  if (b.id==="deckAllMiss") gradeDeck(deckKeys(c));
+  if (b.id==="deckGrade") gradeDeck([...$("deckFields").querySelectorAll("[aria-pressed=true]")].map(btn=>btn.dataset.missed));
+});
+$("mode-recite").addEventListener("change",e=>{
+  if (e.target.id==="deckWork") { deckScope=e.target.value; setDeck(); }
+  if (e.target.id==="deckJump") { deckIndex=Number(e.target.value); displayDeck(); }
+});
+function initDeck() {
+  const scopes = ["全部作品","三部精读",...deckWorks];
+  scopes.forEach(op=>$("deckWork").add(new Option(op,op)));
+  try {
+    const pref = JSON.parse(localStorage.getItem(deckUiKey));
+    if (pref && scopes.includes(pref.scope) && Object.hasOwn(deckModes,pref.mode)) {
+      deckMode=pref.mode; deckScope=pref.scope; deckTopic=pref.topic; deckCursor=pref.id;
+    }
+  } catch {}
+  setDeck(deckCursor);
+}
+
+loadStats();
+
 // 根据 URL hash 自动定位模式（如手机扫码进 #listen）
 function applyHash() {
   const raw = location.hash.replace(/^#/, "");
-  if (!raw) return;
+  if (!raw) return switchMode("recite",null,false);
   const [m, slug] = raw.split("=");
-  if (MODES.includes(m)) switchMode(m, slug, false);
+  switchMode(MODES.includes(m) ? m : "recite", slug, false);
 }
 window.addEventListener("hashchange", applyHash);
 
+initDeck();
 initRecall();
 loadPracticePrefs(); initPracticePrefs(); loadListenPrefs();
 $("listenOrder").textContent = ORDER_MODES[listenOrderIdx].label;
