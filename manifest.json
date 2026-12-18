@@ -1,7 +1,7 @@
 {
-  "name": "中外歌剧视频听辨",
+  "name": "中外歌剧视频默写",
   "short_name": "歌剧听辨",
-  "description": "作业视频自测、视频连播、考点简谱与模拟考试",
+  "description": "逐曲速记、作业视频默写与模拟考试",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#faf8f5",

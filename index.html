@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238a2b2b'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' fill='%23fff'%3E%E2%99%AB%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>视频听辨自测｜中外歌剧赏析</title>
+<title>视频默写｜中外歌剧赏析</title>
 <script>
 try {
   const t = localStorage.getItem("opera-quiz-theme");
@@ -136,13 +136,16 @@ try {
   .rubric { background:var(--soft); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-top:12px; }
   .rubric-checks { display:flex; flex-wrap:wrap; gap:8px 12px; margin:8px 0; }
   .rubric-checks label { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:14px; }
-  .rubric-checks label:has(input:not(:checked)) { border-color:var(--bad); color:var(--bad); background:var(--bad-soft); }
+  .rubric-checks label:has(input:checked) { border-color:var(--ok); color:var(--ok); }
+  .rubric-checks label:has(input:disabled:not(:checked)) { border-color:var(--bad); color:var(--bad); background:var(--bad-soft); }
+  #mine, #examAns { min-height:132px; line-height:1.65; }
+  #writeNow:not(:disabled), #examWrite:not(:disabled), #show:not(:disabled) { color:var(--acc); border-color:var(--acc); }
   .miss-bar { display:flex; flex-wrap:wrap; gap:6px 10px; font-size:13px; color:var(--mute); margin-top:6px; }
 
   .recall { margin:10px 0; border:1px solid var(--line); background:var(--card); border-radius:12px; overflow:hidden; }
   .recall .recall-answer { padding:12px 14px; margin:0; background:var(--acc-soft); line-height:1.8; }
   .recall-answer b { color:var(--acc); }
-  .recall dl { display:grid; grid-template-columns:3.4em 1fr; gap:7px 10px; margin:12px 14px; font-size:15px; }
+  .recall dl { display:grid; grid-template-columns:4.1em 1fr; gap:7px 10px; margin:12px 14px; font-size:15px; }
   .recall dt { color:var(--acc); font-weight:600; }
   .recall dd { margin:0; }
   .recall .stats { padding:7px 14px; border-top:1px solid var(--line); font-size:12px; }
@@ -284,19 +287,19 @@ try {
 <main>
   <header class="topbar">
     <div>
-      <h1>中外歌剧视频听辨</h1>
-      <p class="sub">看本学期作业视频，辨认作品、音乐段落和舞台情景。</p>
+      <h1>中外歌剧视频默写</h1>
+      <p class="sub">先用速记卡背全剧资料，再看视频默写每一段，最后做 16 题模考。</p>
     </div>
     <button type="button" class="theme-btn" id="themeBtn" aria-label="切换夜间模式">夜间</button>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="复习模式">
-    <button type="button" class="tab active" id="tab-practice" role="tab" aria-selected="true" aria-controls="mode-practice" tabindex="0" data-mode="practice">视频自测</button>
-    <button type="button" class="tab" id="tab-listen" role="tab" aria-selected="false" aria-controls="mode-listen" tabindex="-1" data-mode="listen">视频连播</button>
     <button type="button" class="tab" id="tab-study" role="tab" aria-selected="false" aria-controls="mode-study" tabindex="-1" data-mode="study">速记卡</button>
+    <button type="button" class="tab active" id="tab-practice" role="tab" aria-selected="true" aria-controls="mode-practice" tabindex="0" data-mode="practice">视频默写</button>
+    <button type="button" class="tab" id="tab-exam" role="tab" aria-selected="false" aria-controls="mode-exam" tabindex="-1" data-mode="exam">模拟考试</button>
+    <button type="button" class="tab" id="tab-listen" role="tab" aria-selected="false" aria-controls="mode-listen" tabindex="-1" data-mode="listen">视频连播</button>
     <button type="button" class="tab" id="tab-compare" role="tab" aria-selected="false" aria-controls="mode-compare" tabindex="-1" data-mode="compare">易混对比</button>
     <button type="button" class="tab" id="tab-lyrics" role="tab" aria-selected="false" aria-controls="mode-lyrics" tabindex="-1" data-mode="lyrics">歌词默写</button>
-    <button type="button" class="tab" id="tab-exam" role="tab" aria-selected="false" aria-controls="mode-exam" tabindex="-1" data-mode="exam">模拟考试</button>
   </nav>
 
   <p class="err hidden" role="alert" id="err"></p>
@@ -347,36 +350,37 @@ try {
     </div>
   </details>
 
-  <!-- 模式一：视频自测 -->
+  <!-- 模式一：视频默写 -->
   <section class="card" id="mode-practice" role="tabpanel" aria-labelledby="tab-practice" aria-hidden="false" tabindex="0">
     <div class="q">
-      <span id="qno" role="status" aria-live="polite">点「开始自测」抽题，先看画面、听音乐，再作答。</span>
+      <span id="qno" role="status" aria-live="polite">看一段作业视频，画面收起后，凭记忆写出完整答案。</span>
       <span id="qBadge"></span>
       <span id="practiceLoad" class="tag warn hidden" role="status">缓冲中…</span>
     </div>
     <div class="controls" style="margin-top:8px">
       <label class="pill-toggle" title="随机从中段主题或高潮切入，播 12 秒"><input type="checkbox" id="hardListen">高难片段 · 中段 12 秒</label>
-      <label class="pill-toggle" title="隐藏输入框，适合手机单手或睡前纯口答"><input type="checkbox" id="oralMode">仅口答（不写字）</label>
+      <label class="pill-toggle" title="用纸笔或口答时隐藏输入框"><input type="checkbox" id="oralMode">纸笔默写 / 口答</label>
     </div>
     <div class="big" id="clock">--:--</div>
     <div class="bar"><i id="prog"></i></div>
     <div class="controls">
-      <button type="button" class="primary" id="next"><span id="nextLabel">开始自测</span> <span class="k">N</span></button>
+      <button type="button" class="primary" id="next"><span id="nextLabel">开始练习</span> <span class="k">N</span></button>
       <button type="button" id="replay" disabled>重播 <span class="k">R</span></button>
       <button type="button" id="more" disabled>+15 秒</button>
       <button type="button" id="pauseBtn" disabled>暂停 / 继续 <span class="k">Space</span></button>
-      <button type="button" id="show" disabled>看答案 <span class="k">A</span></button>
+      <button type="button" id="writeNow" disabled>收起画面，开始默写</button>
     </div>
+    <p class="stats" id="writeHint" style="margin:12px 0 6px">先写国籍、作曲家、生卒年和作品名，再写幕次、曲名、形式、人物与情景。最后补上这版的指挥和演员。</p>
     <div id="mineWrap">
-      <p class="stats" style="margin:12px 0 6px">每题先写<b>作曲家国籍、姓名和作品名</b>。结合画面和音乐，辨认段落、情景或演唱形式。问到版本、指挥或演员时再补充。</p>
-      <textarea id="mine" placeholder="哪国作曲家的哪部作品？这是哪一段？画面和音乐表现了什么？"></textarea>
+      <textarea id="mine" aria-label="我的默写" placeholder="把答案写成一段完整的话…" disabled></textarea>
     </div>
+    <div class="controls"><button type="button" id="show" disabled>核对速记卡 <span class="k">A</span></button></div>
     <div class="ans hidden" id="ans"></div>
     <div class="rubric hidden" id="rubric">
-      <div class="stats"><b>4 点自评</b>（取消勾选漏答项<span class="kbd-hint">；快捷键 <span class="k">1</span>–<span class="k">4</span> 切换，<span class="k">Enter</span> 提交，<span class="k">0</span> 全错</span>）：</div>
+      <div class="stats"><b>只勾独立写全的项</b>，漏写或看答案后才想起的留空。<span class="kbd-hint">数字 1–6 切换，Enter 提交，0 全漏。</span></div>
       <div class="rubric-checks" id="rubricChecks"></div>
       <div class="controls" style="margin-top:8px">
-        <button type="button" class="ok" id="submitGrade">提交评分（4 / 4 分）</button>
+        <button type="button" class="ok" id="submitGrade">记录默写</button>
         <button type="button" class="bad" id="allWrong">全未答出</button>
         <button type="button" id="nextAfterGrade">下一题 →</button>
         <label class="stats" style="margin-left:auto"><input type="checkbox" id="autoNext"> 评完自动下一题</label>
@@ -576,7 +580,7 @@ try {
     <div id="exam-setup">
       <h2>模拟考试（16 题）</h2>
       <p class="stats" style="margin:0 0 10px"><b>14 道作业视频 ＋ 2 道钢琴</b>，同一曲目只考一次。《长征》《茶花女》《卡门》合计至少 9 道。</p>
-      <p class="stats" style="margin:0 0 10px">每题先写作曲家国籍、姓名和作品名，再结合画面和音乐辨认段落、情景或演唱形式。版本、指挥和演员按题目要求补充。</p>
+      <p class="stats" style="margin:0 0 10px">片段结束后自动收起画面，逐题默写，交卷后统一核对。钢琴题写出旋律在原作中的出处和音乐特点。</p>
       <div class="controls">
         <button type="button" class="primary" id="startExam">开始模拟考试</button>
       </div>
@@ -595,12 +599,13 @@ try {
         <button type="button" class="primary" id="examReplay">播放 / 重播</button>
         <button type="button" id="examMore">+15 秒</button>
         <button type="button" id="examPause">暂停 / 继续</button>
+        <button type="button" id="examWrite" disabled>收起画面，开始默写</button>
         <button type="button" id="examPrev">上一题</button>
         <button type="button" id="examNext">下一题</button>
         <button type="button" class="ok" id="examFinish">交卷对答案</button>
       </div>
-      <p class="stats" style="margin:12px 0 6px">本题作答（切换题目自动暂存；不会的题可以留空直接交卷）：</p>
-      <textarea id="examAns" placeholder="国籍、作曲家、《作品名》，再写音乐段落和相关情景…"></textarea>
+      <p class="stats" style="margin:12px 0 6px">默写完整答案，切题自动暂存。</p>
+      <textarea id="examAns" aria-label="模考默写" placeholder="凭记忆写出完整答案…"></textarea>
     </div>
 
     <div id="exam-review" class="hidden">
@@ -631,7 +636,7 @@ try {
           <button type="button" id="stopPreview" class="sm" disabled>停止播放</button>
         </div>
         <div class="records-scroll"><table>
-          <thead><tr><th>作品</th><th>曲目</th><th>均分 / 次数</th><th>薄弱项</th><th>快速播放</th></tr></thead>
+          <thead><tr><th>作品</th><th>曲目</th><th>完整度 / 次数</th><th>薄弱项</th><th>快速播放</th></tr></thead>
           <tbody id="list"></tbody>
         </table></div>
       </div>
@@ -795,7 +800,22 @@ const WORK_PICTURES = {
   "贝利尼": [["生平与代表作", "听辨练习音频/考点图谱/贝利尼_资料图7_生平与代表作.jpg"]]
 };
 const {works: CARD_WORKS, cards: CARDS} = {"works": {"长征": {"intro": "中国作曲家印青的歌剧《长征》", "version": "国家大剧院歌剧电影版，吕嘉指挥。", "facts": "印青作曲，邹静之编剧。歌剧于 2016 年 7 月 1 日在国家大剧院首演。", "castSource": "https://static.chncpa.org/product-1066605.html"}, "茶花女": {"intro": "意大利作曲家威尔第的歌剧《茶花女》", "version": "1994 年英国皇家歌剧院（考文特花园）版，索尔蒂指挥，女高音乔治·乌饰薇奥列塔。", "facts": "威尔第（1813—1901）。1853 年在威尼斯凤凰剧院首演。老阿芒是阿尔弗莱德的父亲。"}, "卡门": {"intro": "法国作曲家比才的歌剧《卡门》", "version": "1987 年美国纽约大都会歌剧院版，詹姆斯·列文指挥。西班牙男高音卡雷拉斯饰唐·何塞，美国歌唱家雷米饰艾斯卡密尤。", "facts": "比才（1838—1875）。取材于梅里美同名小说，1875 年 3 月 3 日在巴黎喜歌剧院首演。"}, "费加罗的婚礼": {"intro": "奥地利作曲家莫扎特的歌剧《费加罗的婚礼》", "version": "1976 年歌剧电影，卡尔·伯姆指挥维也纳爱乐乐团。普赖（德国）饰费加罗，特·卡娜娃（新西兰）饰伯爵夫人，弗雷妮（意大利）饰苏珊娜。", "facts": "莫扎特（1756—1791）。四幕喜歌剧，1786 年 5 月 1 日在维也纳首演，莫扎特亲自指挥。"}, "第九交响曲": {"intro": "德国作曲家贝多芬的《第九交响曲》", "version": "", "facts": "贝多芬（1770—1827）。这是交响曲的第四乐章，作答写乐章和主题。"}, "塞维利亚的理发师": {"intro": "意大利作曲家罗西尼的歌剧《塞维利亚的理发师》", "version": "2011 年国家大剧院版，洛林·马泽尔指挥。廖昌永（中国）饰费加罗，田浩江（美籍华裔）饰巴西里奥。", "facts": "罗西尼（1792—1868）。两幕喜歌剧，取材于博马舍同名话剧，1816 年在罗马阿根廷剧院首演。"}, "威廉·退尔": {"intro": "意大利作曲家罗西尼的歌剧《威廉·退尔》", "version": "音乐会版由卡拉扬指挥，另有电影配乐版。", "facts": "罗西尼（1792—1868）。作业片名也写“轻骑兵进行曲”，答题写序曲第四部分《骑兵进行曲》。"}, "爱之甘醇": {"intro": "意大利作曲家多尼采蒂的喜歌剧《爱之甘醇》", "version": "意大利男高音帕瓦罗蒂饰内莫里诺。", "facts": "多尼采蒂（1797—1848），意大利美声歌剧代表作曲家。全剧共两幕，剧名也译《爱的甘醇》《爱情灵药》。"}, "罗恩格林": {"intro": "德国作曲家瓦格纳的歌剧《罗恩格林》", "version": "德国德累斯顿森帕歌剧院版，蒂勒曼指挥，歌剧院合唱团演唱。", "facts": "瓦格纳（1813—1883）。1850 年 8 月 28 日在魏玛首演，李斯特指挥。"}, "漂泊的荷兰人": {"intro": "德国作曲家瓦格纳的歌剧《漂泊的荷兰人》", "version": "中国国家大剧院合唱团演唱。", "facts": "瓦格纳（1813—1883）。1843 年 1 月 2 日在德累斯顿首演。"}, "蝴蝶夫人": {"intro": "意大利作曲家普契尼的歌剧《蝴蝶夫人》", "version": "1974 年歌剧电影，卡拉扬指挥维也纳爱乐乐团。弗雷妮（意大利）饰乔乔桑，多明哥（西班牙）饰平克顿。", "facts": "普契尼（1858—1924）。1904 年 2 月 17 日在米兰斯卡拉歌剧院首演，同年 5 月修改版在布雷西亚上演。"}, "图兰朵": {"intro": "意大利作曲家普契尼的歌剧《图兰朵》", "version": "1987 年美国纽约大都会歌剧院版，詹姆斯·列文指挥。西班牙男高音多明哥饰卡拉夫。", "facts": "普契尼（1858—1924）。1926 年在米兰斯卡拉歌剧院首演，托斯卡尼尼指挥。"}}, "cards": {"长征::序曲": {"source": "长征第一次作业", "answer": "序曲由管弦乐队演奏。号角声引出奔腾如激流的第一主题，短句一问一答，并用倒影发展动机。第二主题转为坚定的进行曲，预先奏出第一幕男声合唱《神圣的自由谁敢来侵犯》的主旋律。", "cue": "先听号角和起伏的短句。听到熟悉的进行曲时，管弦乐是序曲，男声唱出誓言才是第一幕合唱。", "piano": "C 大调。听号角式起句和稳健的进行曲步伐，再对照第一幕男声合唱。", "credits": {"演奏": "国家大剧院管弦乐团演奏。"}}, "长征::神圣的自由": {"source": "长征第一次作业", "answer": "第一幕瑞金，男声合唱《神圣的自由谁敢来侵犯》。小号像集结的号令，红军战士在战略转移前唱出誓死保卫苏维埃的决心。四四拍进行曲坚定有力，主旋律已在序曲第二主题中出现。", "cue": "前两句同头变尾，附点节奏突出。背写从“神圣的自由谁敢来侵犯，神圣的土地谁敢来损害”起。", "piano": "简谱 1=C，起句 1 1·2 3 1，第二句同头变尾。注意第一拍和附点。", "credits": {"合唱": "红军战士，由国家大剧院合唱团男声声部演唱。"}}, "长征::我不知道该说些什么": {"source": "长征第一次作业", "answer": "第一幕瑞金，彭政委与洪医生的男女声二重唱《我不知道该说些什么》。部队接到撤离命令，彭政委要率队转移，妻子洪医生主动留下照顾伤员。夫妻也是战友，临别时千言万语却无从说起。", "cue": "一男一女相对而唱。第五幕草地上彭政委思念妻子、第六幕洪医生写血书时，分别是独唱。", "credits": {"饰演者": "彭政委由阎维文饰演，洪医生（片头作洪大夫）由王喆饰演。"}}, "长征::这里是热闹的集市": {"source": "长征第二次作业", "answer": "第三幕遵义，男声合唱《这里是热闹的集市》。清晨集市开张，商贩招呼客人、报出价钱，红军战士拿光洋购物。百姓称赞红军买卖公平，热闹的市井生活写出了军民关系。", "cue": "先找此起彼伏的叫卖声和报菜价的歌词，区别于第一幕整齐的誓师合唱。", "credits": {"合唱": "集市上的百姓和红军战士，由国家大剧院合唱团男声声部演唱。"}}, "长征::三月桃花心中开": {"source": "长征第二次作业", "answer": "第三幕遵义，女声独唱加混声合唱《三月桃花心中开》。红军男女战士比赛写标语、拉歌，竹笛引出民歌风格的旋律。女红军万霞唱起家乡和亲人，众人随声应和，合唱把情绪推向高潮。第六幕改由女声合唱再现。", "cue": "听竹笛和五声性旋律。第三幕看万霞领唱，第六幕看彭政委得知妻子牺牲后的背影。背写从“正月阳雀飞上崖”起。", "piano": "简谱 1=F，低音 6 6 起，接 1 2 2 1，再落回低音 6。", "credits": {"饰演者": "龚爽饰女红军万霞，先独唱，随后国家大剧院合唱团以混声合唱应和。"}}, "长征::波涛": {"source": "长征第二次作业", "answer": "第四幕泸定桥，男声四部合唱《波涛》。红军夺取泸定桥后，战士们面对脚下奔腾的大渡河放声歌唱。大小调交替，层层推进的男声写出战胜天险的豪迈气概。", "cue": "桥、激流、胜利后的男声合唱。抓住“波涛啊，你在我们的脚下”。", "credits": {"合唱": "红军战士，由国家大剧院合唱团男声声部作四部合唱。"}}, "长征::打支山歌过横排与我的爱人": {"source": "微信作业 01", "answer": "第五幕第二场过草地，平伢子和两位战友先以男声三重唱唱起江西山歌《打支山歌过横排》，引出彭政委的咏叹调《我的爱人，你可听见》。他思念妻子兼战友洪医生，“笑看大地换人间”唱出坚定的革命信念。", "cue": "作业原片前约两分钟是山歌三重唱。约 02:04 彭政委唱出“多么亲切的乡音”，约 02:57 唱到“我的爱人，你可听见”。按截取的部分写角色和演员。", "credits": {"三重唱": "《打支山歌过横排》由平伢子（王宏伟饰）和两位战友演唱。", "咏叹调": "《我的爱人，你可听见》由彭政委（阎维文饰）演唱。"}}, "长征::走不动了": {"source": "微信作业 01", "answer": "第五幕第二场过草地，平伢子的咏叹调《走不动了》。他试尝多种野菜，中毒掉队，陷入沼泽。弥留之际仿佛看见新中国诞生，托战友代自己向新中国致敬，随后牺牲。", "cue": "平伢子会再次唱出山歌旋律。看他是否独自落在沼泽里、向新中国致敬，区别于先前与战友的三重唱。", "credits": {"饰演者": "王宏伟饰平伢子，男高音独唱。"}}, "长征::爱人我最亲爱的人": {"source": "微信作业 01", "answer": "第六幕，洪医生的女声咏叹调《爱人，我最亲爱的人》。她留守瑞金照顾伤员，被捕后饱受折磨，临刑前咬破手指给彭政委写血书。舞台用“还魂”手法再现她对丈夫、女儿的眷恋和对革命理想的坚守。", "cue": "女声唱出血书中的告别，写信人是洪医生。第五幕过草地时男声思念妻子的是彭政委。", "credits": {"饰演者": "王喆饰洪医生（片头作洪大夫），女高音独唱。"}}, "茶花女::序曲": {"source": "微信作业 02", "answer": "管弦乐序曲先呈示悲剧主题，再呈示爱情主题。高音弦乐轻弱、单薄，暗示薇奥列塔的病弱和悲剧命运。随后旋律舒展、热烈，表现她对美好爱情的渴望。", "cue": "听先后次序。若只截一个主题，直接点出主题名和它描写的内容。"}, "茶花女::序曲·悲剧主题": {"source": "微信作业 02、04", "answer": "序曲开头的悲剧主题。高音弦乐以轻弱、纤细的音响描写薇奥列塔的病弱，预示她的悲剧命运。第三幕幕间曲在病房场景之前再现这一主题。", "cue": "钢琴上听轻、慢、断续的乐句。若听到旋律继续展开、小调转大调并渐弱，注意第三幕幕间曲。", "piano": "b 小调。先听稀疏的高音和声，再抓半音下行和短暂的停顿。"}, "茶花女::序曲·爱情主题": {"source": "微信作业 02", "answer": "序曲中继悲剧主题之后出现的爱情主题。舒展、抒情的旋律表现薇奥列塔对爱情的渴望。按课堂讲解，第一幕《有一天，幸福的一天》中阿尔弗莱德表白时也唱出爱情的主题。", "cue": "长音后逐级下行，乐句连贯。作业另要求唱出爱情主题八小节的音名。", "piano": "课堂实弹用 E 大调，跟唱谱 1=A。高音 do 延长，再唱 si、la、sol、fa、re。"}, "茶花女::饮酒歌": {"source": "微信作业 02", "answer": "第一幕《饮酒歌》，男女声二重唱加混声合唱。薇奥列塔大病初愈，在巴黎家中举行盛宴。阿尔弗莱德与薇奥列塔先后举杯领唱，宾客应和。三八拍使音乐轻快、热烈。", "cue": "画面中宾客举杯，听男女领唱后众人齐声加入。只写二重唱会漏掉混声合唱。"}, "茶花女::有一天幸福的一天": {"source": "微信作业 02", "answer": "第一幕男女声二重唱《有一天，幸福的一天》。宾客们去跳舞，大厅里只剩阿尔弗莱德和薇奥列塔。阿尔弗莱德倾诉爱慕，唱出爱情的主题，两人逐渐靠近。", "cue": "同一场宴会，众人举杯是《饮酒歌》，宾客离场后两人独处才是这首二重唱。"}, "茶花女::你在普罗文察地方": {"source": "微信作业 03", "answer": "第二幕第一场，阿尔弗莱德的父亲老阿芒唱男中音咏叹调《你在普罗文察地方》，劝儿子回到故乡。装饰音突出意大利风格，大小调交替表现复杂心情，摇篮曲般的伴奏唤起温暖、安宁的故乡印象。", "cue": "看父亲劝儿子，听温厚男中音和摇曳的伴奏。与第三幕男女二重唱的摇篮曲节奏分开。"}, "茶花女::吉普赛女郎之歌": {"source": "微信作业 03", "answer": "第二幕第二场，弗洛拉家的化装舞会，女声合唱《吉普赛女郎之歌》。女宾客扮作吉普赛女郎，边唱边舞，为来宾占卜，曲调活泼俏皮。这是舞会中的“戏中戏”。", "cue": "巴黎舞会、成群女宾、看手相。与《卡门》中女主角自己的咏叹调区分。"}, "茶花女::西班牙斗牛士之歌": {"source": "微信作业 03", "answer": "第二幕第二场《西班牙斗牛士之歌》，男声合唱加混声合唱。弗洛拉舞会上，男宾客假扮马德里斗牛士，讲述比开罗为赢得姑娘的爱情要在一天内斗倒五头牛的故事。混声合唱把这出“戏中戏”推向高潮。", "cue": "一群男宾讲故事，接混声合唱。《卡门》第二幕则由斗牛士本人以男中音领唱。"}, "茶花女::三幕幕间曲": {"source": "微信作业 04", "answer": "第三幕幕间曲，由管弦乐队再现序曲的悲剧主题，引向薇奥列塔的病房。旋律从小调转向大调，仿佛盼望她的病还能好转，最后在逐步减弱中结束。", "cue": "悲剧主题再现、短暂希望、渐弱收束。与序曲随后转出爱情主题的走向不同。", "piano": "跟序曲开头共享悲剧材料。短片段若只有同一主题，可先答“悲剧主题”并交代两处出处。"}, "茶花女::永别了": {"source": "微信作业 04", "answer": "第三幕，薇奥列塔的女高音咏叹调《永别了》。她已病入膏肓，一再读着早已背熟的老阿芒来信，想从信中找到活下去的希望，最终意识到时日无多，唱出向人生的告别。", "cue": "病房、独自读信、女高音独唱。写信的是老阿芒，读信并唱歌的是薇奥列塔。"}, "茶花女::让我们离开巴黎": {"source": "微信作业 04", "answer": "第三幕核心男女声二重唱《让我们离开巴黎》。病床上的薇奥列塔与久别的阿尔弗莱德重逢，相拥着憧憬离开巴黎后的生活。旋律安静优美，节奏像摇篮曲，薇奥列塔倒在爱人怀中。", "cue": "病房重逢与第一幕宴会后的初次表白，同为二重唱，情景不同。"}, "卡门::序曲": {"source": "微信作业 05", "answer": "管弦乐序曲先写斗牛场外的欢腾景象，再引出斗牛士艾斯卡密尤的英雄主题，末尾转入预示卡门爱情悲剧的悲剧主题。欢腾主题反复出现三次，形成回旋曲式的特点。", "cue": "全乐队快速强奏、镲声是欢腾主题。昂扬的进行曲旋律是斗牛士主题。结尾低沉紧张、下行模进是悲剧主题。"}, "卡门::序曲·悲剧主题": {"source": "微信作业 05、06", "answer": "序曲末尾的悲剧主题，又称命运动机。旋律中突出的增二度与下行模进带来不安，预示卡门与唐·何塞的爱情悲剧。第二幕《花之歌》前奏由英国管再奏这一主题。", "cue": "钢琴低音重击，旋律按“半音、增二度、半音”下行，一组比一组低。与哈巴涅拉连续半音下行的舞步感区别开。", "piano": "低音 D 的重击与上方的下行旋律交替出现。"}, "卡门::跟着士兵来换岗": {"source": "微信作业 05", "answer": "第一幕童声合唱《跟着士兵来换岗》。塞维利亚街头，龙骑兵换岗，孩子们扮成士兵走在队伍前面，旋律模仿军号滴答的声音，表现孩子们的活泼可爱。", "cue": "听清亮的童声、整齐的步伐和模仿军号的短句。第四幕《大进行曲》还会有成年男女声部加入。"}, "卡门::哈巴涅拉": {"source": "微信作业 05", "answer": "第一幕女中音咏叹调《爱情像一只自由的鸟》，又称《哈巴涅拉舞曲》。烟厂门前，卡门以自由的鸟比喻不受束缚的爱情。西班牙风格的舞蹈节奏富有张力，表现她对自由、美好爱情的渴望和追求。", "cue": "开头同音反复，接着连续半音下行。低音按“长、短、均、均”反复，呈现二拍子的舞步感。原片中卡门独唱，众人应和。", "piano": "按作业视频旋律编配。第一遍听右手，第二遍听低音伴奏。只给钢琴时，仍要能答出原曲是卡门的女中音咏叹调。"}, "卡门::序曲·斗牛士主题": {"source": "微信作业 05、06", "answer": "斗牛士艾斯卡密尤的主题在序曲中先现，第二幕男中音咏叹调《斗牛士之歌》的副部又唱出这一旋律。进行曲的步伐和装饰音表现斗牛士的英勇、机敏与必胜信心。", "cue": "钢琴听昂扬的附点、休止和装饰音。只给旋律时写主题与两处出处。有酒馆和男中音时定位第二幕。", "piano": "课堂实弹用 D 调，跟唱谱 1=C。起句 5 6·5 3 0 3，对应“斗牛勇士快准备”。"}, "卡门::二幕幕间曲": {"source": "微信作业 06", "answer": "第二幕幕间曲。大管主奏，旋律来自一首古老民歌，略带诙谐，清晰流畅。弦乐逐渐加入，推动音乐发展，也让观众从第一幕末尾的紧张中缓和下来。", "cue": "先听低声部大管的俏皮旋律。第三幕是长笛配竖琴，第四幕是双簧管配拨弦与铃鼓。"}, "卡门::斗牛士之歌": {"source": "微信作业 06、期末答卷第二题", "answer": "第二幕《斗牛士之歌》，又名《斗牛士叙事曲》，男中音咏叹调加混声合唱。艾斯卡密尤在小酒馆讲述斗牛场上的惊险场面，祝福胜利、呼唤爱情。进行曲速度和西班牙节奏突出英雄气概，装饰音表现机敏果敢。", "cue": "小酒馆、斗牛士本人领唱、众人应和。副部主题已在序曲中出现，老师要求会背会唱。"}, "卡门::五重唱": {"source": "微信作业 06", "answer": "第二幕五重唱《我们要去做一件事情》。小酒馆是走私犯的据点，两名走私犯要做一笔大买卖，请卡门和两位女伴帮忙。五个声部快速交错、衔接紧密，体现声乐写作的“器乐化”。", "cue": "两男三女像接力一样交替唱，节奏密集，声部又会重叠。五名角色各唱自己的声部。"}, "卡门::花之歌": {"source": "微信作业 06", "answer": "第二幕唐·何塞的男高音咏叹调《花之歌》。他向卡门诉说为她入狱、在狱中睹花思人的经历，最后表白爱意。前奏由英国管奏出悲剧主题，旋律逐渐推向高潮，结尾用高声区弱音收束。", "cue": "男高音、手中的花、狱中回忆。结尾音高很高，音量却收弱。赏析版由西班牙男高音卡雷拉斯演唱。"}, "卡门::三幕幕间曲": {"source": "微信作业 07", "answer": "第三幕幕间曲。长笛主奏，竖琴以流动的分解和弦伴奏。单簧管重复旋律，添了忧郁，弦乐加入后从小调走向大调，透出希望。乐曲在叹息般的渐弱中结束。", "cue": "听长笛上方的长线条和下方竖琴的流水声，再抓单簧管接奏。与第四幕铃鼓的鲜明节奏区分。"}, "卡门::四幕幕间曲": {"source": "微信作业 07、期末答卷第一题", "answer": "第四幕幕间曲。音乐采用西班牙阿拉贡舞曲节奏，三八拍，双簧管奏出甜美悠长的旋律，装饰音增添灵动感，弦乐拨奏和铃鼓敲击共同描绘西班牙风情。主题多次返回，采用回旋曲式的写法。", "cue": "双簧管、拨弦、铃鼓三者一起记。舞曲名称写“阿拉贡舞曲”，第一幕卡门独唱才是哈巴涅拉。"}, "卡门::大进行曲": {"source": "微信作业 07、期末答卷第二题", "answer": "第四幕混声合唱《大进行曲》。斗牛场外，群众簇拥着斗牛士艾斯卡密尤入场。童声、男声、女声与混声合唱相继出现，人们呼喊英雄的名字，使这首仪式感强烈的合唱达到高潮。", "cue": "看斗牛场外的入场队伍，听各类人声轮番加入。序曲的欢腾场面只有乐队，第二幕酒馆里有男中音独唱。"}, "费加罗的婚礼::序曲": {"source": "微信作业 08", "answer": "序曲，由管弦乐队演奏。它属于无标题序曲，承袭古典奏鸣曲式传统，快速轻巧的乐句表现坚毅、机敏、乐观、明快的性格，概括全剧喜剧气氛及对贵族社会的嘲讽。", "cue": "弦乐和大管飞快、轻声起步，乐队突然明亮地应答。听见角色唱歌就已经进入正剧。"}, "费加罗的婚礼::现在你再不要去做情郎": {"source": "微信作业 08、期末答卷第二题", "answer": "第一幕，费加罗的男中音咏叹调《现在你再不要去做情郎》。他打趣即将去当兵的小侍从凯鲁比诺，叫他扔掉红绒帽、花围巾，少谈爱情，做个勇敢坚强的男子汉。军号和进行曲节奏烘托军旅气氛。", "cue": "第四拍弱起，一长一短的附点节奏。唱的是费加罗，要去当兵的是凯鲁比诺。与罗西尼笔下自夸忙碌的费加罗区分。", "piano": "C 调练习版。先数三拍，第四拍起唱，注意附点与军号般的回答。"}, "费加罗的婚礼::微风轻轻吹起的地方": {"source": "微信作业 08、期末答卷第二题", "answer": "第三幕女声二重唱《微风轻轻吹起的地方》，又称写信二重唱。伯爵夫人罗西娜口述，苏珊娜执笔，假意约伯爵幽会，准备换装揭穿他。两位女高音一问一答，逐渐交织，旋律单纯、抒情、和谐。", "cue": "桌前写信，两位女声轻柔呼应。记住夫人口述、女仆执笔、收信人是伯爵。"}, "第九交响曲::欢乐颂": {"source": "微信作业 08、课堂跟唱", "answer": "第四乐章《欢乐颂》主题。欢乐主题由乐队奏出并不断发展，随后加入独唱、重唱与混声合唱。歌词取自德国诗人席勒的《欢乐颂》，歌颂欢乐与人类友爱。", "cue": "开头同音反复，接着逐级上行再回落。中文歌词由邓映易译配，作业简谱标 F 调，课堂跟唱和本站钢琴用 D 调。", "piano": "D 调练习版。先找 3 3 4 5，再听 5 4 3 2 的回落。"}, "塞维利亚的理发师::序曲": {"source": "微信作业 09", "answer": "管弦乐序曲是一首独立于剧情的奏鸣曲式作品，主题与正剧音乐没有直接联系。第一主题是小调，第二主题是大调。乐句一问一答，诙谐、欢乐，逻辑清楚。", "cue": "先分辨引子之后的两个主题，记住“小调在前，大调在后”。与《长征》序曲提前呈示正剧唱段的写法区分。"}, "塞维利亚的理发师::快给大忙人让路": {"source": "微信作业 09、期末答卷第二题", "answer": "第一幕，理发师费加罗的男中音花腔咏叹调《快给大忙人让路》。他自夸全城的人都需要他，模仿大家争相呼喊自己名字的声音。快速灵活的花腔表现他的忙碌、热心和乐观。", "cue": "反复听见“费加罗”，由一个人模拟许多人呼喊。这里的费加罗由廖昌永饰演。"}, "塞维利亚的理发师::造谣诽谤": {"source": "微信作业 09、期末答卷第二题", "answer": "第一幕第二场，音乐教师巴西里奥的男低音花腔咏叹调《造谣诽谤》。他向巴尔托洛讲述谣言怎样扩散。力度由弱到强，速度由慢到快，从窃窃私语发展到雷鸣电闪。", "cue": "低沉男声从耳语开始，层层渐强、加速。与费加罗一出场就忙碌自夸的男中音区别开。巴西里奥由田浩江饰演。"}, "威廉·退尔::骑兵进行曲": {"source": "微信作业 09", "answer": "序曲第四部分《骑兵进行曲》，即活泼的快板终曲。这部带标题的管弦乐序曲分四部分。嘹亮的小号引出飞驰的节奏，描绘英勇善战的场面，呼应瑞士英雄反抗哈布斯堡王朝统治的故事。", "cue": "听小号号角与疾驰的马蹄节奏。看见指挥与乐队是卡拉扬音乐会版，配电影情节的是电影配乐版。"}, "爱之甘醇::偷洒一滴泪": {"source": "微信作业 10、期末答卷第二题", "answer": "第二幕，内莫里诺的男高音咏叹调《偷洒一滴泪》。他看见阿迪娜落泪，终于相信她爱自己。全剧以喜歌剧风格为主，这一段却具有正歌剧式的深情和抒情性。", "cue": "大管引出绵长的旋律，随后男高音独唱。落泪的是阿迪娜，发现眼泪并歌唱的是内莫里诺。"}, "罗恩格林::婚礼合唱": {"source": "微信作业 10、期末答卷第二题", "answer": "第三幕《婚礼合唱》，又称《婚礼进行曲》。男女声组成混声合唱，祝福罗恩格林与艾尔莎步入新房，歌颂崇高的爱情。它常在婚礼中演唱或演奏。", "cue": "熟悉的婚礼步伐，庄重、平稳。作业片段有人声，答演唱形式时写混声合唱。"}, "漂泊的荷兰人::纺车之歌": {"source": "微信作业 10、期末答卷第二题", "answer": "第二幕女声合唱《纺车之歌》。姑娘们边纺纱边谈笑，在纺车嗡嗡的声响中等待心上人平安靠岸、回家。轻快的节奏表现富有生活气息的愉快劳动场面。", "cue": "听模仿纺车转动的重复音型和姑娘们的笑声。第三幕挪威水手唱的则是男声合唱。"}, "蝴蝶夫人::当晴朗的一天": {"source": "微信作业 10、期末答卷第二题", "answer": "第二幕，蝴蝶夫人乔乔桑的女高音咏叹调《当晴朗的一天》。婚后离别三年，平克顿杳无音讯。她向铃木描述自己想象中的重逢。她眺望海湾，仿佛看见白色军舰驶入港湾、丈夫归来。朗诵式的旋律写出她对团聚的迫切盼望和对幸福的向往。", "cue": "先像讲故事一样唱，再把想象中的重逢唱到高潮。此时丈夫还没有回来。"}, "图兰朵::今夜无人入睡": {"source": "微信作业 10", "answer": "第三幕，卡拉夫王子的男高音咏叹调《今夜无人入睡》。王子猜中公主的三个谜语，公主却拒婚。王子承诺若天亮前公主猜中他的名字，他就甘愿赴死。公主下令全城彻夜寻找答案，王子确信自己必胜。", "cue": "禁睡令是公主下的，唱歌的是王子。远处传来合唱，结尾男高音反复高唱“胜利”。"}}};
-const CRITERIA = ["作曲家与国籍", "作品名", "幕或乐章与形式", "曲名或主题"];
+const CRITERIA = ["作曲家资料", "作品与曲名", "位置与形式", "情景与情绪", "人物或音乐特点", "版本或原作资料"];
+const POINTS = CRITERIA.length;
+const blankChecks = () => Array(POINTS).fill(false);
+function criteriaFor(it) {
+  const piano = it.origin === "纯钢琴";
+  const orchestral = /::(序曲|[二三四]幕幕间曲|骑兵进行曲)/.test(it.piece);
+  const author = it.opera === "长征" ? "国籍、作曲家与编剧" : "国籍、作曲家与生卒年";
+  const version = it.opera === "第九交响曲" ? "歌词作者与出处"
+    : !CARD_WORKS[it.opera].version.includes("指挥") ? "演唱者或团体"
+    : it.id === "q116" ? "电影配乐版本" : orchestral ? "赏析版本与指挥" : "版本、指挥与相关演员";
+  return [author, piano ? "原作与主题名" : "作品与曲名",
+    orchestral ? "段落位置与形式" : it.opera === "第九交响曲" ? "乐章与演唱形式" : "幕次与演唱形式",
+    orchestral ? "表现内容与情绪" : "情景与情感",
+    piano ? "旋律或节奏特点" : orchestral ? "主奏乐器或主题发展" : "角色与声部",
+    piano && it.opera !== "第九交响曲" ? "原作背景或赏析版本" : version];
+}
 const ITEM_BY_ID = Object.fromEntries([...ITEMS, ...[{"id": "q74", "f": "听辨练习音频/q74.m4a", "opera": "长征", "origin": "课堂钢琴", "hw": true, "title": "一幕男声合唱《神圣的自由谁敢来侵犯》（课堂带唱）", "ans": "中国作曲家印青的歌剧《长征》第一幕男声合唱《神圣的自由谁敢来侵犯》，红军撤离瑞金前誓死保卫苏维埃；国家大剧院版，首演指挥吕嘉", "cue": "1=C，1 1·2 3 1 ｜ 5·4 3 4 5，进行曲", "head": true, "piece": "长征::神圣的自由", "src": "课程录播/钢琴听辨/03_长征_神圣的自由_课堂讲解与带唱.wav 1:14.0–1:50.0", "audio": {"duration": 36.011, "active": [0.0, 36.0], "cuts": {"opening": 0.0, "theme": 5.2, "peak": 13.4}}}, {"id": "q75", "f": "听辨练习音频/q75.m4a", "opera": "长征", "origin": "课堂钢琴", "hw": true, "title": "一幕男声合唱《神圣的自由谁敢来侵犯》（课堂带唱）", "ans": "中国作曲家印青的歌剧《长征》第一幕男声合唱《神圣的自由谁敢来侵犯》，红军撤离瑞金前誓死保卫苏维埃；国家大剧院版，首演指挥吕嘉", "cue": "1=C，1 1·2 3 1 ｜ 5·4 3 4 5，进行曲", "head": true, "piece": "长征::神圣的自由", "src": "课程录播/钢琴听辨/13_长征_神圣的自由_9月20日带唱续段.wav 7:08.0–7:42.0", "audio": {"duration": 34.005, "active": [0.3, 34.0], "cuts": {"opening": 0.3, "theme": 8.4, "peak": 13.8}}}, {"id": "q76", "f": "听辨练习音频/q76.m4a", "opera": "长征", "origin": "课堂钢琴", "hw": true, "title": "三幕《三月桃花心中开》（课堂带唱）", "ans": "中国作曲家印青的歌剧《长征》第三幕“遵义”女声独唱加混声合唱《三月桃花心中开》，拉歌时引出的江西民歌；国家大剧院版，首演指挥吕嘉", "cue": "1=F，低音 6 6 1 2 2 1 低音 6，五声民歌味", "head": true, "piece": "长征::三月桃花心中开", "src": "课程录播/钢琴听辨/04_长征_三月桃花心中开_课堂讲解与带唱.wav 0:27.0–1:01.0", "audio": {"duration": 34.005, "active": [0.1, 33.9], "cuts": {"opening": 0.1, "theme": 8.1, "peak": 16.4}}}, {"id": "q86", "f": "听辨练习音频/q86.m4a", "opera": "卡门", "origin": "课堂钢琴", "hw": true, "title": "斗牛士主题（课堂带唱，11 月 13 日）", "ans": "法国作曲家比才的歌剧《卡门》“斗牛士主题”，在序曲和第二幕《斗牛士之歌》中出现；1987 年大都会版，指挥詹姆斯·列文", "cue": "5 6·5 3 0 3，“斗牛勇士快准备”", "head": true, "piece": "卡门::序曲·斗牛士主题", "src": "课程录播/钢琴听辨/15_卡门_斗牛士主题_11月13日带唱与装饰音讲解.wav 0:03.5–0:30.0", "audio": {"duration": 26.517, "active": [0.5, 26.3], "cuts": {"opening": 0.5, "theme": 5.3, "peak": 10.8}}}, {"id": "q87", "f": "听辨练习音频/q87.m4a", "opera": "卡门", "origin": "课堂钢琴", "hw": true, "title": "斗牛士主题（课堂带唱，11 月 6 日）", "ans": "法国作曲家比才的歌剧《卡门》“斗牛士主题”，在序曲和第二幕《斗牛士之歌》中出现；1987 年大都会版，指挥詹姆斯·列文", "cue": "5 6·5 3 0 3，“斗牛勇士快准备”", "head": true, "piece": "卡门::序曲·斗牛士主题", "src": "课程录播/钢琴听辨/16_卡门_斗牛士主题_11月6日带唱与变化音讲解.wav 0:22.0–1:00.0", "audio": {"duration": 38.016, "active": [0.3, 37.5], "cuts": {"opening": 0.3, "theme": 8.4, "peak": 14.6}}}]].map(it => [it.id, it]));
 const PIECE_ALIAS = {
   "泛读::现在你再不要去做情郎": "费加罗的婚礼::现在你再不要去做情郎",
@@ -829,6 +849,7 @@ function primaryClipOf(group) {
 }
 
 // 持久化统计（自动迁移 v1 与旧版“泛读::”曲目键）
+const KEY_RECALL = "opera-quiz-recall-v1";
 const KEY_V2 = "opera-quiz-stats-v2";
 const KEY_V1 = "opera-quiz-stats-v1";
 const KEY_LYR = "opera-quiz-lyrics-v1";
@@ -838,53 +859,52 @@ const KEY_AUTONEXT = "opera-quiz-autonext";
 const KEY_PREFS = "opera-quiz-prefs-v1";
 const KEY_LISTEN = "opera-quiz-listen-v1";
 const KEY_EXAM_DRAFT = "opera-quiz-exam-draft-16-v1";
-let stats = {};
+let stats = {}, listeningStats = {};
 let lyrStats = {};
 
-function ensureStat(target, pk) {
+function ensureStat(target, pk, size = POINTS) {
   const k = canonicalPiece(pk);
-  if (!target[k]) target[k] = { n: 0, full: 0, partial: 0, pts: 0, miss: [0, 0, 0, 0] };
-  if (!Array.isArray(target[k].miss)) target[k].miss = [0, 0, 0, 0];
+  if (!target[k]) target[k] = { n: 0, full: 0, partial: 0, pts: 0, miss: Array(size).fill(0) };
+  if (!Array.isArray(target[k].miss)) target[k].miss = Array(size).fill(0);
   return target[k];
 }
-function mergeStatObj(rawObj) {
+function mergeStatObj(rawObj, size) {
   const out = {};
-  let changed = false;
   Object.entries(rawObj || {}).forEach(([pk, s]) => {
     if (!s || typeof s !== "object") return;
     const k = canonicalPiece(pk);
-    if (k !== pk) changed = true;
-    const dst = ensureStat(out, k);
+    const dst = ensureStat(out, k, size);
     dst.n += s.n || 0;
     dst.full += s.full || 0;
     dst.partial += s.partial || 0;
     dst.pts += s.pts || 0;
-    (s.miss || [0, 0, 0, 0]).forEach((v, i) => dst.miss[i] += v || 0);
+    (s.miss || []).forEach((v, i) => dst.miss[i] += v || 0);
   });
-  return { out, changed };
+  return out;
 }
 function loadStats() {
   try {
+    const current = JSON.parse(localStorage.getItem(KEY_RECALL) || "null");
     const raw = localStorage.getItem(KEY_V2);
-    if (raw) {
-      const { out, changed } = mergeStatObj(JSON.parse(raw));
-      stats = out;
-      if (changed) saveStats();
+    if (current) {
+      stats = mergeStatObj(current.pieces, POINTS);
+      listeningStats = mergeStatObj(current.listening, 4);
+    } else if (raw) {
+      listeningStats = mergeStatObj(JSON.parse(raw), 4);
     } else {
       const old = JSON.parse(localStorage.getItem(KEY_V1) || "{}");
       Object.entries(old).forEach(([id, s]) => {
         const it = ITEM_BY_ID[id];
         if (!it || !s) return;
-        const p = ensureStat(stats, it.piece);
+        const p = ensureStat(listeningStats, it.piece, 4);
         const r = s.r || 0, w = s.w || 0;
         p.n += r + w; p.full += r; p.partial += w; p.pts += r * 4;
       });
-      if (Object.keys(stats).length) saveStats();
     }
   } catch (e) { stats = {}; }
   try { lyrStats = JSON.parse(localStorage.getItem(KEY_LYR) || "{}"); } catch (e) { lyrStats = {}; }
 }
-function saveStats() { try { localStorage.setItem(KEY_V2, JSON.stringify(stats)); } catch (e) {} }
+function saveStats() { try { localStorage.setItem(KEY_RECALL, JSON.stringify({pieces:stats, listening:listeningStats})); } catch (e) {} }
 function saveLyrStats() { try { localStorage.setItem(KEY_LYR, JSON.stringify(lyrStats)); } catch (e) {} }
 loadStats();
 
@@ -895,14 +915,14 @@ function isUnseenPiece(pk) {
 function isWeakPiece(pk) {
   const s = stats[pk];
   if (!s || !s.n || !s.partial) return false;
-  return (s.pts / (s.n * 4) < 0.875) || (s.partial >= s.full);
+  return (s.pts / (s.n * POINTS) < 0.875) || (s.partial >= s.full);
 }
 function recordPieceGrade(pk, checks) {
   const s = ensureStat(stats, pk);
   const pts = checks.reduce((a, b) => a + (b ? 1 : 0), 0);
   s.n++;
   s.pts += pts;
-  if (pts === 4) s.full++; else s.partial++;
+  if (pts === POINTS) s.full++; else s.partial++;
   checks.forEach((ok, idx) => { if (!ok) s.miss[idx]++; });
   saveStats();
 }
@@ -1025,7 +1045,7 @@ function pauseStudyAudios(exceptEl) {
   document.querySelectorAll("#mode-study audio").forEach(a => { if (a !== exceptEl && !a.paused) a.pause(); });
 }
 function updateAudioControls(clockId) {
-  for (const [owner, ids] of [["clock", ["more", "pauseBtn"]], ["examClock", ["examMore", "examPause"]], ["lyrClock", ["lyrPause"]]]) {
+  for (const [owner, ids] of [["clock", ["more", "pauseBtn", "writeNow"]], ["examClock", ["examMore", "examPause", "examWrite"]], ["lyrClock", ["lyrPause"]]]) {
     ids.forEach(id => $(id).disabled = clockId !== owner);
   }
 }
@@ -1056,6 +1076,10 @@ function stopAudio(keepListenUi = false) {
 }
 function startAudio(token = playToken) {
   const ctx = playCtx;
+  if (ctx && ["clock", "examClock"].includes(ctx.clockId)) {
+    $(ctx.clockId === "clock" ? "writeNow" : "examWrite").disabled = false;
+    if (isVideo(ctx.file) && $("screen").classList.contains("hidden")) showVideo($(ctx.clockId));
+  }
   $("err").classList.add("hidden");
   au.play().catch(e => {
     if (token !== playToken || (ctx && ctx !== playCtx) || e.name === "AbortError") return;
@@ -1161,6 +1185,7 @@ function togglePause() {
 function finishPlayback() {
   if (!playCtx || playCtx.ended) return;
   playCtx.ended = true;
+  if (playCtx.clockId === "clock" || playCtx.clockId === "examClock") return startWriting(playCtx.clockId);
   if (playCtx.onEnd) playCtx.onEnd();
   else au.pause();
 }
@@ -1630,7 +1655,7 @@ function refreshPool(resetBag = true) {
     bag = bag.filter(it => eligible.has(it));
   }
   if (activeMode === "practice") primeFirstTrack();
-  $("next").disabled = !p.length;
+  $("next").disabled = $("nextAfterGrade").disabled = !p.length;
   if (!p.length) $("poolInfo").textContent += " · 请放宽筛选范围";
   updateExamSetupHint();
 }
@@ -1650,7 +1675,7 @@ function buildWeightedBag(p) {
     let weight = 1;
     if (isWeakPiece(pk)) {
       const s = stats[pk];
-      weight = s.pts / (s.n * 4) < 0.5 ? 4 : 3;
+      weight = s.pts / (s.n * POINTS) < 0.5 ? 4 : 3;
     } else if (boostUnseen && isUnseenPiece(pk)) {
       weight = 3;
     }
@@ -1667,13 +1692,13 @@ function buildWeightedBag(p) {
   });
 }
 
-// ================= 模式一：视频自测 =================
+// ================= 模式一：视频默写 =================
 let cur = null, curSeg = { start: 0, end: 0 }, round = { n: 0, pts: 0, max: 0 }, judged = false;
 
 function initPracticePrefs() {
   let oral = null;
   try { oral = localStorage.getItem(KEY_ORAL); } catch (e) {}
-  $("oralMode").checked = oral === null ? window.innerWidth <= 600 : oral === "1";
+  $("oralMode").checked = oral === "1";
   $("mineWrap").classList.toggle("hidden", $("oralMode").checked);
   try { $("autoNext").checked = localStorage.getItem(KEY_AUTONEXT) === "1"; } catch (e) {}
 }
@@ -1685,9 +1710,29 @@ $("autoNext").onchange = () => {
   try { localStorage.setItem(KEY_AUTONEXT, $("autoNext").checked ? "1" : "0"); } catch (e) {}
 };
 
+function startWriting(clockId, focus = false) {
+  const practice = clockId === "clock";
+  if (document.fullscreenElement === au) document.exitFullscreen().catch(() => {});
+  if (au.webkitDisplayingFullscreen) au.webkitExitFullscreen?.();
+  if (playCtx?.clockId === clockId && !au.seeking) {
+    au.pause();
+    $("screen").classList.add("hidden");
+    $(practice ? "writeNow" : "examWrite").disabled = true;
+  } else stopAudio();
+  const field = $(practice ? "mine" : "examAns");
+  if (focus && !(practice && $("oralMode").checked)) field.focus();
+}
+$("writeNow").onclick = () => startWriting("clock", true);
+$("examWrite").onclick = () => startWriting("examClock", true);
+for (const [id, clock] of [["mine", "clock"], ["examAns", "examClock"]]) {
+  $(id).onfocus = () => { if (playCtx?.clockId === clock || au.onloadedmetadata) startWriting(clock); };
+}
+function setWriteButton(btn, it) {
+  btn.textContent = it.origin === "纯钢琴" ? "停琴，开始默写" : "收起画面，开始默写";
+}
 function renderRubricChecks() {
-  $("rubricChecks").innerHTML = CRITERIA.map((c, i) =>
-    `<label><input type="checkbox" class="rc" data-idx="${i}" checked><span><span class="k">${i + 1}</span> ${c}</span></label>`
+  $("rubricChecks").innerHTML = criteriaFor(cur).map((c, i) =>
+    `<label><input type="checkbox" class="rc" data-idx="${i}"><span><span class="k">${i + 1}</span> ${c}</span></label>`
   ).join("");
   $("rubricChecks").querySelectorAll("input").forEach(cb => cb.onchange = updateGradeBtn);
   updateGradeBtn();
@@ -1695,7 +1740,7 @@ function renderRubricChecks() {
 function getRubricChecks() { return [...$("rubricChecks").querySelectorAll("input")].map(cb => cb.checked); }
 function updateGradeBtn() {
   const pts = getRubricChecks().filter(Boolean).length;
-  $("submitGrade").textContent = `提交评分（${pts} / 4 分）`;
+  $("submitGrade").textContent = `记录默写（${pts} / ${POINTS} 项）`;
 }
 function renderPracticeBadges(relistenLabel = "") {
   const parts = [];
@@ -1708,11 +1753,14 @@ function nextPractice() {
   const p = practicePool();
   if (!p.length) { $("qno").textContent = "题库是空的，请展开上方筛选放宽范围。"; return; }
   if (!bag.length) bag = buildWeightedBag(p);
-  cur = bag.pop();
+  openPractice(bag.pop());
+}
+function openPractice(item, fromCard = false) {
+  cur = item;
   judged = false;
   round.n++;
   if (round.n === 1) $("nextLabel").textContent = "下一题";
-  $("qno").textContent = `第 ${round.n} 题 · 本轮剩 ${bag.length} 首`;
+  $("qno").textContent = fromCard ? "速记卡默写 · 凭记忆写出刚才这一段" : `第 ${round.n} 题 · 本轮剩 ${bag.length} 首`;
   renderPracticeBadges();
   $("ans").classList.add("hidden");
   $("rubric").classList.add("hidden");
@@ -1720,8 +1768,24 @@ function nextPractice() {
   $("gradeResult").textContent = "";
   $("nextAfterGrade").classList.remove("primary");
   $("mine").value = "";
+  $("mine").disabled = false;
+  $("mine").readOnly = false;
+  setWriteButton($("writeNow"), cur);
+  $("writeHint").innerHTML = cur.origin === "纯钢琴"
+    ? "写出国籍、作曲家与生卒年、原作、主题和出处。再写原曲形式、情景、旋律特点和原作资料。"
+    : "<b>全剧</b>　国籍、作曲家与生卒年、剧名、赏析版本和指挥。<br><b>本段</b>　幕次、曲名、形式、角色、声部、演员和情景。器乐写主题、配器和情绪。";
   ["replay", "more", "pauseBtn", "show"].forEach(b => $(b).disabled = false);
   curSeg = { start: null, end: null };
+  if (fromCard) {
+    $("clock").textContent = "--:--";
+    $("prog").style.width = "0%";
+    $("more").disabled = $("pauseBtn").disabled = true;
+    $("replay").innerHTML = '播放提示 <span class="k">R</span>';
+    $("mode-practice").scrollIntoView({block:"start"});
+    if (!$("oralMode").checked) $("mine").focus();
+    return;
+  }
+  $("replay").innerHTML = '重播 <span class="k">R</span>';
   if ($("hardListen").checked) {
     const cuts = middleCuts(cur);
     const start = cuts[Math.floor(Math.random() * cuts.length)];
@@ -1744,15 +1808,17 @@ function playPractice(reuse = true) {
 function answerBody(it) {
   const card = CARDS[it.piece], work = CARD_WORKS[it.opera];
   const version = it.id === "q115" ? "本段为卡拉扬指挥的音乐会版。另有电影配乐版。" : it.id === "q116" ? "本段为电影配乐版。另有卡拉扬指挥的音乐会版。" : work.version;
+  const dates = work.facts.match(/^([^（]+)（(\d{4}—\d{4})）[。，]/);
+  const intro = dates ? work.intro.replace(dates[1], dates[1] + "（" + dates[2] + "）") : work.intro;
   const line = (label, text) => text ? `<dt>${esc(label)}</dt><dd>${esc(text)}</dd>` : "";
   return `<article class="recall">
-    <p class="recall-answer"><b>${esc(work.intro)}</b>${esc(card.answer)}</p>
+    <p class="recall-answer"><b>${esc(intro)}</b>${esc(card.answer)}</p>
     <dl>${Object.entries(card.credits || {}).map(([label, text]) =>
         `<dt>${esc(label)}</dt><dd><strong>${esc(text)}</strong></dd>`).join("")}
-      ${line("辨认", card.cue)}
-      ${line("钢琴", card.piano)}
       ${line("赏析版", version)}
-      ${line("补充", work.facts)}
+      ${line("补充", dates ? work.facts.slice(dates[0].length) : work.facts)}
+      ${line("音乐提示", card.cue)}
+      ${line("钢琴", card.piano)}
     </dl>
     <div class="stats">依据 · ${esc(card.source)}、课堂笔记与赏析资料${work.castSource
       ? ` · <a href="${esc(work.castSource)}" target="_blank" rel="noopener">电影演职员表</a>` : ""}</div>
@@ -1775,6 +1841,7 @@ function initRecall() {
   } else nav.insertAdjacentHTML("afterbegin", chip);
   nav.insertAdjacentHTML("afterend", `<section class="study-group" id="study-cards" data-study-slug="cards">
     <div class="study-group-head"><h3>逐曲速记 · ${PIECE_ORDER.length} 首</h3><button type="button" class="sm study-toggle-all">全部展开</button></div>
+    <p class="stats">每部剧先背一遍作曲家、首演和赏析版本。换唱段时，重点记住第几幕、谁唱、谁演、为什么唱，以及音乐怎样表现这一幕。</p>
     <div class="chips" id="recallFilters"></div><div id="recallCards"></div></section>`);
   const scopes = ["全部", "钢琴", ...new Set(PIECE_ORDER.map(k => PIECE_MAP[k].opera))];
   $("recallFilters").innerHTML = scopes.map((label, i) =>
@@ -1789,7 +1856,7 @@ function initRecall() {
     }).join("");
     return `<details class="study-question" data-work="${esc(g.opera)}" data-piano="${piano}">
       <summary>《${esc(g.opera)}》${esc(it.id === "q40" ? "爱情像一只自由的鸟（哈巴涅拉）" : pk.split("::")[1])}${piano ? ' <span class="tag">钢琴</span>' : ""}</summary>
-      ${answerBody(it)}<div class="controls">${actions}<button type="button" class="sm" data-card-stop>停止</button></div>
+      ${answerBody(it)}<div class="controls"><button type="button" class="sm primary" data-write-card="${it.id}">合上卡片默写</button>${actions}<button type="button" class="sm" data-card-stop>停止</button></div>
     </details>`;
   }).join("");
   $("recallFilters").onclick = e => {
@@ -1805,10 +1872,20 @@ function initRecall() {
   };
   let playingCard = null;
   $("recallCards").addEventListener("click", e => {
+    if (e.target.dataset.writeCard) {
+      if (!judged && $("mine").value.trim() && !confirm("开始这一段默写会替换当前练习的答案，继续吗？")) return;
+      const card = e.target.closest("details");
+      const clip = ITEM_BY_ID[card.dataset.lastClip || e.target.dataset.writeCard];
+      card.open = false;
+      switchMode("practice");
+      openPractice(clip, true);
+      return;
+    }
     if (e.target.hasAttribute("data-card-stop")) stopAudio();
     const it = ITEM_BY_ID[e.target.dataset.cardClip];
     if (!it) return;
     playingCard = e.target.closest("details");
+    playingCard.dataset.lastClip = it.id;
     playSegment(it.f, 0, true, null, null, 0, null, () => stopAudio(), null, null, e.target.closest(".controls"));
   });
   $("recallCards").addEventListener("toggle", e => {
@@ -1822,8 +1899,11 @@ function initRecall() {
 
 function showPracticeAns() {
   if (!cur || !$("ans").classList.contains("hidden")) return;
+  stopAudio();
+  $("mine").readOnly = true;
+  $("show").disabled = true;
   const s = stats[cur.piece];
-  const pieceInfo = s && s.n ? `累计 ${(s.pts / s.n).toFixed(1)}/4 分（${s.n} 次）` : "首次练习";
+  const pieceInfo = s && s.n ? `平均写全 ${(s.pts / s.n).toFixed(1)}/${POINTS} 项（${s.n} 次）` : "首次练习";
   $("ans").innerHTML = `<h3 id="practiceAnswerTitle" tabindex="-1">${cur.opera === "泛读" ? "" : "《" + esc(cur.opera) + "》"}${esc(cur.title)}</h3>
     ${answerBody(cur)}
     <p><span class="tag">${esc(sourceLabel(cur.origin))}</span>${curSeg.start !== null ? `<span class="tag">本段 ${fmt(curSeg.start)}–${fmt(curSeg.end)}</span>` : ""}<span class="tag">${pieceInfo}</span></p>
@@ -1845,16 +1925,16 @@ function commitPracticeGrade(checks) {
   if (!cur || judged) return;
   judged = true;
   const pts = checks.filter(Boolean).length;
-  round.pts += pts; round.max += 4;
+  round.pts += pts; round.max += POINTS;
   recordPieceGrade(cur.piece, checks);
   $("submitGrade").disabled = true;
   $("allWrong").disabled = true;
   $("rubricChecks").querySelectorAll("input").forEach(cb => cb.disabled = true);
   $("nextAfterGrade").classList.add("primary");
-  const missed = CRITERIA.filter((_, i) => !checks[i]);
-  $("gradeResult").textContent = pts === 4 ? "已记录：满分 4 / 4！" : `已记录：${pts} / 4 分（漏答：${missed.join("、")}）`;
+  const missed = criteriaFor(cur).filter((_, i) => !checks[i]);
+  $("gradeResult").textContent = pts === POINTS ? "六项都写全了。" : `写全 ${pts} / ${POINTS} 项，下次补上${missed.join("、")}。`;
   renderScore(); renderList(); refreshPool(false);
-  if ($("autoNext").checked) setTimeout(() => { if (activeMode === "practice" && judged) nextPractice(); }, 550);
+  if ($("autoNext").checked && !$("next").disabled) setTimeout(() => { if (activeMode === "practice" && judged) nextPractice(); }, 550);
 }
 
 function lossRate(missed, count) {
@@ -1871,18 +1951,20 @@ function renderScore() {
   });
   const hwDone = hwKeys.filter(pk => !isUnseenPiece(pk)).length;
   const hwPct = hwKeys.length ? Math.round(hwDone / hwKeys.length * 100) : 0;
-  const missTot = [0, 0, 0, 0];
+  const missTot = Array(POINTS).fill(0);
   all.forEach(s => (s.miss || []).forEach((v, i) => missTot[i] += v));
-  const legacyWrong = (4 * totalN - totalPts - missTot.reduce((a, b) => a + b, 0)) / 4;
   const maxMiss = Math.max(...missTot);
   const missHtml = CRITERIA.map((c, i) => {
     const hot = maxMiss > 0 && missTot[i] === maxMiss;
-    return `<span class="tag ${hot ? "weak" : ""}">${c} 失分 ${lossRate(missTot[i], totalN - legacyWrong)}${hot ? " · 最常丢" : ""}</span>`;
+    return `<span class="tag ${hot ? "weak" : ""}">${c} 漏写 ${lossRate(missTot[i], totalN)}${hot ? " · 最常丢" : ""}</span>`;
   }).join("");
-  const sessionText = round.max ? `本次 ${round.pts}/${round.max} 分（均 ${(round.pts / (round.max / 4)).toFixed(1)}/4）；` : "";
-  const histText = totalN ? `累计 ${totalN} 题，均分 ${(totalPts / totalN).toFixed(1)}/4，弱项 ${weakPieces} 首。` : "暂无评分记录。";
-  const covHtml = hwKeys.length ? `<div>全部曲目覆盖（含钢琴）：<b>${hwDone} / ${hwKeys.length} 首</b>（${hwPct}%，还有 ${hwKeys.length - hwDone} 首未练）</div><div class="cov-bar"><i style="width:${hwPct}%"></i></div>` : "";
-  $("score").innerHTML = `${covHtml}<div>${sessionText}${histText}</div>${totalN ? `<div class="miss-bar">${missHtml}</div>` : ""}`;
+  const sessionText = round.max ? `本次写全 ${round.pts}/${round.max} 项。 ` : "";
+  const full = all.reduce((n,s) => n + s.full, 0);
+  const oldN = Object.values(listeningStats).reduce((n,s) => n + s.n, 0);
+  const histText = totalN ? `累计 ${totalN} 题，${full} 题写全，平均 ${(totalPts / totalN).toFixed(1)}/${POINTS} 项，弱项 ${weakPieces} 首。` : "还没有默写记录。";
+  const oldText = oldN ? `旧听辨共 ${oldN} 次，单独保留。` : "";
+  const covHtml = hwKeys.length ? `<div>默写覆盖（含钢琴）：<b>${hwDone} / ${hwKeys.length} 首</b>（${hwPct}%，还有 ${hwKeys.length - hwDone} 首未练）</div><div class="cov-bar"><i style="width:${hwPct}%"></i></div>` : "";
+  $("score").innerHTML = `${covHtml}<div>${sessionText}${histText}${oldText}</div>${totalN ? `<div class="miss-bar">${missHtml}</div>` : ""}`;
   $("recordsMeta").textContent = totalN ? `已评 ${totalN} 次 · 弱项 ${weakPieces} 首 · 可导出备份` : "含导入导出备份";
 }
 
@@ -1908,7 +1990,7 @@ $("submitGrade").onclick = () => commitPracticeGrade(getRubricChecks());
 $("allWrong").onclick = () => {
   $("rubricChecks").querySelectorAll("input").forEach(cb => cb.checked = false);
   updateGradeBtn();
-  commitPracticeGrade([false, false, false, false]);
+  commitPracticeGrade(blankChecks());
 };
 
 // ================= 模式二：视频连播（睡前 / 手机熟悉旋律） =================
@@ -2076,7 +2158,7 @@ function updateMediaSession(entry) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: hidden ? "视频辨认中…" : entry.name,
       artist: hidden ? "中外歌剧赏析" : (`《${entry.opera}》· ${sourceLabel(entry.clip.origin)}`),
-      album: "中外歌剧视频听辨",
+      album: "中外歌剧视频默写",
     });
     navigator.mediaSession.setActionHandler("play", () => { if (listenIdx >= 0) toggleListenPlay(); });
     navigator.mediaSession.setActionHandler("pause", () => { if (!au.paused) au.pause(); });
@@ -2467,8 +2549,8 @@ function restoreExamDraft() {
     if (!raw || !Array.isArray(raw.qs) || raw.qs.length !== EXAM_SIZE) return;
     const qs = raw.qs.map(q => ({
       it: ITEM_BY_ID[q.id], ans: String(q.ans || ""), start: q.start ?? null, end: q.end ?? null,
-      checks: Array.isArray(q.checks) && q.checks.length === 4 ? q.checks.map(Boolean) : [false, false, false, false],
-      reviewed: Boolean(q.reviewed),
+      checks: Array.isArray(q.checks) && q.checks.length === POINTS ? q.checks.map(Boolean) : blankChecks(),
+      reviewed: Boolean(q.reviewed && q.checks?.length === POINTS),
     }));
     if (!validExam(qs.map(q => q.it))) { clearExamDraft(); return; }
     exam = { qs, idx: Math.min(EXAM_SIZE - 1, Math.max(0, raw.idx || 0)), startedAt: raw.startedAt || Date.now(), savedStats: Boolean(raw.savedStats) };
@@ -2521,7 +2603,7 @@ function updateExamSetupHint() {
   const ok = examOptions(p).length > 0;
   $("startExam").disabled = !ok;
   $("examSetupHint").textContent = ok
-    ? "每题自评 4 分，满分 64 分。作答自动暂存。"
+    ? "每题核对六项，统计写全的题数和漏项。自查仅供复习，考试按题目要求作答。"
     : "当前范围无法组卷。请放宽作品或弱项筛选，需包含 14 首视频、2 首钢琴，三部重点歌剧合计至少 9 首。";
 }
 function pickExamItems(p) {
@@ -2551,7 +2633,7 @@ function validExam(items) {
 function beginExam(itemsList) {
   if (!validExam(itemsList)) return;
   exam = {
-    qs: itemsList.map(it => ({ it, ans: "", start: null, end: null, checks: [false, false, false, false], reviewed: false })),
+    qs: itemsList.map(it => ({ it, ans: "", start: null, end: null, checks: blankChecks(), reviewed: false })),
     idx: 0,
     startedAt: Date.now(),
     savedStats: false,
@@ -2578,6 +2660,7 @@ function loadExamQuestion(i, autoPlay) {
   if (autoPlay) saveCurrentExamInput();
   exam.idx = i;
   const q = exam.qs[i];
+  setWriteButton($("examWrite"), q.it);
   $("examAns").value = q.ans;
   $("examClock").textContent = "00:00";
   $("examProg").style.width = "0%";
@@ -2627,25 +2710,25 @@ $("examFinish").onclick = () => {
 };
 
 function renderExamSummary() {
-  const totalMax = exam.qs.length * 4;
+  const totalMax = exam.qs.length * POINTS;
   let totalPts = 0;
-  const miss = [0, 0, 0, 0];
+  const miss = Array(POINTS).fill(0);
   exam.qs.forEach(q => {
     q.checks.forEach((ok, idx) => { if (ok) totalPts++; else if (q.reviewed) miss[idx]++; });
   });
   const reviewed = exam.qs.filter(q => q.reviewed).length;
   const unreviewedBlank = exam.qs.filter(q => !q.reviewed && !q.ans.trim()).length;
-  const pct = (totalPts / totalMax * 100).toFixed(1);
-  const missHtml = CRITERIA.map((c, i) => `<span class="tag ${miss[i] ? "weak" : ""}">${c} 失分 ${lossRate(miss[i], reviewed)}</span>`).join("");
+  const complete = exam.qs.filter(q => q.reviewed && q.checks.every(Boolean)).length;
+  const missHtml = CRITERIA.map((c, i) => `<span class="tag ${miss[i] ? "weak" : ""}">${c} 漏写 ${lossRate(miss[i], reviewed)}</span>`).join("");
   $("examSummary").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
       <div>
-        <div style="font-size:19px;font-weight:700">自评总分（已评 ${reviewed}/${EXAM_SIZE}）：${totalPts} / ${totalMax} 分 <span class="stats">（折合 ${pct} / 100）</span></div>
-        <div class="miss-bar">可直接点「全对」或「全错」，也可逐项勾选：${missHtml}</div>
+        <div style="font-size:19px;font-weight:700">写全 ${complete} / ${EXAM_SIZE} 题 <span class="stats">已核对 ${reviewed} 题 · 累计写出 ${totalPts} / ${totalMax} 项</span></div>
+        <div class="miss-bar">勾选独立写全的项。${missHtml}</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button type="button" class="sm bad${examReplayIdx < 0 ? " hidden" : ""}" id="examStopReplay">停止重播</button>
-        ${!exam.savedStats && unreviewedBlank ? `<button type="button" class="sm" id="examMarkBlankZero">未填 ${unreviewedBlank} 题标 0 分</button>` : ""}
+        ${!exam.savedStats && unreviewedBlank ? `<button type="button" class="sm" id="examMarkBlankZero">未填 ${unreviewedBlank} 题标为全漏</button>` : ""}
         <button type="button" class="primary" id="examCommitStats" ${exam.savedStats || reviewed !== EXAM_SIZE ? "disabled" : ""}>${exam.savedStats ? "已计入错题统计 ✓" : "计入曲目错题统计"}</button>
         <button type="button" id="examRestart">再考一套</button>
       </div>
@@ -2657,10 +2740,10 @@ function renderExamSummary() {
       exam.qs.forEach((q, qi) => {
         if (!q.reviewed && !q.ans.trim()) {
           q.reviewed = true;
-          q.checks = [false, false, false, false];
+          q.checks = blankChecks();
           $(`eitem-${qi}`)?.querySelectorAll(".ec").forEach(cb => cb.checked = false);
           const badge = $(`epts-${qi}`);
-          if (badge) { badge.textContent = "0 / 4 分"; badge.className = "tag weak"; }
+          if (badge) { badge.textContent = `0 / ${POINTS} 项`; badge.className = "tag weak"; }
         }
       });
       saveExamDraft();
@@ -2690,14 +2773,14 @@ function renderExamReview() {
   renderExamSummary();
   $("examList").innerHTML = exam.qs.map((q, i) => {
     const pts = q.checks.filter(Boolean).length;
-    const checksHtml = CRITERIA.map((c, ci) =>
+    const checksHtml = criteriaFor(q.it).map((c, ci) =>
       `<label><input type="checkbox" class="ec" data-qi="${i}" data-ci="${ci}" ${exam.savedStats ? "disabled" : ""} ${q.checks[ci] ? "checked" : ""}>${c}</label>`
     ).join("");
     return `<div class="exam-item" id="eitem-${i}">
       <div class="exam-head">
         <b>第 ${i + 1} 题 · ${q.it.opera === "泛读" ? "" : "《" + esc(q.it.opera) + "》"}${esc(q.it.title)}</b>
         <div>
-          <span class="tag ${q.reviewed ? (pts === 4 ? "good" : "weak") : ""}" id="epts-${i}">${q.reviewed ? `${pts} / 4 分` : "待自评"}</span>
+          <span class="tag ${q.reviewed ? (pts === POINTS ? "good" : "weak") : ""}" id="epts-${i}">${q.reviewed ? `${pts} / ${POINTS} 项` : "待自评"}</span>
           <button type="button" class="sm${examReplayIdx === i ? " playing-track" : ""}" data-ereplay="${i}">${examReplayIdx === i ? "停止" : "重播"}</button>
         </div>
       </div>
@@ -2705,8 +2788,8 @@ function renderExamReview() {
       ${answerBody(q.it)}<span class="tag">${esc(sourceLabel(q.it.origin))}</span>
       <div class="rubric-checks" style="margin-bottom:4px">
         ${checksHtml}
-        <button type="button" class="sm ok" data-efull="${i}" ${exam.savedStats ? "disabled" : ""}>全对 4/4</button>
-        <button type="button" class="sm bad" data-ezero="${i}" ${exam.savedStats ? "disabled" : ""}>全错 0/4</button>
+        <button type="button" class="sm ok" data-efull="${i}" ${exam.savedStats ? "disabled" : ""}>全部写全</button>
+        <button type="button" class="sm bad" data-ezero="${i}" ${exam.savedStats ? "disabled" : ""}>全部漏写</button>
       </div>
     </div>`;
   }).join("");
@@ -2718,8 +2801,8 @@ $("examList").addEventListener("change", e => {
   exam.qs[qi].checks[ci] = e.target.checked;
   const pts = exam.qs[qi].checks.filter(Boolean).length;
   const badge = $(`epts-${qi}`);
-  badge.textContent = `${pts} / 4 分`;
-  badge.className = `tag ${pts === 4 ? "good" : "weak"}`;
+  badge.textContent = `${pts} / ${POINTS} 项`;
+  badge.className = `tag ${pts === POINTS ? "good" : "weak"}`;
   saveExamDraft();
   renderExamSummary();
 });
@@ -2738,10 +2821,10 @@ $("examList").addEventListener("click", e => {
     const full = ds.efull !== undefined;
     const qi = +(full ? ds.efull : ds.ezero);
     exam.qs[qi].reviewed = true;
-    exam.qs[qi].checks = [full, full, full, full];
+    exam.qs[qi].checks = Array(POINTS).fill(full);
     $(`eitem-${qi}`).querySelectorAll(".ec").forEach(cb => cb.checked = full);
     const badge = $(`epts-${qi}`);
-    badge.textContent = full ? "4 / 4 分" : "0 / 4 分";
+    badge.textContent = `${full ? POINTS : 0} / ${POINTS} 项`;
     badge.className = `tag ${full ? "good" : "weak"}`;
     saveExamDraft();
     renderExamSummary();
@@ -2876,7 +2959,9 @@ function renderList() {
   $("list").innerHTML = rows.map(g => {
     const s = stats[g.key];
     const weak = isWeakPiece(g.key);
-    const avgTxt = s && s.n ? `${(s.pts / s.n).toFixed(1)}/4（${s.n}次）` : "—";
+    const old = listeningStats[g.key];
+    const avgTxt = (s && s.n ? `${(s.pts / s.n).toFixed(1)}/${POINTS}（${s.n}次）` : "—")
+      + (old?.n ? `<br>旧听辨 ${(old.pts / old.n).toFixed(1)}/4（${old.n}次）` : "");
     let weakCrit = "—";
     if (s && s.miss) {
       const mx = Math.max(...s.miss);
@@ -2910,28 +2995,33 @@ $("stopPreview").onclick = () => stopAudio();
 function validateAndNormalizeBackup(data) {
   const object = v => v !== null && typeof v === "object" && !Array.isArray(v);
   const count = n => Number.isSafeInteger(n) && n >= 0 && n <= 1e9;
-  if (!object(data) || data.format !== "opera-quiz" || data.version !== 1 ||
+  if (!object(data) || data.format !== "opera-quiz" || ![1, 2].includes(data.version) ||
       !object(data.pieces) || !object(data.lyrics)) throw Error("不是受支持的歌剧自测备份。");
-  for (const [pk, s] of Object.entries(data.pieces)) {
-    const canon = canonicalPiece(pk);
-    if (!Object.hasOwn(PIECE_MAP, canon) || !object(s) ||
-        ![s.n, s.full, s.partial, s.pts].every(count) || s.full + s.partial !== s.n ||
-        !Array.isArray(s.miss) || s.miss.length !== 4 || !s.miss.every(count))
-      throw Error("曲目评分数据无效。");
-    const lost = s.miss.reduce((a, b) => a + b, 0);
-    const legacy = (4 * s.n - s.pts - lost) / 4;
-    const partial = s.partial - legacy;
-    if (!count(legacy) || partial < 0 || lost < partial || s.miss.some(v => v > partial))
-      throw Error("曲目分数与分项记录不一致。");
+  const pieces = data.version === 1 ? {} : data.pieces;
+  const listening = data.version === 1 ? data.pieces : data.listening;
+  if (!object(listening)) throw Error("旧听辨记录无效。");
+  for (const [records, size] of [[pieces, POINTS], [listening, 4]]) {
+    for (const [pk, s] of Object.entries(records)) {
+      const canon = canonicalPiece(pk);
+      if (!Object.hasOwn(PIECE_MAP, canon) || !object(s) ||
+          ![s.n, s.full, s.partial, s.pts].every(count) || s.full + s.partial !== s.n ||
+          !Array.isArray(s.miss) || s.miss.length !== size || !s.miss.every(count))
+        throw Error("曲目评分数据无效。");
+      const lost = s.miss.reduce((a, b) => a + b, 0);
+      const legacy = (size * s.n - s.pts - lost) / size;
+      const partial = s.partial - legacy;
+      if (!count(legacy) || (size === POINTS && legacy !== 0) || partial < 0 || lost < partial || s.miss.some(v => v > partial))
+        throw Error("曲目分数与分项记录不一致。");
+    }
   }
   for (const [id, s] of Object.entries(data.lyrics)) {
     if (!LYRICS.some(l => l.id === id) || !object(s) || !count(s.ok) || !count(s.fail))
       throw Error("歌词默写记录无效。");
   }
-  return { pieces: mergeStatObj(data.pieces).out, lyrics: data.lyrics };
+  return { pieces: mergeStatObj(pieces, POINTS), listening: mergeStatObj(listening, 4), lyrics: data.lyrics };
 }
 $("exportRecords").onclick = () => {
-  const data = { format: "opera-quiz", version: 1, pieces: stats, lyrics: lyrStats };
+  const data = { format: "opera-quiz", version: 2, pieces: stats, listening: listeningStats, lyrics: lyrStats };
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url; link.download = "歌剧听辨练习记录.json"; link.click();
@@ -2942,16 +3032,19 @@ $("backupFile").onchange = async e => {
   const file = e.target.files[0];
   if (!file) return;
   try {
-    const normalized = validateAndNormalizeBackup(JSON.parse(await file.text()));
-    if (!confirm("用备份替换当前的曲目评分和歌词记录？")) return;
-    const old = localStorage.getItem(KEY_V2);
-    localStorage.setItem(KEY_V2, JSON.stringify(normalized.pieces));
+    const data = JSON.parse(await file.text());
+    const normalized = validateAndNormalizeBackup(data);
+    const oldFormat = data.version === 1;
+    if (!confirm(oldFormat ? "只替换旧听辨和歌词记录，保留现在的默写记录？" : "用备份替换当前默写、旧听辨和歌词记录？")) return;
+    if (oldFormat) normalized.pieces = stats;
+    const old = localStorage.getItem(KEY_RECALL);
+    localStorage.setItem(KEY_RECALL, JSON.stringify({pieces:normalized.pieces, listening:normalized.listening}));
     try { localStorage.setItem(KEY_LYR, JSON.stringify(normalized.lyrics)); }
     catch (error) {
-      if (old === null) localStorage.removeItem(KEY_V2); else localStorage.setItem(KEY_V2, old);
+      if (old === null) localStorage.removeItem(KEY_RECALL); else localStorage.setItem(KEY_RECALL, old);
       throw error;
     }
-    stats = normalized.pieces; lyrStats = normalized.lyrics;
+    stats = normalized.pieces; listeningStats = normalized.listening; lyrStats = normalized.lyrics;
     renderList(); renderScore(); refreshPool(); renderLyrStats(); renderLyrMastery();
     $("backupStatus").textContent = "已导入练习记录。";
   } catch (error) {
@@ -2959,13 +3052,13 @@ $("backupFile").onchange = async e => {
   } finally { e.target.value = ""; }
 };
 $("reset").onclick = () => {
-  if (!confirm("清空全部曲目评分与歌词默写记录？")) return;
-  stats = {}; lyrStats = {};
+  if (!confirm("清空默写、旧听辨和歌词练习记录？")) return;
+  stats = {}; listeningStats = {}; lyrStats = {};
   saveStats(); saveLyrStats();
   renderList(); renderScore(); refreshPool(); renderLyrStats(); renderLyrMastery();
 };
 
-// 键盘快捷键（视频自测、视频连播与图片预览）
+// 键盘快捷键（视频默写、视频连播与图片预览）
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && !$("lightbox").classList.contains("hidden")) {
     closeLightbox();
@@ -3006,7 +3099,7 @@ document.addEventListener("keydown", e => {
   else if (k === "r") playPractice(true);
   else if (k === "a") showPracticeAns();
   else if (!$("rubric").classList.contains("hidden") && !judged) {
-    if (["1", "2", "3", "4"].includes(k)) {
+    if (/^[1-6]$/.test(k)) {
       const cb = $("rubricChecks").querySelector(`input[data-idx="${+k - 1}"]`);
       if (cb) { cb.checked = !cb.checked; updateGradeBtn(); }
     } else if (k === "enter") {
