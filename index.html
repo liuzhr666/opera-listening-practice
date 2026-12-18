@@ -286,9 +286,23 @@ try {
     .records-scroll table { min-width:540px; }
     .playlist { max-height:none; }
   }
-  .tabs { grid-template-columns:repeat(4,minmax(0,1fr)) repeat(3,auto); gap:6px; }
+  .tabs { grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px; }
   .tabs .tab { font-size:14px; padding:10px 8px; }
-  .tabs .tab:nth-child(n+5):not(.active) { background:none; border-color:transparent; color:var(--mute); }
+  .tabs .tab:nth-child(n+6):not(.active) { background:none; border-color:transparent; color:var(--mute); }
+  #fullVideo { display:block; width:100%; aspect-ratio:16/9; max-height:55vh; border-radius:10px; background:#111; }
+  #fullVideo:fullscreen { max-height:none; }
+  #fullTitle { margin:8px 0 12px; line-height:1.45; }
+  .full-filters { display:flex; gap:8px; margin-top:14px; }
+  .full-filters select { width:42%; min-width:0; }
+  .full-filters input[type=search] { flex:1; min-width:0; max-width:none; }
+  #fullList .track-row { gap:7px; padding:10px 8px; }
+  #fullList .track-main { display:grid; gap:2px; }
+  #fullList .track-idx { width:22px; }
+  #fullList .track-name { overflow-wrap:anywhere; }
+  #fullList .stats { font-size:13px; font-variant-numeric:tabular-nums; }
+  #fullList .track-row[aria-current=true] .track-name { color:var(--acc); }
+  .deck-watch { margin-top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+  .deck-watch button { flex:auto; color:var(--acc); }
   .learn { padding:20px 24px; }
   .learn-top,.learn-head,.learn-foot,.learn-line,.directory summary,.directory button { display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .learn-top label { min-width:0; font-size:13px; color:var(--mute); white-space:nowrap; }
@@ -327,7 +341,7 @@ try {
   @media(max-width:760px) {
     .tabs { grid-template-columns:repeat(12,minmax(0,1fr)); gap:3px 5px; }
     .tabs .tab { grid-column:span 3; padding:9px 0; font-size:14px; }
-    .tabs .tab:nth-child(n+5) { grid-column:span 4; padding:6px 0; font-size:13px; }
+    .tabs .tab:nth-child(n+5) { grid-column:span 3; padding:6px 0; font-size:13px; }
     .learn { padding:14px; }
     .learn-top label { font-size:0; gap:0; }
     #deckWork { font-size:15px; max-width:100%; }
@@ -355,6 +369,7 @@ try {
     <button type="button" class="tab" id="tab-study" role="tab" aria-selected="false" aria-controls="mode-study" tabindex="-1" data-mode="study">速记卡</button>
     <button type="button" class="tab" id="tab-practice" role="tab" aria-selected="false" aria-controls="mode-practice" tabindex="-1" data-mode="practice">视频默写</button>
     <button type="button" class="tab" id="tab-exam" role="tab" aria-selected="false" aria-controls="mode-exam" tabindex="-1" data-mode="exam">模拟考试</button>
+    <button type="button" class="tab" id="tab-videos" role="tab" aria-selected="false" aria-controls="mode-videos" tabindex="-1" data-mode="videos">完整视频</button>
     <button type="button" class="tab" id="tab-listen" role="tab" aria-selected="false" aria-controls="mode-listen" tabindex="-1" data-mode="listen">随身听</button>
     <button type="button" class="tab" id="tab-compare" role="tab" aria-selected="false" aria-controls="mode-compare" tabindex="-1" data-mode="compare">易混对比</button>
     <button type="button" class="tab" id="tab-lyrics" role="tab" aria-selected="false" aria-controls="mode-lyrics" tabindex="-1" data-mode="lyrics">歌词默写</button>
@@ -472,6 +487,21 @@ try {
   </section>
 
   <!-- 模式二：视频连播（手机 / 睡前连播） -->
+  <section class="card hidden" id="mode-videos" role="tabpanel" aria-labelledby="tab-videos" aria-hidden="true" tabindex="0">
+    <div class="q">
+      <span id="fullCount"></span>
+      <button type="button" class="sm" id="fullRestart">从头播放</button>
+    </div>
+    <h2 id="fullTitle"></h2>
+    <video id="fullVideo" aria-labelledby="fullTitle" controls playsinline preload="metadata"></video>
+    <p id="fullError" class="err hidden" role="alert"></p>
+    <div class="full-filters">
+      <select id="fullWork" aria-label="按作品筛选视频"><option value="">全部作品</option></select>
+      <input id="fullSearch" type="search" aria-label="搜索完整视频" placeholder="搜唱段、角色或演员">
+    </div>
+    <div class="playlist" id="fullList" aria-label="作业视频目录"></div>
+  </section>
+
   <section class="card hidden" id="mode-listen" role="tabpanel" aria-labelledby="tab-listen" aria-hidden="true" tabindex="0">
     <div class="q">
       <h2 style="margin:0">作业连播</h2>
@@ -1202,6 +1232,7 @@ function startAudio(token = playToken) {
   });
 }
 function playSegment(file, lenSec, forceHead, clockId, progId, fixedStart, onReady, onEnd, onTick, onError, anchor) {
+  fullVideo.pause();
   pauseStudyAudios();
   const listening = clockId === "listen" || clockId === "listenIntro";
   stopAudio(listening);
@@ -1362,11 +1393,12 @@ onPlayer("play", () => {
 onPlayer("pause", updateListenPlayBtn);
 
 // ================= 模式切换与 Hash 路由 =================
-const MODES = ["recite", "practice", "listen", "study", "compare", "lyrics", "exam"];
+const MODES = ["recite", "practice", "videos", "listen", "study", "compare", "lyrics", "exam"];
 function switchMode(m, studySlug, syncHash = true) {
   if (!MODES.includes(m)) m = "practice";
   const changed = m !== activeMode;
   if (changed) {
+    if (activeMode === "videos") fullVideo.pause();
     stopAudio();
     clearPrefetch();
     pauseStudyAudios();
@@ -1390,6 +1422,7 @@ function switchMode(m, studySlug, syncHash = true) {
     panel.classList.toggle("hidden", !selected);
     panel.setAttribute("aria-hidden", String(!selected));
   });
+  if (m === "videos" && !fullVideo.hasAttribute("src") && !$("fullWork").value) selectFullVideo(homeworkVideos[0], false);
   if (m === "study" && studySlug) selectStudyBySlug(studySlug);
   if (syncHash) {
     const h = m === "study" && studySlug ? `#study=${studySlug}` : `#${m}`;
@@ -2126,6 +2159,82 @@ $("allWrong").onclick = () => {
   updateGradeBtn();
   commitPracticeGrade(blankChecks());
 };
+
+// 作业视频使用独立播放器，不读取默写片长或随身听偏好。
+const fullVideo = $("fullVideo");
+const homeworkVideos = ITEMS.filter(it => it.origin === "今年作业" && isVideo(it.f));
+for (const op of new Set(homeworkVideos.map(it=>it.opera))) $("fullWork").add(new Option(op,op));
+function videoList() {
+  const query = studyKey($("fullSearch").value.trim());
+  return homeworkVideos.filter(it => (!$("fullWork").value || it.opera === $("fullWork").value)
+    && (!query || studyKey([it.opera,it.title,it.piece,CARDS[it.piece].answer,...Object.values(CARDS[it.piece].credits || {}),CARD_WORKS[it.opera].version].join(" ")).includes(query)));
+}
+function renderFullList() {
+  const results = videoList();
+  $("fullCount").textContent = `作业完整视频 · ${results.length} / ${homeworkVideos.length} 段`;
+  $("fullList").innerHTML = results.map((it,i)=>{
+    const current = fullVideo.dataset.clip === it.id;
+    return `<button type="button" class="track-row${current?" playing":""}" data-full="${it.id}" aria-current="${current}">
+      <span class="track-idx">${current?"▶":i+1}</span>
+      <span class="track-main"><span class="stats">${esc(it.opera)}</span><span class="track-name">${esc(it.title)}</span></span>
+      <span class="stats">${fmt(it.audio.duration)}</span>
+    </button>`;
+  }).join("") || '<p class="stats">没有匹配的视频，请换个关键词或选择全部作品。</p>';
+}
+function selectFullVideo(it, play) {
+  if (!it) return;
+  $("fullError").classList.add("hidden");
+  $("fullTitle").textContent = `《${it.opera}》${it.title}`;
+  if (fullVideo.dataset.clip !== it.id || fullVideo.error) {
+    fullVideo.dataset.clip = it.id;
+    fullVideo.src = it.f;
+  } else if (play) fullVideo.currentTime = 0;
+  if (play) {
+    fullVideo.play().catch(e=>{
+      if (e.name !== "NotAllowedError" || fullVideo.dataset.clip !== it.id) return;
+      $("fullError").textContent = "请点画面上的播放键开始播放。";
+      $("fullError").classList.remove("hidden");
+    });
+    if (fullVideo.getBoundingClientRect().bottom > innerHeight) fullVideo.scrollIntoView({block:"center"});
+    if (fullVideo.getBoundingClientRect().top < 0) $("fullTitle").scrollIntoView({block:"start"});
+  }
+  const list = $("fullList"), top = list.scrollTop;
+  renderFullList();
+  list.scrollTop = top;
+}
+fullVideo.addEventListener("error",()=>{
+  $("fullError").textContent = "视频加载失败，请检查网络或本地视频文件，再点「从头播放」。";
+  $("fullError").classList.remove("hidden");
+});
+fullVideo.addEventListener("play",()=>{
+  stopAudio();
+  $("fullError").classList.add("hidden");
+});
+$("fullRestart").onclick = () => selectFullVideo(ITEM_BY_ID[fullVideo.dataset.clip],true);
+$("fullSearch").oninput = renderFullList;
+$("fullWork").onchange = () => {
+  $("fullSearch").value = "";
+  $("fullList").scrollTop = 0;
+  const rows = videoList();
+  if (rows.some(it=>it.id===fullVideo.dataset.clip)) renderFullList();
+  else selectFullVideo(rows[0],false);
+};
+$("fullList").onclick = e => {
+  const row = e.target.closest("[data-full]");
+  if (row) selectFullVideo(ITEM_BY_ID[row.dataset.full],true);
+};
+function deckVideoButtons(c) {
+  const videos = homeworkVideos.filter(it=>it.opera===c.op);
+  if (!videos.length) return "";
+  if (!c.clip) return `<div class="deck-watch"><button class="sm" data-library="${esc(c.op)}">查看本剧全部视频 · ${videos.length} 段</button></div>`;
+  const source = {q100:"q18",q101:"q18",q92:"q36",q103:"q36"}[c.id];
+  const clips = videos.filter(it=>source ? it.id===source : it.piece===c.clip.piece);
+  if (!clips.length) return "";
+  return `<div class="deck-watch">${clips.map(it=>{
+    const name = it.id==="q115" ? "音乐会版" : it.id==="q116" ? "电影配乐版" : source ? "完整序曲" : it.id==="q106" ? "完整连段" : "完整视频";
+    return `<button type="button" class="sm" data-watch="${it.id}">▶ 播放${name} · ${fmt(it.audio.duration)}</button>`;
+  }).join("")}</div>`;
+}
 
 // ================= 模式二：视频连播（睡前 / 手机熟悉旋律） =================
 const LISTEN_FILTERS = [
@@ -3572,7 +3681,7 @@ function displayDeck() {
     <h2>《${esc(c.op)}》${overview?"":esc(c.name)}</h2>
     <p class="stats">${subtitle}</p>
     <details class="learn-note"><summary>在这里默写</summary><textarea aria-label="本卡默写" placeholder="也可以直接口述。换卡时清空草稿。"></textarea></details>
-    <div id="deckFields"></div><div id="deckExtra"></div><div id="deckActions" class="learn-foot"></div>`;
+    <div id="deckFields"></div><div id="deckExtra"></div><div id="deckActions" class="learn-foot"></div>${deckVideoButtons(c)}`;
   renderDeckAnswer();
 }
 function renderDeckAnswer() {
@@ -3640,6 +3749,17 @@ $("mode-recite").addEventListener("click",e=>{
   const b = e.target.closest("button");
   if (!b) return;
   const d = b.dataset, c = deckQueue[deckIndex];
+  if (d.watch || d.library) {
+    const clip = ITEM_BY_ID[d.watch];
+    $("fullWork").value = clip?.opera || d.library;
+    $("fullSearch").value = "";
+    switchMode("videos");
+    selectFullVideo(clip || videoList()[0],Boolean(clip));
+    const selected = $("fullList").querySelector("[aria-current=true]");
+    if (selected) $("fullList").scrollTop += selected.getBoundingClientRect().top - $("fullList").getBoundingClientRect().top;
+    document.querySelector(".tabs").scrollIntoView({block:"start"});
+    return;
+  }
   if (d.route) return switchMode(d.route);
   if (d.learn) {
     if (d.learn === "miss" || (d.learn==="topic" && deckMode !== "topic")) deckScope = "全部作品";
